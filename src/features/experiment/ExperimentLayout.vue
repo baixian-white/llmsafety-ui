@@ -21,6 +21,13 @@
         </div>
       </nav>
 
+      <div class="no-print mb-4 flex flex-wrap items-center justify-between gap-2 text-sm" role="status" aria-live="polite">
+        <span>{{ backend.user.value?.displayName || '实验会话' }} · {{ backend.label.value }}</span>
+        <button v-if="backend.error.value" class="experiment-link-button" @click="retry">重试连接与保存</button>
+        <button v-if="backend.remote.value?.submissionStatus === 'submitted'" class="experiment-link-button" @click="startNew">开始新实验</button>
+      </div>
+      <p v-if="backend.error.value" class="no-print mb-4 text-sm" role="alert">{{ backend.error.value }}</p>
+
       <slot />
     </main>
   </div>
@@ -28,11 +35,24 @@
 
 <script setup lang="ts">
 import { FlaskConical } from 'lucide-vue-next'
-import { useRoute } from 'vue-router'
+import { onMounted } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { useExperimentBackend } from './useExperimentBackend'
 
 defineProps<{ wide?: boolean }>()
 
 const route = useRoute()
+const router = useRouter()
+const backend = useExperimentBackend()
+onMounted(() => { void backend.initialize() })
+const retry = async () => {
+  if (!backend.ready.value) await backend.initialize()
+  else await backend.flush().catch(() => {})
+}
+const startNew = async () => {
+  try { await backend.restart(); await router.push('/experiment/run') }
+  catch { backend.error.value = '新实验创建失败，请稍后重试' }
+}
 const links = [
   { to: '/experiment', label: '实验概览' },
   { to: '/experiment/run', label: '实验操作' },

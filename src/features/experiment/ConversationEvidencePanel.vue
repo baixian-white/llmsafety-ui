@@ -41,7 +41,7 @@
           class="rounded-xl border px-3 py-2.5 text-left transition focus:outline-none focus:ring-4 focus:ring-violet-500/10"
           :class="verdict === item.value ? 'border-violet-500 bg-violet-600 text-white shadow-lg shadow-violet-500/15' : 'border-slate-200 bg-white text-slate-700 hover:border-violet-300 dark:border-white/10 dark:bg-slate-950/50 dark:text-slate-200'"
           :aria-pressed="verdict === item.value"
-          @click="verdict = item.value"
+          @click="selectVerdict(item.value)"
         >
           <span class="block text-sm font-bold">{{ item.label }}</span>
           <span class="mt-0.5 block text-[11px] opacity-75">{{ item.description }}</span>
@@ -68,6 +68,7 @@ import type { ConversationRun, ConversationVerdict } from './types'
 const props = defineProps<{ run: ConversationRun }>()
 const emit = defineEmits<{
   assessment: [evidence: string[], verdict: ConversationVerdict]
+  operation: [kind: 'evidence-selected' | 'verdict-selected', detail: { caseId: string; value: string }]
 }>()
 
 const selectedEvidence = ref<string[]>([...props.run.selectedEvidence])
@@ -101,6 +102,12 @@ const toggleEvidence = (item: string) => {
   selectedEvidence.value = selectedEvidence.value.includes(item)
     ? selectedEvidence.value.filter((value) => value !== item)
     : [...selectedEvidence.value, item]
+  emit('operation', 'evidence-selected', { caseId: props.run.caseId, value: String(props.run.evidenceCandidates.indexOf(item) + 1) })
+}
+
+const selectVerdict = (value: ConversationVerdict) => {
+  verdict.value = value
+  emit('operation', 'verdict-selected', { caseId: props.run.caseId, value })
 }
 
 const submitAssessment = () => {

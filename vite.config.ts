@@ -6,6 +6,10 @@ import { defineConfig } from 'vite'
 import { legacyColorFallback } from './vite-plugins/legacyColorFallback'
 
 export default defineConfig({
+  server: {
+    proxy: { '/api': { target: process.env.API_PROXY_TARGET || 'http://127.0.0.1:3000', changeOrigin: false } },
+    watch: { ignored: ['**/.claude/**', '**/.playwright-mcp/**', '**/data/**', '**/dist-server/**', '**/server/**'] },
+  },
   plugins: [
     vue(),
     tailwindcss(),

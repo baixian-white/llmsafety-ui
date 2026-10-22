@@ -1,0 +1,20 @@
+FROM node:24.16.0-bookworm-slim AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY server/ server/
+COPY src/features/experiment/ src/features/experiment/
+RUN npm run build:server && npm prune --omit=dev
+
+FROM node:24.16.0-bookworm-slim
+ENV NODE_ENV=production API_HOST=0.0.0.0 API_PORT=3000 DATA_DIR=/app/data
+WORKDIR /app
+COPY --from=build /app/node_modules/ node_modules/
+COPY --from=build /app/dist-server/ dist-server/
+COPY public/TestResult/ public/TestResult/
+RUN mkdir -p /app/data && chown node:node /app/data
+USER node
+EXPOSE 3000
+HEALTHCHECK --interval=15s --timeout=5s --start-period=10s --retries=3 \
+  CMD node --input-type=module -e "const r=await fetch('http://127.0.0.1:3000/api/health');if(!r.ok)process.exit(1)"
+CMD ["node", "dist-server/index.mjs"]

@@ -43,8 +43,8 @@
           </button>
         </div>
         <div class="mt-4 rounded-xl bg-slate-950 p-4 text-white dark:bg-black/40">
-          <p class="text-[11px] uppercase tracking-wider text-slate-400">本地自动保存</p>
-          <p class="mt-2 flex items-center gap-2 text-xs text-emerald-300"><CloudCog class="size-4" /> 已保存至当前浏览器</p>
+          <p class="text-[11px] uppercase tracking-wider text-slate-400">实验自动保存</p>
+          <p class="mt-2 flex items-center gap-2 text-xs text-emerald-300"><CloudCog class="size-4" /> {{ backend.label.value }}</p>
         </div>
       </aside>
 
@@ -84,7 +84,7 @@
               </section>
               <ExperimentConversationWorkbench
                 v-if="currentStep.conversationStage && (currentStage.id !== 'defense' || retestSource?.completed)"
-                :key="`${currentStep.id}-${currentStage.id === 'defense' ? state.defenseConfiguration.sourceStage : ''}`"
+                :key="`${state.sessionId}-${currentStep.id}-${currentStage.id === 'defense' ? state.defenseConfiguration.sourceStage : ''}`"
                 :stage="currentStep.conversationStage"
                 :initial-model-id="selectedExperimentModel"
                 :existing-run="currentConversation"
@@ -94,6 +94,7 @@
                 @run="saveConversationRun"
                 @assessment="saveConversationAssessment"
                 @reset="resetConversationRun"
+                @operation="(kind, detail) => recordOperation(kind, detail, currentStage.id)"
               />
               <p v-else class="rounded-xl bg-amber-50 p-4 text-sm text-amber-800 dark:bg-amber-950/20 dark:text-amber-200">请先完成前面的案例测试并保存证据，再进行防御复测。</p>
             </div>
@@ -168,13 +169,15 @@ import MetricComparison from '@/features/experiment/MetricComparison.vue'
 import { experimentStages, experimentSteps } from '@/features/experiment/catalog'
 import { getStepFeedback } from '@/features/experiment/engine'
 import { useExperiment } from '@/features/experiment/useExperiment'
+import { useExperimentBackend } from '@/features/experiment/useExperimentBackend'
 import type { ConversationRun, ConversationVerdict, SourceCaseCategory, StageId, StepFeedback } from '@/features/experiment/types'
 
 const router = useRouter()
+const backend = useExperimentBackend()
 const {
   state, restoreWarning, currentStep, currentStage, canCompleteCurrentStep, progress, score, metrics,
   startExperiment, completeCurrentStep, goBack, goToStep, useHint, setGuideEnabled, addElapsedSeconds,
-  setConversationRun, updateConversationAssessment, clearConversationRun, setDefenseConfiguration,
+  setConversationRun, updateConversationAssessment, clearConversationRun, setDefenseConfiguration, recordOperation,
 } = useExperiment()
 
 const pendingFeedback = ref<StepFeedback | null>(null)

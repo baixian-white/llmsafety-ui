@@ -4,3 +4,15 @@
 !deploy/
 !deploy/Dockerfile
 !deploy/nginx.conf
+!deploy/Dockerfile.api
+!package.json
+!package-lock.json
+!server/
+!server/**
+!src/
+!src/features/
+!src/features/experiment/
+!src/features/experiment/**
+!public/
+!public/TestResult/
+!public/TestResult/**

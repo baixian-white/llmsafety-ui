@@ -11,6 +11,11 @@ node_modules
 dist
 index
 dist-ssr
+dist-server/
+data/
+.env
+.env.*
+!.env.example
 *.local
 
 # Editor directories and files
@@ -24,6 +29,9 @@ dist-ssr
 *.sln
 *.sw?
 *.docx
+
+# 本地通知材料
+/《关于开展2026年度人工智能+虚拟仿真实验教学项目征集工作的通知》/
 
 # Local browser verification artifacts
 .playwright-cli/

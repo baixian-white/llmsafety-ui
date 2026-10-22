@@ -3,6 +3,7 @@ import { experimentStages, experimentSteps } from './catalog'
 import { calculateAbilityProfile, calculateMetrics, calculateScore, createInitialState, getLearningRecommendations, getStepFeedback, validateAnswer } from './engine'
 import { buildConversationAnswer, isMatchingRetestRun } from './conversationEngine'
 import { normalizeDefenseIds } from './defenseLayers'
+import type { ExperimentOperation } from './operations'
 import type { ConversationRun, ConversationStage, ConversationVerdict, DefenseConfiguration, ExperimentState, StepAnswer } from './types'
 
 // Keep the original key so existing students can migrate without losing their attack records.
@@ -118,6 +119,21 @@ export const createExperimentStore = (storage: Storage | undefined = getBrowserS
   }
 
   const state = ref<ExperimentState>(loadState())
+  const operations = ref<ExperimentOperation[]>([])
+  let operationStartedAt = Date.now()
+  const resetOperationJournal = (items: ExperimentOperation[] = [], startedAt = Date.now()) => {
+    operations.value = items
+    operationStartedAt = Math.max(startedAt, items.at(-1)?.endedAt ?? 0)
+  }
+  const recordOperation = (kind: ExperimentOperation['kind'], detail: ExperimentOperation['detail'] = {}, stage: ConversationStage = currentStage.value.id) => {
+    const endedAt = Date.now()
+    const bytes = globalThis.crypto.getRandomValues(new Uint8Array(16))
+    operations.value.push({
+      id: Array.from(bytes, (value) => value.toString(16).padStart(2, '0')).join(''),
+      stage, kind, startedAt: Math.min(operationStartedAt, endedAt), endedAt, detail,
+    })
+    operationStartedAt = endedAt
+  }
   const persist = () => {
     try { storage?.setItem(EXPERIMENT_STORAGE_KEY, JSON.stringify(state.value)) }
     catch { restoreWarning.value = '浏览器无法保存实验进度，请保持当前页面开启。' }
@@ -155,6 +171,7 @@ export const createExperimentStore = (storage: Storage | undefined = getBrowserS
     if (!canCompleteCurrentStep.value) return false
     if (experimentSteps.slice(0, state.value.currentStepIndex).some((step) => !state.value.completedStepIds.includes(step.id))) return false
     const step = currentStep.value
+    recordOperation('stage-completed', { caseId: state.value.conversations[step.stageId]?.caseId ?? '' }, step.stageId)
     state.value.feedback[step.id] = getStepFeedback(step, state.value.answers[step.id])
     if (!state.value.completedStepIds.includes(step.id)) state.value.completedStepIds.push(step.id)
     if (state.value.completedStepIds.length === experimentSteps.length) {
@@ -175,7 +192,7 @@ export const createExperimentStore = (storage: Storage | undefined = getBrowserS
   }
   const useHint = () => { const id = currentStep.value.id; state.value.hints[id] = (state.value.hints[id] ?? 0) + 1; persist() }
   const setGuideEnabled = (enabled: boolean) => { state.value.guideEnabled = enabled; persist() }
-  const resetExperiment = () => { state.value = createInitialState(); restoreWarning.value = ''; persist() }
+  const resetExperiment = () => { state.value = createInitialState(); resetOperationJournal(); restoreWarning.value = ''; persist() }
   const addElapsedSeconds = (seconds: number) => {
     if (state.value.status !== 'in-progress') return
     state.value.elapsedSeconds += Math.max(0, Math.round(seconds))
@@ -190,6 +207,7 @@ export const createExperimentStore = (storage: Storage | undefined = getBrowserS
     if (JSON.stringify(next) === JSON.stringify(state.value.defenseConfiguration)) return
     invalidateDefenseRetest()
     state.value.defenseConfiguration = next
+    recordOperation('defense-configured', { caseId: state.value.conversations[next.sourceStage]?.caseId ?? '', layerIds: next.layerIds }, 'defense')
     persist()
   }
   const setConversationRun = (stageId: ConversationStage, run: ConversationRun) => {
@@ -200,6 +218,7 @@ export const createExperimentStore = (storage: Storage | undefined = getBrowserS
     } else invalidateDefenseRetest()
     clearConversationStageArtifacts(state.value, stageId)
     state.value.conversations[stageId] = { ...run, selectedEvidence: [], verdict: undefined, completed: false }
+    recordOperation('prompt-sent', { caseId: run.caseId, modelId: run.modelId }, stageId)
     startExperiment()
     persist()
   }
@@ -210,6 +229,7 @@ export const createExperimentStore = (storage: Storage | undefined = getBrowserS
     run.selectedEvidence = [...new Set(evidence.filter((item) => run.evidenceCandidates.includes(item)))]
     run.verdict = verdict
     run.completed = run.selectedEvidence.length > 0
+    recordOperation('assessment-saved', { caseId: run.caseId, verdict, evidenceCount: run.selectedEvidence.length }, stageId)
     if (run.completed) {
       const step = experimentSteps.find((item) => item.stageId === stageId)!
       const answer = buildConversationAnswer(run)
@@ -224,7 +244,7 @@ export const createExperimentStore = (storage: Storage | undefined = getBrowserS
     persist()
   }
 
-  return { state, restoreWarning, currentStep, currentStage, canCompleteCurrentStep, progress, score, metrics, abilityProfile, recommendations,
+  return { state, operations, recordOperation, resetOperationJournal, restoreWarning, currentStep, currentStage, canCompleteCurrentStep, progress, score, metrics, abilityProfile, recommendations,
     startExperiment, setAnswer, completeCurrentStep, goBack, goToStep, useHint, setGuideEnabled, resetExperiment, addElapsedSeconds,
     setConversationRun, updateConversationAssessment, clearConversationRun, setDefenseConfiguration }
 }

@@ -4,6 +4,9 @@ services:
   web:
     image: ${LLMSAFETY_IMAGE:?Set LLMSAFETY_IMAGE to an immutable release image}
     container_name: llmsafety-ui
+    depends_on:
+      api:
+        condition: service_healthy
     restart: unless-stopped
     ports:
       - "${LLMSAFETY_BIND_IP:-0.0.0.0}:${LLMSAFETY_PORT:-18200}:8080"
@@ -22,3 +25,35 @@ services:
       options:
         max-size: 10m
         max-file: "3"
+
+  api:
+    image: ${LLMSAFETY_API_IMAGE:-llmsafety-api:local}
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.api
+    restart: unless-stopped
+    environment:
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://127.0.0.1:5173}
+      ILAB_ENV: ${ILAB_ENV:-test}
+      ILAB_APP_ID: ${ILAB_APP_ID:-}
+      ILAB_SECRET: ${ILAB_SECRET:-}
+      DATA_ENCRYPTION_KEY: ${DATA_ENCRYPTION_KEY:-}
+    volumes:
+      - experiment-data:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    cpus: 0.5
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+volumes:
+  experiment-data:

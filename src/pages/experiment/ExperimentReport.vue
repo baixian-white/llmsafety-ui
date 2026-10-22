@@ -9,8 +9,24 @@
       <div class="flex flex-wrap gap-2">
         <RouterLink :to="report.isComplete ? '/experiment/result' : '/experiment/run'" class="experiment-secondary-action"><ArrowLeft class="size-4" />{{ report.isComplete ? '查看实验结果' : '继续实验' }}</RouterLink>
         <button class="experiment-primary-action" @click="printReport"><Printer class="size-4" />{{ report.isComplete ? '打印 / 导出 PDF' : '打印草稿' }}</button>
+        <button v-if="report.isComplete && backend.user.value?.provider === 'ilab'" class="experiment-secondary-action disabled:opacity-50" :disabled="backend.submitting.value || !backend.ready.value || (backend.remote.value?.submissionStatus === 'submitted' && backend.remote.value.reportUploaded)" @click="backend.submit">
+          {{ backend.submitting.value ? '正在回传…' : backend.remote.value?.submissionStatus === 'submitted' ? (backend.remote.value.reportUploaded ? '成绩与报告已回传' : '重试上传报告') : '回传成绩与报告' }}
+        </button>
+        <button v-if="backend.ready.value && backend.remote.value?.submissionStatus === 'submitted'" class="experiment-secondary-action" @click="newExperiment">开始新实验</button>
       </div>
     </div>
+
+    <section v-if="backend.user.value?.provider === 'ilab' && (backend.remote.value?.submissionStatus === 'submitted' || backend.submitting.value || backend.error.value)" class="no-print mb-5 rounded-xl border border-violet-200 bg-violet-50 p-4 text-sm leading-6 dark:border-violet-500/20 dark:bg-violet-500/10" role="status" aria-live="polite">
+      <p class="font-semibold">{{ backend.label.value }}</p>
+      <p v-if="backend.error.value" role="alert">{{ backend.error.value }}</p>
+      <template v-if="backend.remote.value?.submissionStatus === 'submitted'">
+        <p>平台成绩回执：{{ backend.remote.value.receiptId }} · 报告：{{ backend.remote.value.reportUploaded ? '已上传' : '待上传' }}</p>
+        <p class="break-all">查询用实验编号（originId）：<code>{{ backend.remote.value.id }}</code></p>
+        <p v-if="backend.remote.value.ilabQueryUrl">
+          <a :href="backend.remote.value.ilabQueryUrl" target="_blank" rel="noopener noreferrer" class="experiment-link-button underline">打开 ilab 成绩查询页</a>，在记录查询框中输入上方实验编号，可查看成绩、步骤和报告。
+        </p>
+      </template>
+    </section>
 
     <article class="print-report overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white shadow-xl dark:border-white/10 dark:bg-slate-950">
       <header class="report-keep-together bg-slate-950 px-7 py-9 text-white sm:px-10">
@@ -96,7 +112,10 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useRouter } from 'vue-router'
+import { useExperimentBackend } from '@/features/experiment/useExperimentBackend'
 import { ArrowLeft, ClipboardCheck, FileText, Lightbulb, MessagesSquare, Printer, ScanSearch, ShieldCheck } from 'lucide-vue-next'
+
 import AbilityRadar from '@/features/experiment/AbilityRadar.vue'
 import ExperimentLayout from '@/features/experiment/ExperimentLayout.vue'
 import ExperimentReportRecord from '@/features/experiment/ExperimentReportRecord.vue'
@@ -105,6 +124,12 @@ import { experimentSteps } from '@/features/experiment/catalog'
 import { buildExperimentReport } from '@/features/experiment/report'
 import { useExperiment } from '@/features/experiment/useExperiment'
 
+const backend = useExperimentBackend()
+const router = useRouter()
+const newExperiment = async () => {
+  try { await backend.restart(); await router.push('/experiment/run') }
+  catch { backend.error.value = '新实验创建失败，请稍后重试' }
+}
 const { state } = useExperiment()
 const report = computed(() => buildExperimentReport(state.value))
 const formatDate = (value: string | null) => {
@@ -112,7 +137,7 @@ const formatDate = (value: string | null) => {
   return new Intl.DateTimeFormat('zh-CN', { dateStyle: 'medium', timeStyle: 'medium' }).format(new Date(value))
 }
 const reportMeta = computed(() => [
-  { label: '实验记录', value: '当前学生 · 本地实验记录' },
+  { label: '实验记录', value: `${backend.user.value?.displayName || '当前学生'} · ${backend.ready.value ? '服务器实验记录' : '本地实验记录'}` },
   { label: '完成进度', value: `${report.value.completedCount} / ${experimentSteps.length} 个阶段` },
   { label: '开始时间', value: formatDate(state.value.startedAt) },
   { label: '报告生成时间', value: report.value.isComplete ? formatDate(report.value.completedAt) : '待完成攻防实验后生成' },

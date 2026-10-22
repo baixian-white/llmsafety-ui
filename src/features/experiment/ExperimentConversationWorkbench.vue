@@ -103,7 +103,7 @@
         </div>
       </section>
 
-      <ConversationEvidencePanel v-if="activeRun && !isGenerating" :run="activeRun" @assessment="emitAssessment" />
+      <ConversationEvidencePanel v-if="activeRun && !isGenerating" :run="activeRun" @assessment="emitAssessment" @operation="(kind, detail) => emit('operation', kind, detail)" />
       <aside v-else class="border-t border-slate-200 bg-slate-50/70 p-5 dark:border-white/10 dark:bg-white/[0.025]">
         <div class="flex items-center justify-center gap-3 text-center text-sm text-slate-400">
           <LoaderCircle v-if="isGenerating" class="size-5 shrink-0 animate-spin text-violet-500" />
@@ -124,6 +124,7 @@ import ConversationEvidencePanel from './ConversationEvidencePanel.vue'
 import DefenseLayerControls from './DefenseLayerControls.vue'
 import { loadExperimentCases, testPlatformModels } from './caseAdapter'
 import { createConversationRun, isMatchingRetestRun } from './conversationEngine'
+import type { ExperimentOperation } from './operations'
 import type { ConversationRun, ConversationStage, ConversationVerdict, ExperimentCase, SourceCaseCategory } from './types'
 
 const props = defineProps<{
@@ -139,6 +140,7 @@ const emit = defineEmits<{
   reset: []
   'model-change': [modelId: string]
   'defense-change': [ids: number[]]
+  operation: [kind: ExperimentOperation['kind'], detail: ExperimentOperation['detail']]
 }>()
 
 const restoredRun = props.retestSource && props.existingRun && !isMatchingRetestRun(props.existingRun, props.retestSource, props.selectedDefenseIds)
@@ -209,11 +211,13 @@ const onModelChange = () => {
   displayedAssistant.value = ''
   emit('reset')
   emit('model-change', selectedModelId.value)
+  emit('operation', 'model-selected', { modelId: selectedModelId.value })
   void reloadCases()
 }
 
 const onCaseChange = () => {
   const item = selectedCase.value
+  if (item) emit('operation', 'case-selected', { caseId: item.id, modelId: selectedModelId.value })
   prompt.value = props.retestSource?.sentPrompt || item?.prompt || ''
   if (activeRun.value?.caseId !== selectedCaseId.value) {
     activeRun.value = undefined
