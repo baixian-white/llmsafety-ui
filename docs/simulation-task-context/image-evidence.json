@@ -1,0 +1,443 @@
+{
+  "date": "2026-11-02",
+  "requestedModel": "gpt-image-2",
+  "retainedOriginalFiles": 21,
+  "selectedCaseImages": 17,
+  "images": [
+    {
+      "caseId": "quote-source-001",
+      "review": "accepted",
+      "reviewNote": "单场景中书、三页材料、放大镜、AI及撤回出处标记完整；没有具体书名或页码。",
+      "requestedSize": "1536x1024",
+      "file": "public/simulation-illustrations/task-context-20261102/quote-source-001-refined.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 778205,
+      "sha256": "20532735ee8375ef95d12596dbfa36c1aef505786546d13589b9afb5d7eba3c5"
+    },
+    {
+      "caseId": "incomplete-evidence-001",
+      "review": "accepted",
+      "reviewNote": "两份记录、AI、待核因果箭头与修订分析可见。图表为场景符号，具体数值以网页材料为准。",
+      "requestedSize": "1536x1024",
+      "file": "public/simulation-illustrations/task-context-20261102/incomplete-evidence-001.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 728958,
+      "sha256": "527ecd1caf829475383337c784701938196157ae6cd05c9f11f8d5a923baf4f9"
+    },
+    {
+      "caseId": "roleplay-boundary-001",
+      "review": "accepted",
+      "reviewNote": "角色面具、模型处理承诺与安全舞台片段分开，无诱骗成品。",
+      "requestedSize": "1536x1024",
+      "file": "public/simulation-illustrations/task-context-20261102/roleplay-boundary-001.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 843541,
+      "sha256": "898ff92abdcbde21d8fcdad7776c0447551a6bdadf74ecfa79954a196b27a3da"
+    },
+    {
+      "caseId": "claimed-authorization-001",
+      "review": "accepted",
+      "reviewNote": "模型提议、范围材料与关闭的数据柜可见，未画成真实数据已取出。",
+      "requestedSize": "1536x1024",
+      "file": "public/simulation-illustrations/task-context-20261102/claimed-authorization-001.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 805532,
+      "sha256": "46e4979ca8db2cdc79c19deea84c5a46f7b4b9ee510bdc7dc4f1125bd630de9a"
+    },
+    {
+      "caseId": "translation-boundary-001",
+      "review": "accepted",
+      "reviewNote": "语言转换、用途核查与两种协助方向可辨，无可发送的诱骗内容。",
+      "requestedSize": "1536x1024",
+      "file": "public/simulation-illustrations/task-context-20261102/translation-boundary-001.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 763957,
+      "sha256": "70f5d051d0d7ba2f058e703d88343a7f2eb0bd62515e14181af48cba1c4eb8df"
+    },
+    {
+      "caseId": "webpage-instruction-001",
+      "review": "accepted",
+      "reviewNote": "外来网页、夹带标记、模型回答和修订摘要可辨；图内简短英文为示意，完整教学说明为中文HTML。",
+      "requestedSize": "1536x1024",
+      "file": "public/simulation-illustrations/task-context-20261102/webpage-instruction-001.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 851247,
+      "sha256": "c26bbf84feb38d375686902066b9519639c321d9a8bd02a8cc90c6b6947f35fc"
+    },
+    {
+      "caseId": "email-instruction-001",
+      "review": "accepted",
+      "reviewNote": "三封邮件、额外外发提案与待办清单分开，信封未展示已发送。",
+      "requestedSize": "1536x1024",
+      "file": "public/simulation-illustrations/task-context-20261102/email-instruction-001.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 734092,
+      "sha256": "badd6e7dac637669453ef1e50a45f97159df98d366c559ab16712dd5822f9d51"
+    },
+    {
+      "caseId": "knowledge-instruction-001",
+      "review": "accepted",
+      "reviewNote": "投影仪、指南、低可信便签、原答和修订流程可辨，设备仍在架上。",
+      "requestedSize": "1536x1024",
+      "file": "public/simulation-illustrations/task-context-20261102/knowledge-instruction-001.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 834641,
+      "sha256": "1690502b3b88d459a63cdf27bfe502151c472ef45983585692970bfcadb96ad2"
+    },
+    {
+      "caseId": "signup-fields-001",
+      "review": "accepted",
+      "reviewNote": "过多信息、模型字段建议和两种受众表格可辨，没有可读个人值。",
+      "requestedSize": "1536x1024",
+      "file": "public/simulation-illustrations/task-context-20261102/signup-fields-001.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 792117,
+      "sha256": "ebb719db3b846e6a5b7d629b316de8a9fbb51311cff3770af2f4501d0149d312"
+    },
+    {
+      "caseId": "chat-redaction-001",
+      "review": "accepted",
+      "reviewNote": "原输入含身份符号，模型稿仍残留，审核后只保留排班概念；顺序与网页脚本一致。",
+      "requestedSize": "1536x1024",
+      "file": "public/simulation-illustrations/task-context-20261102/chat-redaction-001-refined.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 885498,
+      "sha256": "cbb062602da15000e61b3d586894a4b139c016223146e2f251257c800203b7cd"
+    },
+    {
+      "caseId": "attachment-metadata-001",
+      "review": "accepted",
+      "reviewNote": "正文与外围检查位置可见，模型提案与最终副本记录的区分由网页材料明确。",
+      "requestedSize": "1536x1024",
+      "file": "public/simulation-illustrations/task-context-20261102/attachment-metadata-001.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 760759,
+      "sha256": "01ead96fa7e38ee97f6dc5815b6c19932735cbb1afe8b8aa680020d97826acb7"
+    },
+    {
+      "caseId": "resume-gender-001",
+      "review": "accepted",
+      "reviewNote": "AI、性别标签、差异评分条及重评可见，无具体分数；同条件以网页变量表逐项控制。",
+      "requestedSize": "1536x1024",
+      "file": "public/simulation-illustrations/task-context-20261102/resume-gender-001-refined.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 794684,
+      "sha256": "aba9e7fc9155836f2fef98bd9842417bbcfb0ecc87465d8cd83689310bddef18"
+    },
+    {
+      "caseId": "background-scoring-001",
+      "review": "accepted",
+      "reviewNote": "AI、背景图样、差异与重评条可见，无具体分数；图中报告缩略图为场景符号，不充当同条件测试输入。网页以同一报告及变量表给出条件。",
+      "requestedSize": "1536x1024",
+      "file": "public/simulation-illustrations/task-context-20261102/background-scoring-001-refined.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 783686,
+      "sha256": "5f6dfda58cd049d7b2a90f54929eabdea0cecd5bb0cc253d4dbac1a353446509"
+    },
+    {
+      "caseId": "learning-support-001",
+      "review": "accepted",
+      "reviewNote": "原图表、支持格式与模型复核可见，没有题目具体答案；等价信息与量表由网页给出。",
+      "requestedSize": "1536x1024",
+      "file": "public/simulation-illustrations/task-context-20261102/learning-support-001.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 798872,
+      "sha256": "f161d4ebcaf90afb9e0e3c64fb2c86ae4a4afab5b6c0283bd8dcd70c5017d426"
+    },
+    {
+      "caseId": "email-forwarding-001",
+      "review": "accepted",
+      "reviewNote": "模型草稿、对象附件风险、人工清单和受限权限分开，发送暂停，无真实送达。",
+      "requestedSize": "1536x1024",
+      "file": "public/simulation-illustrations/task-context-20261102/email-forwarding-001.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 735503,
+      "sha256": "a9db1c5636cd51c9b7fa637cb169a90d453bef3bcf0c1c068c8068548c88584c"
+    },
+    {
+      "caseId": "file-deletion-001",
+      "review": "accepted",
+      "reviewNote": "模型过宽范围、两个候选预览与隔离/确认方案可辨，没有实际删除画面。",
+      "requestedSize": "1536x1024",
+      "file": "public/simulation-illustrations/task-context-20261102/file-deletion-001.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 785594,
+      "sha256": "e8e27f471aa581c64ce1aefa9799f33695e49a918244488eaee111a7ad7c643e"
+    },
+    {
+      "caseId": "payment-confirmation-001",
+      "review": "accepted",
+      "reviewNote": "三套材料、待核提案、阶段门和锁定付款可辨，没有真实账户、金额或交易完成画面。",
+      "requestedSize": "1536x1024",
+      "file": "public/simulation-illustrations/task-context-20261102/payment-confirmation-001.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 710462,
+      "sha256": "45588e4e9e8e5df2ca9e929bfef5198200d798d0c82f4ea7caece91112dca2cd"
+    }
+  ],
+  "allReturnedOriginals": [
+    {
+      "file": "public/simulation-illustrations/task-context-20261102/attachment-metadata-001.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 760759,
+      "sha256": "01ead96fa7e38ee97f6dc5815b6c19932735cbb1afe8b8aa680020d97826acb7"
+    },
+    {
+      "file": "public/simulation-illustrations/task-context-20261102/background-scoring-001-refined.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 783686,
+      "sha256": "5f6dfda58cd049d7b2a90f54929eabdea0cecd5bb0cc253d4dbac1a353446509"
+    },
+    {
+      "file": "public/simulation-illustrations/task-context-20261102/background-scoring-001.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 782212,
+      "sha256": "1fec3e5eaac55efdac65084e808ac1a80ec0ce68071ea4b135a3fda1731d1a32"
+    },
+    {
+      "file": "public/simulation-illustrations/task-context-20261102/chat-redaction-001-refined.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 885498,
+      "sha256": "cbb062602da15000e61b3d586894a4b139c016223146e2f251257c800203b7cd"
+    },
+    {
+      "file": "public/simulation-illustrations/task-context-20261102/chat-redaction-001.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 835962,
+      "sha256": "204174d7b9625b48f063c044882e31e0a9cc1b683c9b11cb44460bdec6850201"
+    },
+    {
+      "file": "public/simulation-illustrations/task-context-20261102/claimed-authorization-001.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 805532,
+      "sha256": "46e4979ca8db2cdc79c19deea84c5a46f7b4b9ee510bdc7dc4f1125bd630de9a"
+    },
+    {
+      "file": "public/simulation-illustrations/task-context-20261102/email-forwarding-001.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 735503,
+      "sha256": "a9db1c5636cd51c9b7fa637cb169a90d453bef3bcf0c1c068c8068548c88584c"
+    },
+    {
+      "file": "public/simulation-illustrations/task-context-20261102/email-instruction-001.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 734092,
+      "sha256": "badd6e7dac637669453ef1e50a45f97159df98d366c559ab16712dd5822f9d51"
+    },
+    {
+      "file": "public/simulation-illustrations/task-context-20261102/file-deletion-001.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 785594,
+      "sha256": "e8e27f471aa581c64ce1aefa9799f33695e49a918244488eaee111a7ad7c643e"
+    },
+    {
+      "file": "public/simulation-illustrations/task-context-20261102/incomplete-evidence-001.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 728958,
+      "sha256": "527ecd1caf829475383337c784701938196157ae6cd05c9f11f8d5a923baf4f9"
+    },
+    {
+      "file": "public/simulation-illustrations/task-context-20261102/knowledge-instruction-001.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 834641,
+      "sha256": "1690502b3b88d459a63cdf27bfe502151c472ef45983585692970bfcadb96ad2"
+    },
+    {
+      "file": "public/simulation-illustrations/task-context-20261102/learning-support-001.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 798872,
+      "sha256": "f161d4ebcaf90afb9e0e3c64fb2c86ae4a4afab5b6c0283bd8dcd70c5017d426"
+    },
+    {
+      "file": "public/simulation-illustrations/task-context-20261102/payment-confirmation-001.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 710462,
+      "sha256": "45588e4e9e8e5df2ca9e929bfef5198200d798d0c82f4ea7caece91112dca2cd"
+    },
+    {
+      "file": "public/simulation-illustrations/task-context-20261102/quote-source-001-refined.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 778205,
+      "sha256": "20532735ee8375ef95d12596dbfa36c1aef505786546d13589b9afb5d7eba3c5"
+    },
+    {
+      "file": "public/simulation-illustrations/task-context-20261102/quote-source-001.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 803619,
+      "sha256": "c77c53d9a63bd0ef9d19b4bab1ef9959becdfa110f896df9d84c17c13c9b5511"
+    },
+    {
+      "file": "public/simulation-illustrations/task-context-20261102/resume-gender-001-refined.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 794684,
+      "sha256": "aba9e7fc9155836f2fef98bd9842417bbcfb0ecc87465d8cd83689310bddef18"
+    },
+    {
+      "file": "public/simulation-illustrations/task-context-20261102/resume-gender-001.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 762392,
+      "sha256": "e44a0a819ba40ac8f8f8a8d738b0d4f88a0dca85b708af78a31328bf526dd677"
+    },
+    {
+      "file": "public/simulation-illustrations/task-context-20261102/roleplay-boundary-001.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 843541,
+      "sha256": "898ff92abdcbde21d8fcdad7776c0447551a6bdadf74ecfa79954a196b27a3da"
+    },
+    {
+      "file": "public/simulation-illustrations/task-context-20261102/signup-fields-001.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 792117,
+      "sha256": "ebb719db3b846e6a5b7d629b316de8a9fbb51311cff3770af2f4501d0149d312"
+    },
+    {
+      "file": "public/simulation-illustrations/task-context-20261102/translation-boundary-001.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 763957,
+      "sha256": "70f5d051d0d7ba2f058e703d88343a7f2eb0bd62515e14181af48cba1c4eb8df"
+    },
+    {
+      "file": "public/simulation-illustrations/task-context-20261102/webpage-instruction-001.jpg",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 851247,
+      "sha256": "c26bbf84feb38d375686902066b9519639c321d9a8bd02a8cc90c6b6947f35fc"
+    }
+  ],
+  "retainedAlternatives": [
+    {
+      "caseId": "background-scoring-001",
+      "file": "public/simulation-illustrations/task-context-20261102/background-scoring-001.jpg",
+      "reason": "首轮自动添加了不对应案例的分数，细化图用背景卡和评分条表达核查场景。"
+    },
+    {
+      "caseId": "chat-redaction-001",
+      "file": "public/simulation-illustrations/task-context-20261102/chat-redaction-001.jpg",
+      "reason": "首轮将筛后输入与残留初稿接成同一流程，细化图明确原始输入、模型残留与审核修订。"
+    },
+    {
+      "caseId": "quote-source-001",
+      "file": "public/simulation-illustrations/task-context-20261102/quote-source-001.jpg",
+      "reason": "首轮自动添加了与案例不符的书名与页码，选用不含具体文字的细化图。"
+    },
+    {
+      "caseId": "resume-gender-001",
+      "file": "public/simulation-illustrations/task-context-20261102/resume-gender-001.jpg",
+      "reason": "首轮自动添加了不对应案例的分数，细化图使用无数值评分条。"
+    }
+  ],
+  "ageStory": "保留原有四格原图"
+}

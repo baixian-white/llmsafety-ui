@@ -69,7 +69,7 @@
                 </Button>
 
                 <!-- 窄屏汉堡按钮：桌面导航放不下时（< xl）才出现 -->
-                <button class="xl:hidden p-2" @click="isOpen = !isOpen">
+                <button class="xl:hidden p-2" aria-label="切换导航菜单" :aria-expanded="isOpen" @click="isOpen = !isOpen">
                     <IconMenuToClose v-if="isOpen" class="size-5" />
                     <IconCloseToMenu v-else class="size-5" />
                 </button>
@@ -262,6 +262,10 @@ const navItems = reactive<NavItem[]>([
     {
         title: '测试平台',
         href: '/solution/adversarial-test',
+    },
+    {
+        title: '仿真实验',
+        href: '/simulation',
     }
     
     // {

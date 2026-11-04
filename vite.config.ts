@@ -24,4 +24,15 @@ export default defineConfig({
   build: {
     outDir: 'index', // 输出目录（可选）
   },
+  server: {
+    watch: {
+      ignored: ['**/.hallmark/**', '**/docs/simulation-*/**'],
+    },
+    proxy: {
+      '/api/simulations': {
+        target: process.env.SIMULATION_API_TARGET || 'http://127.0.0.1:8787',
+        changeOrigin: true,
+      },
+    },
+  },
 })

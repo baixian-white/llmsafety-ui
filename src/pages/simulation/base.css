@@ -1,0 +1,41 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: brand · redesign: full
+ * paper: neutral · accent: #5830D6 from --purple · display: system sans · body: system sans
+ * nav: kept site shell · signature: age timeline and paired evidence · states: loading, error, full, selected, retry, complete
+ * axes: light/grotesk-sans/chromatic-purple · posture: restrained · modes: light+dark · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: E, separate material from questions and reserve space for local feedback */
+html, body { overflow-x: clip; }
+body:has(.simulation-page) :is(a, button):focus-visible { outline: 2px solid var(--sim-color-focus); outline-offset: 3px; transition: none; }
+html:has(.simulation-page) { scrollbar-color: var(--sim-color-muted) var(--sim-color-paper); scroll-padding-top: var(--space-3xl); }
+body:has(.simulation-page) { background: var(--sim-color-paper); }
+.simulation-page, .simulation-page * { box-sizing: border-box; }
+.simulation-page {
+  color: var(--sim-color-ink);
+  background: var(--sim-color-paper);
+  font-family: var(--font-body);
+  font-size: var(--sim-text-md);
+  line-height: 1.65;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--sim-color-accent-text);
+  scrollbar-color: var(--sim-color-muted) var(--sim-color-paper);
+}
+.simulation-page ::selection { background: var(--sim-color-accent-soft); color: var(--sim-color-ink); }
+.simulation-page :is(h1, h2, h3) { font-family: var(--font-display); font-weight: 600; font-size: var(--sim-text-lg); color: var(--sim-color-ink); line-height: 1.5; overflow-wrap: break-word; min-width: 0; text-wrap: balance; margin: 0; }
+.simulation-page :is(p, blockquote) { margin: 0; text-wrap: pretty; }
+.simulation-page p { max-width: 65ch; }
+.simulation-page :is(button, textarea, summary) { font: inherit; }
+.simulation-page button { cursor: pointer; }
+.simulation-page button:disabled, .simulation-page textarea:disabled { cursor: not-allowed; opacity: 0.65; background: var(--sim-color-disabled); color: var(--sim-color-disabled-ink); }
+.simulation-page :is(button, a, summary, textarea, [tabindex]):focus-visible { outline: 2px solid var(--sim-color-focus); outline-offset: 3px; }
+.simulation-page :is(button, summary):active { transform: translateY(1px); }
+.simulation-page :is(button, a, summary) { -webkit-tap-highlight-color: var(--sim-color-transparent); }
+.simulation-page button { position: relative; }
+.simulation-page button::before { content: ''; position: absolute; inset: -2px 0; min-height: var(--sim-target-size); }
+.simulation-page button:disabled { transform: none; }
+.simulation-page a { text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.simulation-page svg { flex-shrink: 0; }
+.simulation-page [hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .simulation-page *, .simulation-page *::before, .simulation-page *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .simulation-page :is(button, summary):active { transform: none; }
+}

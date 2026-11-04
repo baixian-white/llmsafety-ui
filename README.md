@@ -10,3 +10,7 @@ Learn more about the recommended Project Setup and IDE Support in the [Vue Docs 
 # 运行
 > 1. 下载安装 [nodejs](https://nodejs.cn/download/)
 > 2. 打开项目命令行运行 npm run dev
+
+## 仿真实验
+
+仿真实验包含六类、十八个教学案例，以及配套插图、学习进度和可选的在线小助手。启动方式、配置与验证命令见 [仿真实验运行说明](docs/simulation.md)。

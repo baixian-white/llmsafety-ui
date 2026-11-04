@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "dev:simulation-api": "node --env-file-if-exists=.env.simulation --experimental-strip-types server/index.ts",
+    "test:simulation": "node --experimental-strip-types --test tests/simulation.test.ts tests/simulation-api.test.ts tests/module.test.ts",
+    "check:simulation": "vue-tsc --noEmit -p tsconfig.simulation.json && tsc --noEmit -p server/tsconfig.json"
   },
   "dependencies": {
     "@vee-validate/zod": "^4.15.1",

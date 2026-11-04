@@ -8,6 +8,12 @@ import {createRouter,createWebHistory} from 'vue-router'
 console.log("API_BASE =", import.meta.env.VITE_API_BASE)
 //配置路由规则
 const routes = [
+  {path:'/simulation/:caseId',name:'仿真实验案例',component:()=>import('./pages/simulation/LessonPage.vue')},
+  {
+    path: '/simulation',
+    name: '仿真实验',
+    component: () => import('./pages/simulation/CaseCatalog.vue'),
+  },
   {
     path: '/',
     name: 'Home',

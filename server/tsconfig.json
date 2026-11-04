@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "resolveJsonModule": true, "target": "ES2023", "module": "NodeNext", "moduleResolution": "NodeNext",
+    "strict": true, "noEmit": true, "allowImportingTsExtensions": true,
+    "types": ["node"], "skipLibCheck": true, "erasableSyntaxOnly": true
+  },
+  "include": ["./**/*.ts", "../src/simulation/content.ts", "../src/simulation/types.ts"]
+}

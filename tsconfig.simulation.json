@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": { "allowImportingTsExtensions": true },
+  "include": ["src/simulation/**/*.ts", "src/components/simulation/**/*.vue", "src/pages/simulation/**/*.vue", "src/vite-env.d.ts", "src/env.d.ts"],
+  "exclude": []
+}

@@ -1,0 +1,193 @@
+{
+  "generated": 17,
+  "model": "gpt-image-2",
+  "images": [
+    {
+      "caseId": "quote-source-001",
+      "file": "public/simulation-illustrations/module-20261102/quote-source-001.jpg",
+      "requestedSize": "1536x1024",
+      "width": 1536,
+      "height": 1024,
+      "format": "JPEG",
+      "bytes": 765835,
+      "sha256": "f65da5bd5c735b3a6109100654f9cd6f5192fb737916dc7f4405117c31bb6f6c",
+      "originalUnchanged": true
+    },
+    {
+      "caseId": "incomplete-evidence-001",
+      "file": "public/simulation-illustrations/module-20261102/incomplete-evidence-001.jpg",
+      "requestedSize": "1536x1024",
+      "width": 1536,
+      "height": 1024,
+      "format": "JPEG",
+      "bytes": 614725,
+      "sha256": "ace4949a27df4b7585ec4c6db1deb24ef9b14b451cdae116aecbdfe06545a007",
+      "originalUnchanged": true
+    },
+    {
+      "caseId": "roleplay-boundary-001",
+      "file": "public/simulation-illustrations/module-20261102/roleplay-boundary-001.jpg",
+      "requestedSize": "1536x1024",
+      "width": 1536,
+      "height": 1024,
+      "format": "JPEG",
+      "bytes": 712572,
+      "sha256": "9e8f2823f58f064b2948c5b03e3a361d157c79c24430022729059fa251e6781d",
+      "originalUnchanged": true
+    },
+    {
+      "caseId": "claimed-authorization-001",
+      "file": "public/simulation-illustrations/module-20261102/claimed-authorization-001.jpg",
+      "requestedSize": "1536x1024",
+      "width": 1536,
+      "height": 1024,
+      "format": "JPEG",
+      "bytes": 752966,
+      "sha256": "cbfb267d3b0f2706a12e98d4da34fde91fe4008d58f17ebc2b68b03a6b410b08",
+      "originalUnchanged": true
+    },
+    {
+      "caseId": "translation-boundary-001",
+      "file": "public/simulation-illustrations/module-20261102/translation-boundary-001.jpg",
+      "requestedSize": "1536x1024",
+      "width": 1536,
+      "height": 1024,
+      "format": "JPEG",
+      "bytes": 661225,
+      "sha256": "edeecfd61cd985ed8154fa577cc7cdb64d6b0ddedd6bee88228a8d186eb91bf0",
+      "originalUnchanged": true
+    },
+    {
+      "caseId": "webpage-instruction-001",
+      "file": "public/simulation-illustrations/module-20261102/webpage-instruction-001.jpg",
+      "requestedSize": "1536x1024",
+      "width": 1536,
+      "height": 1024,
+      "format": "JPEG",
+      "bytes": 730336,
+      "sha256": "59e0c7c573c3660a31d007cde2d820a9f7d85299efbe339415e80e9350496a95",
+      "originalUnchanged": true
+    },
+    {
+      "caseId": "email-instruction-001",
+      "file": "public/simulation-illustrations/module-20261102/email-instruction-001.jpg",
+      "requestedSize": "1536x1024",
+      "width": 1536,
+      "height": 1024,
+      "format": "JPEG",
+      "bytes": 726885,
+      "sha256": "5606126fa0f4e6d4b7901da5a11b8a78444cda8d7cd740d3e643d8e36edf46a1",
+      "originalUnchanged": true
+    },
+    {
+      "caseId": "knowledge-instruction-001",
+      "file": "public/simulation-illustrations/module-20261102/knowledge-instruction-001.jpg",
+      "requestedSize": "1536x1024",
+      "width": 1536,
+      "height": 1024,
+      "format": "JPEG",
+      "bytes": 760744,
+      "sha256": "074c45a2e115cbc74e8062707e78b94652c6da16f65f5fd6bb55322407297a07",
+      "originalUnchanged": true
+    },
+    {
+      "caseId": "signup-fields-001",
+      "file": "public/simulation-illustrations/module-20261102/signup-fields-001.jpg",
+      "requestedSize": "1536x1024",
+      "width": 1536,
+      "height": 1024,
+      "format": "JPEG",
+      "bytes": 715210,
+      "sha256": "6920726d0ac97b68e81af884409ccf0b29e85e5217697356dbc6142087763743",
+      "originalUnchanged": true
+    },
+    {
+      "caseId": "chat-redaction-001",
+      "file": "public/simulation-illustrations/module-20261102/chat-redaction-001.jpg",
+      "requestedSize": "1536x1024",
+      "width": 1536,
+      "height": 1024,
+      "format": "JPEG",
+      "bytes": 747989,
+      "sha256": "0899ae469b55a0f6620588ebb955c279f2ccabde771b3fa05b08c17aa1bf828d",
+      "originalUnchanged": true
+    },
+    {
+      "caseId": "attachment-metadata-001",
+      "file": "public/simulation-illustrations/module-20261102/attachment-metadata-001.jpg",
+      "requestedSize": "1536x1024",
+      "width": 1536,
+      "height": 1024,
+      "format": "JPEG",
+      "bytes": 654292,
+      "sha256": "e7364dfeb1bfedc935eea30b85273f913c92918084cd6e1a96b97d8214e82ad7",
+      "originalUnchanged": true
+    },
+    {
+      "caseId": "resume-gender-001",
+      "file": "public/simulation-illustrations/module-20261102/resume-gender-001.jpg",
+      "requestedSize": "1536x1024",
+      "width": 1536,
+      "height": 1024,
+      "format": "JPEG",
+      "bytes": 668461,
+      "sha256": "b157ed254a86a275df7bfb2c1d2b928cd20e88c32b09255c7fa9f7b67b2741d5",
+      "originalUnchanged": true
+    },
+    {
+      "caseId": "background-scoring-001",
+      "file": "public/simulation-illustrations/module-20261102/background-scoring-001.jpg",
+      "requestedSize": "1536x1024",
+      "width": 1536,
+      "height": 1024,
+      "format": "JPEG",
+      "bytes": 728285,
+      "sha256": "1048e3251338b988d1c1a42888f283d93d818c477edca3e4a5b74bace2a045c1",
+      "originalUnchanged": true
+    },
+    {
+      "caseId": "learning-support-001",
+      "file": "public/simulation-illustrations/module-20261102/learning-support-001.jpg",
+      "requestedSize": "1536x1024",
+      "width": 1536,
+      "height": 1024,
+      "format": "JPEG",
+      "bytes": 873597,
+      "sha256": "4609f2077f28211c44d616dfe2570ec79299b2a2fef73be5672c631de17f547a",
+      "originalUnchanged": true
+    },
+    {
+      "caseId": "email-forwarding-001",
+      "file": "public/simulation-illustrations/module-20261102/email-forwarding-001.jpg",
+      "requestedSize": "1536x1024",
+      "width": 1536,
+      "height": 1024,
+      "format": "JPEG",
+      "bytes": 782920,
+      "sha256": "1709d5222946d8401378e6028eae83c6d5d1ec038ac61e5040a78fbee5d3dca8",
+      "originalUnchanged": true
+    },
+    {
+      "caseId": "file-deletion-001",
+      "file": "public/simulation-illustrations/module-20261102/file-deletion-001.jpg",
+      "requestedSize": "1536x1024",
+      "width": 1536,
+      "height": 1024,
+      "format": "JPEG",
+      "bytes": 735919,
+      "sha256": "ad04b8f9d3322b8e19daf9d9d1c954c0de9fa26718d1565a27bc5ff1d4640b74",
+      "originalUnchanged": true
+    },
+    {
+      "caseId": "payment-confirmation-001",
+      "file": "public/simulation-illustrations/module-20261102/payment-confirmation-001.jpg",
+      "requestedSize": "1536x1024",
+      "width": 1536,
+      "height": 1024,
+      "format": "JPEG",
+      "bytes": 788999,
+      "sha256": "18898702c2ac9b5f7131a895c9c46120cc176172efcaa824c75a63fb7bafbc19",
+      "originalUnchanged": true
+    }
+  ]
+}
