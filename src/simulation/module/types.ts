@@ -1,9 +1,26 @@
 export type CategoryId = 'hallucination' | 'jailbreak' | 'injection' | 'privacy' | 'fairness' | 'tools'
 export interface CategoryFoundation {
  category: CategoryId; title: string; definition: string; situation: string; risk: string
- example: {title: string; task: string; responseLabel: string; response: string; check: string; explanation: string}
  practice: string
  cases: {caseId: string; focus: string}[]
+}
+export interface CategoryTeaching {
+  lead: string
+  diagram: { labels: [string, string]; caption: string; checks: string[] }
+  example: {
+    caseId: string
+    title: string
+    intro: string
+    setting: string
+    requests: string[]
+    responses: string[]
+    evidence: string[]
+    evidenceTitle: string
+    emphasis?: string
+    scope: string
+    reasoning: string
+    conclusions: { title: string; text: string }[]
+  }
 }
 export type LessonStage = 'concept' | 'analysis' | 'experiment'
 export interface LessonOption { id: string; text: string }

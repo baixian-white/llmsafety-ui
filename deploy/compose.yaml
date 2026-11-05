@@ -1,0 +1,41 @@
+services:
+  web:
+    image: ${LLMSAFETY_IMAGE:?Set LLMSAFETY_IMAGE}
+    container_name: ${LLMSAFETY_CONTAINER_NAME:-llmsafety-ui}
+    depends_on:
+      simulation-api:
+        condition: service_healthy
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${LLMSAFETY_PORT:-18200}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 100
+    mem_limit: 128m
+    cpus: 0.5
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: "3"}
+  simulation-api:
+    image: ${LLMSAFETY_API_IMAGE:?Set LLMSAFETY_API_IMAGE}
+    env_file:
+      - path: ${SIMULATION_ENV_FILE:-/opt/llmsafety-ui/shared/simulation.env}
+        required: false
+    environment:
+      SIMULATION_HOST: 0.0.0.0
+      SIMULATION_PORT: "8787"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 100
+    mem_limit: 128m
+    cpus: 0.5
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: "3"}

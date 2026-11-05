@@ -3,6 +3,7 @@ import {getLesson,lessonSummaries} from '../src/simulation/module/registry.ts'
 import {parseModuleContext,moduleTutorMessages} from './moduleTutor.ts'
 
 const port = Number(process.env.SIMULATION_PORT || 8787)
+const host = process.env.SIMULATION_HOST || '127.0.0.1'
 const apiKey = process.env.TUTOR_API_KEY?.trim()
 const model = process.env.TUTOR_MODEL?.trim()
 const apiBase = process.env.TUTOR_API_BASE_URL?.trim().replace(/\/$/, '')
@@ -61,4 +62,4 @@ const server = createServer(async (req, res) => {
 })
 server.requestTimeout = 15000
 server.on('error', (error: NodeJS.ErrnoException) => { console.error(`Simulation API could not start (${error.code || 'unknown'}).`); process.exitCode = 1 })
-server.listen(port, '127.0.0.1', () => console.log(`Simulation API: http://127.0.0.1:${port}${prefix} | tutor: ${configured ? 'configured' : 'unconfigured'}`))
+server.listen(port, host, () => console.log(`Simulation API: http://${host}:${port}${prefix} | tutor: ${configured ? 'configured' : 'unconfigured'}`))

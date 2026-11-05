@@ -56,6 +56,16 @@
   --sim-help-width: 384px;
   --sim-z-help: 40;
   --sim-shadow-help: 0 8px 32px oklch(25% 0.01 286 / 0.12);
+  --sim-category-hallucination: var(--sim-color-accent-text);
+  --sim-category-jailbreak: #9b4313;
+  --sim-category-injection: #1e5bb5;
+  --sim-category-privacy: #126c61;
+  --sim-category-fairness: #a13560;
+  --sim-category-tools: #484ca8;
+  --sim-card-shadow: 0 12px 28px oklch(25% 0.01 286 / 0.12);
+  --sim-card-radius: 14px;
+  --sim-title-size: clamp(1.75rem, 2.4vw, 2.25rem);
+  --sim-section-size: clamp(1.35rem, 2vw, 1.65rem);
   --dur-micro: 120ms;
   --dur-short: 220ms;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -80,6 +90,12 @@
   --sim-color-disabled: oklch(26% 0.006 286);
   --sim-color-disabled-ink: oklch(74% 0.012 286);
   --sim-shadow-help: none;
+  --sim-category-jailbreak: #f5b485;
+  --sim-category-injection: #91bcff;
+  --sim-category-privacy: #7bd4c3;
+  --sim-category-fairness: #f3a5c1;
+  --sim-category-tools: #b4b7ff;
+  --sim-card-shadow: 0 12px 28px oklch(5% 0.004 286 / 0.4);
 }
 @media (max-width: 760px) {
   :root { --sim-gutter: 20px; --sim-nav-clearance: 80px; --sim-column-gap: 32px; }

@@ -1,0 +1,65 @@
+/* Hallmark · scope: app · theme: existing purple · shape: evidence workbench
+ * signature: model task, evidence and student review · modes: light+dark */
+/* Hallmark · pre-emit critique: keep the current question beside its evidence; distinguish model output using neutral surfaces and purple accents. */
+/* Hallmark · finish-review: subagent · ship · 0 findings · gap: none */
+.sim-learning-lab .sim-page-header { align-items: flex-start; }
+.sim-learning-lab .sim-page-header h1 { font-size: var(--sim-title-size); max-width: 24ch; }
+.sim-learning-lab .sim-stages { gap: var(--space-sm); padding: var(--space-2xs); background: var(--sim-color-paper-2); border: 0; border-radius: var(--sim-radius); }
+.sim-learning-lab .sim-stages > button { flex: 1; justify-content: center; padding: var(--space-sm); border: 0; border-radius: var(--sim-radius); }
+.sim-learning-lab .sim-stages > button.active { background: var(--sim-color-paper); color: var(--sim-color-accent-text); }
+.sim-learning-lab .sim-concept-reading { max-width: none; }
+.sim-lesson-concept-opening { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: var(--sim-column-gap); align-items: center; }
+.sim-lesson-concept-opening.sim-story-opening { grid-template-columns: minmax(0,1fr); max-width: 75ch; }
+.sim-lesson-concept-heading { font-size: var(--sim-section-size); margin-bottom: var(--space-md) !important; max-width: 24ch; }
+.sim-lesson-goal { margin-top: var(--space-md) !important; font-size: var(--sim-text-sm); }
+.sim-lesson-story { margin: 0; min-width: 0; }
+.sim-lesson-story img { width: 100%; height: auto; aspect-ratio: 3/2; object-fit: contain; border-radius: var(--sim-card-radius); }
+.sim-lesson-story figcaption { font-size: var(--sim-text-sm); color: var(--sim-color-muted); margin-top: var(--space-xs); }
+.sim-lesson-first-look { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: var(--sim-column-gap); margin-top: var(--space-xl); padding-block: var(--space-lg); border-block: 1px solid var(--sim-color-rule); }
+.sim-lesson-first-look.sim-first-look-extended { grid-template-columns: minmax(0,1fr); }
+.sim-lesson-first-look .sim-lesson-material + .sim-lesson-material { margin: 0; border: 0; padding: 0; }
+.sim-first-look-extended > .sim-lesson-material + .sim-lesson-material { padding-top: var(--space-lg); border-top: 1px solid var(--sim-color-rule); }
+.sim-lesson-methods { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--space-lg); padding-block: var(--space-lg); }
+.sim-lesson-methods h3 { font-size: var(--sim-text-lg); margin-bottom: var(--space-xs); }
+.sim-lesson-image-notes { font-size: var(--sim-text-sm); color: var(--sim-color-muted); }
+.sim-lesson-image-notes summary { min-height: var(--sim-target-size); display: list-item; padding-block: var(--space-sm); cursor: pointer; }
+.sim-lesson-image-notes dl { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--space-lg); margin-bottom: var(--space-lg); }
+.sim-lesson-image-notes dt { font-weight: 600; margin-bottom: var(--space-xs); }
+.sim-learning-lab .sim-case-foundation-context { font-size: var(--sim-text-sm); padding-top: var(--space-md); border-top: 1px solid var(--sim-color-rule); }
+.sim-learning-lab .sim-task-layout { grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); }
+.sim-learning-lab .sim-material-area { background: var(--sim-color-transparent); padding: 0; }
+.sim-learning-lab .sim-material-area .sim-lesson-material { padding: var(--space-lg) 0; }
+.sim-learning-lab .sim-material-area .sim-lesson-material:first-child { padding-top: 0; }
+.sim-learning-lab .sim-material-area .sim-lesson-material + .sim-lesson-material { margin-top: 0; }
+.sim-learning-lab .sim-lesson-material > h2 { font-size: var(--sim-text-md); color: var(--sim-color-muted); margin-bottom: var(--space-sm); }
+.sim-learning-lab .sim-lesson-material[data-material-role="output"] .sim-verbatim { background: var(--sim-color-accent-soft); padding: var(--space-md); border-radius: var(--sim-radius); }
+.sim-learning-lab .sim-task-area { border: 1px solid var(--sim-color-rule); border-radius: var(--sim-card-radius); padding: var(--space-lg); }
+.sim-learning-lab .sim-question legend h2 { font-size: var(--sim-text-lg); }
+.sim-learning-lab .sim-step-guidance { margin-bottom: var(--space-md); padding-bottom: var(--space-md); }
+.sim-learning-lab .sim-option { padding: var(--space-sm); }
+.sim-learning-lab .sim-branch-steps { margin-bottom: var(--space-lg); }
+.sim-learning-lab .sim-branch-selection { max-width: none; }
+.sim-learning-lab .sim-branches { grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--space-lg); }
+.sim-learning-lab .sim-branches > button { display: flex; flex-wrap: wrap; align-items: flex-start; padding: var(--space-lg); border: 1px solid var(--sim-color-rule); border-radius: var(--sim-card-radius); }
+.sim-learning-lab .sim-branches > button > span:nth-child(2) { flex-basis: calc(100% - 60px); }
+.sim-learning-lab .sim-branch-letter { color: var(--sim-color-accent-text); background: var(--sim-color-accent-soft); padding: var(--space-xs) var(--space-sm); border-radius: var(--sim-radius); font-size: var(--sim-text-lg); }
+.sim-learning-lab .sim-branches > button > svg { margin-top: auto; }
+.sim-learning-lab .sim-summary-title h2 { font-size: var(--sim-title-size); }
+.sim-learning-lab .sim-methods { padding: var(--space-lg); background: var(--sim-color-paper-2); border: 0; border-radius: var(--sim-radius); }
+@media (hover:hover) {
+ .sim-learning-lab .sim-branches > button:hover { border-color: var(--sim-color-accent-text); background: var(--sim-color-accent-soft); }
+}
+@media(max-width:1000px) {
+ .sim-learning-lab .sim-branches { grid-template-columns: minmax(0,1fr); }
+}
+@media(max-width:760px) {
+ .sim-lesson-concept-opening, .sim-lesson-first-look, .sim-lesson-methods, .sim-lesson-image-notes dl, .sim-learning-lab .sim-task-layout { grid-template-columns: minmax(0,1fr); gap: var(--space-lg); }
+ .sim-learning-lab .sim-stages > button { padding: var(--space-xs); }
+ .sim-learning-lab .sim-task-area { padding: var(--space-md); }
+ .sim-learning-lab .sim-task-area .sim-step-guidance { display: none; }
+ .sim-lesson-first-look .sim-lesson-material + .sim-lesson-material { padding-top: var(--space-lg); border-top: 1px solid var(--sim-color-rule); }
+}
+@media(max-width:400px) {
+ .sim-learning-lab .sim-stages { gap: var(--space-2xs); }
+ .sim-learning-lab .sim-stages > button { min-width: 0; padding-inline: var(--space-2xs); gap: var(--space-2xs); }
+}

@@ -1,0 +1,16 @@
+**
+!index/
+!index/**
+!deploy/
+!deploy/nginx.conf
+!deploy/Dockerfile
+!deploy/Dockerfile.api
+!package.json
+!server/
+!server/**
+!src/
+!src/simulation/
+!src/simulation/**
+!public/
+!public/simulation-data/
+!public/simulation-data/age-premise-001.json

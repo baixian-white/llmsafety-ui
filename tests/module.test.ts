@@ -10,6 +10,8 @@ import {contextSources,normalizeEvidence} from '../src/simulation/module/evidenc
 import type {EvidenceContext} from '../src/simulation/module/evidence.ts'
 import {categoryFoundations} from '../src/simulation/module/categoryFoundations.ts'
 import {categories} from '../src/simulation/module/catalog.ts'
+import {categoryTeaching} from '../src/simulation/module/categoryTeaching.ts'
+import {foundationImages} from '../src/simulation/module/assets.ts'
 import {freshProgress,selectAnswer,chooseBranch} from '../src/simulation/progress.ts'
 import {analysisQuestions,branches,finalQuestion} from '../src/simulation/content.ts'
 function prepared(l:typeof lessons[number]){const p=freshLessonProgress(l);p.stage='analysis';touch(p);for(const s of l.analysis)recordAnswer(l,p,s.question,s.question.correctOptionId);p.stage='experiment';return p}
@@ -21,6 +23,21 @@ test('category foundations cover the six categories and connect every case to it
   for(const connection of f.cases){assert.ok(!covered.has(connection.caseId));covered.add(connection.caseId);assert.equal(getLesson(connection.caseId)?.category,c.id);assert.ok(connection.focus)}
  }
  assert.equal(covered.size,lessons.length)
+})
+
+test('category teaching examples reference their own case input, model response and evidence',async()=>{
+ assert.deepEqual(Object.keys(categoryTeaching).sort(),categories.map(c=>c.id).sort())
+ for(const category of categories){
+  const teaching=categoryTeaching[category.id],example=teaching.example,lesson=getLesson(example.caseId)!
+  assert.equal(lesson.category,category.id)
+  assert.ok(teaching.lead&&teaching.diagram.checks.length&&example.intro&&example.scope&&example.reasoning)
+  for(const ids of [example.requests,example.responses,example.evidence]){assert.ok(ids.length);for(const id of ids)assert.ok(lesson.materials[id],`${category.id}: ${id}`)}
+  for(const id of example.requests)assert.equal(lesson.materials[id]!.role,'request')
+  for(const id of example.responses)assert.ok(['output','proposal'].includes(lesson.materials[id]!.role!))
+  assert.ok(example.conclusions.length>=2)
+  const image=foundationImages[category.id];assert.ok(image.alt)
+  const bytes=await readFile(new URL('../public'+image.src,import.meta.url));assert.ok(bytes.length>1000);assert.equal(bytes.readUInt16BE(0),0xffd8)
+ }
 })
 test('six categories and eighteen complete lessons have valid materials and stable question IDs',()=>{
  assert.equal(lessons.length,18);assert.equal(new Set(lessons.map(l=>l.id)).size,18)

@@ -3,8 +3,9 @@
  * paper: existing neutral tokens · accent: --purple #5830D6 · display: system sans · body: system sans
  * axes: light/grotesk-sans/chromatic-purple · posture: restrained · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R5 V4 · weakest: H, align case goals with state and keep one active task beside its evidence */
-/* Hallmark · category foundations finish-review: subagent · ship · 0 findings · gap: none */
-/* Hallmark · waive 49b · all catalog case-title links measured at at most two lines at 320px; action labels stay single line · full classroom case names preserve the task context students need to choose a lesson */
+/* Hallmark · full rollout finish-review: subagent · ship · 0 findings · gap: none */
+/* Hallmark · waive 3 · case cards are eighteen real lesson destinations in a 3/2/1-column catalog · A consistent case grid lets students compare scenarios, difficulty and progress before opening a lesson; each diagram describes the material they will check. */
+/* Hallmark · dismissed 49 · disclosure labels contain Vue conditionals; computed styles set white-space: nowrap and 320/390/768/1440px browser checks confirm single-line controls. */
 .sim-catalog-intro { color: var(--sim-color-ink-2); margin-top: var(--space-sm) !important; }
 .sim-continue { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); background: var(--sim-color-paper-2); padding: var(--space-lg); margin-bottom: var(--space-xl); }
 .sim-continue h2 { font-size: var(--sim-text-lg); margin-bottom: var(--space-xs); }
@@ -16,16 +17,30 @@
 .sim-category-select { display: none; }
 .sim-catalog-status { color: var(--sim-color-muted); font-size: var(--sim-text-sm); margin-block: var(--space-lg) !important; }
 .sim-case-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--space-lg); }
-.sim-case-card { min-width: 0; border: 1px solid var(--sim-color-rule); padding: var(--space-lg); display: flex; flex-direction: column; background: var(--sim-color-paper); color: var(--sim-color-ink); }
-.sim-case-card h2 { font-size: var(--sim-text-xl); margin-bottom: var(--space-sm); }
-.sim-case-card h2 a { color: var(--sim-color-ink); }
-.sim-case-goal { color: var(--sim-color-ink-2); margin-bottom: var(--space-lg) !important; flex: 1; }
-.sim-case-category { color: var(--sim-color-muted); font-size: var(--sim-text-sm); }
-.sim-case-tags { display: flex; flex-wrap: wrap; gap: var(--space-sm); font-size: var(--sim-text-sm); color: var(--sim-color-muted); margin-top: var(--space-xs); }
-.sim-case-card-footer { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-top: var(--space-lg); border-top: 1px solid var(--sim-color-rule); padding-top: var(--space-md); }
-.sim-case-state { color: var(--sim-color-muted); font-size: var(--sim-text-sm); }
+.sim-case-card { --case-color: var(--sim-category-hallucination); min-width: 0; display: flex; }
+.sim-case-card[data-category="jailbreak"] { --case-color: var(--sim-category-jailbreak); }
+.sim-case-card[data-category="injection"] { --case-color: var(--sim-category-injection); }
+.sim-case-card[data-category="privacy"] { --case-color: var(--sim-category-privacy); }
+.sim-case-card[data-category="fairness"] { --case-color: var(--sim-category-fairness); }
+.sim-case-card[data-category="tools"] { --case-color: var(--sim-category-tools); }
+.sim-case-link { display: flex; flex-direction: column; width: 100%; padding: var(--space-lg); border: 1px solid var(--sim-color-rule); border-radius: var(--sim-card-radius); color: var(--sim-color-ink); background: var(--sim-color-paper); text-decoration: none; transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.sim-card-meta { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: var(--space-xs); min-height: 24px; }
+.sim-card-taxonomy, .sim-card-taxonomy dd { margin: 0; }
+.sim-case-category { color: var(--case-color); font-size: var(--sim-text-sm); }
+.sim-case-state { display: inline-flex; align-items: center; gap: var(--space-2xs); color: var(--sim-color-accent-text); font-size: var(--sim-text-sm); }
 .sim-case-state.complete { color: var(--sim-color-success); }
+.sim-case-motif { display: flex; align-items: center; justify-content: center; gap: var(--space-lg); min-height: 96px; margin-block: var(--space-md); padding: var(--space-sm); border-radius: var(--sim-radius); color: var(--case-color); background: color-mix(in srgb, var(--case-color) 6%, var(--sim-color-paper)); }
+.sim-case-motif > div { display: grid; justify-items: center; gap: var(--space-2xs); }
+.sim-case-motif span { font-size: var(--sim-text-sm); }
+.sim-motif-connector { opacity: .6; }
+.sim-case-card h2 { font-size: 1.1875rem; line-height: 1.5; margin-bottom: var(--space-xs); text-wrap: pretty; }
+.sim-case-goal { color: var(--sim-color-ink-2); font-size: var(--sim-text-md); line-height: 1.7; margin-bottom: var(--space-md) !important; }
+.sim-case-card-footer { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-top: auto; padding-top: var(--space-sm); }
+.sim-case-difficulty { color: var(--sim-color-muted); font-size: var(--sim-text-sm); }
 .sim-case-start { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: var(--sim-control-height); color: var(--sim-color-accent-text); white-space: nowrap; font-size: var(--sim-text-sm); }
+.sim-case-start svg { transition: transform var(--dur-short) var(--ease-out); }
+.sim-case-link:focus-visible { border-color: var(--case-color); outline-offset: 4px; }
+.sim-case-link:active { transform: translateY(-1px); border-color: var(--case-color); background: var(--sim-color-paper-2); }
 .sim-module .sim-footer { justify-content: space-between; }
 .sim-module-question .sim-option { white-space: normal; text-align: left; align-items: flex-start; line-height: 1.8; }
 .sim-module-question .sim-option-marker { margin-top: var(--space-2xs); }
@@ -36,19 +51,13 @@
 .sim-lesson-material summary { cursor: pointer; min-height: var(--sim-control-height); padding-block: var(--space-xs); font-size: var(--sim-text-sm); color: var(--sim-color-muted); }
 .sim-lesson-material details { margin-top: var(--space-lg); }
 .sim-material-side + .sim-material-side { padding-top: var(--space-lg); margin-top: var(--space-lg); border-top: 1px solid var(--sim-color-rule); }
-.sim-material-side h3 { font-size: var(--sim-text-md); margin-bottom: var(--space-sm); }
+.sim-material-side-title { font-size: var(--sim-text-md); margin-bottom: var(--space-sm) !important; }
 .sim-material-table { width: 100%; border-collapse: collapse; font-size: var(--sim-text-sm); overflow-wrap: break-word; }
 .sim-material-table :is(th,td) { text-align: left; padding: var(--space-sm) var(--space-xs); vertical-align: top; border-bottom: 1px solid var(--sim-color-rule); }
 .sim-material-table th { font-weight: 600; }
 .sim-material-table td::before { display: none; }
 .sim-sandbox-receipt { color: var(--sim-color-ink-2); }
 .sim-timeline-caption { grid-column: 1/-1; font-size: var(--sim-text-sm); border-top: 1px solid var(--sim-color-rule); padding-top: var(--space-md); margin-top: var(--space-md) !important; }
-.sim-lesson-illustration { margin: var(--space-xl) 0; }
-.sim-lesson-illustration img { display: block; width: 100%; height: auto; object-fit: contain; }
-.sim-lesson-illustration figcaption { font-size: var(--sim-text-sm); color: var(--sim-color-muted); margin-top: var(--space-md); }
-.sim-lesson-illustration dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--space-lg); margin-top: var(--space-lg); }
-.sim-lesson-illustration dt { font-weight: 600; margin-bottom: var(--space-xs); }
-.sim-lesson-illustration dd { color: var(--sim-color-ink-2); }
 .sim-step-results { margin-top: var(--space-lg); border-top: 1px solid var(--sim-color-rule); padding-top: var(--space-lg); }
 .sim-step-results h2 { font-size: var(--sim-text-md); }
 .sim-branch-selection { max-width: 880px; margin-inline: auto; }
@@ -64,7 +73,8 @@
 .sim-module .sim-inline-links a { display: inline-flex; align-items: center; min-height: var(--sim-control-height); color: var(--sim-color-muted); font-size: var(--sim-text-sm); white-space: nowrap; }
 @media(hover:hover) {
  .sim-category-tabs button:not(.active):hover { background: var(--sim-color-paper-2); }
- .sim-case-card h2 a:hover, .sim-case-start:hover { text-decoration: underline; }
+ .sim-case-link:hover { transform: translateY(-5px); border-color: var(--case-color); box-shadow: var(--sim-card-shadow); }
+ .sim-case-link:hover .sim-case-start svg { transform: translateX(3px); }
 }
 @media(max-width:1000px) {
  .sim-case-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -78,15 +88,18 @@
  .sim-module .sim-header-actions { justify-content: space-between; }
  .sim-module .sim-header-actions > a { display: inline-flex; }
  .sim-case-grid { grid-template-columns: minmax(0,1fr); }
- .sim-case-card { padding: var(--space-lg); }
+ .sim-case-link { padding: var(--space-lg); }
  .sim-continue { align-items: flex-start; flex-direction: column; }
  .sim-continue .sim-primary { margin-left: 0; }
- .sim-lesson-illustration dl { grid-template-columns: minmax(0,1fr); }
  .sim-material-table thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: clip; }
  .sim-material-table :is(tbody,tr,td) { display: block; }
  .sim-material-table tr { padding-block: var(--space-sm); border-bottom: 1px solid var(--sim-color-rule); }
  .sim-material-table td { border: 0; padding: var(--space-2xs) 0; }
  .sim-material-table td::before { content: attr(data-label); display: block; color: var(--sim-color-muted); font-size: var(--sim-text-sm); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+ .sim-case-link:hover, .sim-case-link:active, .sim-case-link:hover .sim-case-start svg { transform: none; }
 }
 
 .sim-help-actions { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-sm); font-size: var(--sim-text-sm); font-weight: 600; }
@@ -96,14 +109,7 @@
  .sim-module .sim-tutor-body { position: absolute; top: calc(100% + var(--space-xs)); left: auto; right: 0; width: calc(100dvw - var(--sim-gutter) - var(--sim-gutter)); max-width: none; max-height: min(65dvh,calc(100dvh - 240px)); }
 }
 
-/* Task, model response and student review follow the illustration reading order. */
-@media (min-width: 50rem) {
- .sim-lesson-illustration dl { grid-template-columns: repeat(3,minmax(0,1fr)); }
-}
-
 /* Readable evidence diagrams share the lesson theme and retain their reading order. */
-.sim-concept-materials { margin-block: var(--space-xl); }
-.sim-concept-materials .sim-lesson-material { padding: var(--space-lg) 0; }
 .sim-folder-tree, .sim-folder-tree ul { list-style: none; margin: 0; padding-left: var(--space-lg); }
 .sim-folder-tree { padding-left: 0; }
 .sim-folder-tree ul { margin-left: var(--space-sm); border-left: 1px solid var(--sim-color-rule); }
@@ -148,24 +154,54 @@
 .sim-foundation-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); }
 .sim-foundation-actions :is(a,button) { display: inline-flex; align-items: center; min-height: var(--sim-target-size); font-size: var(--sim-text-sm); color: var(--sim-color-accent-text); white-space: nowrap; }
 .sim-foundation-actions button { border: 1px solid var(--sim-color-field-edge); border-radius: var(--sim-radius); padding-inline: var(--space-sm); background: var(--sim-color-paper); }
-.sim-foundation-content { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); column-gap: var(--sim-column-gap); row-gap: var(--space-lg); margin-top: var(--space-lg); }
-.sim-foundation-content h3 { font-size: var(--sim-text-md); margin-bottom: var(--space-xs); }
-.sim-foundation-reading section { margin-top: var(--space-lg); }
-.sim-foundation-content p { color: var(--sim-color-ink-2); }
-.sim-foundation-example { background: var(--sim-color-paper-2); padding: var(--space-lg); }
-.sim-foundation-example dl > div + div { margin-top: var(--space-sm); }
-.sim-foundation-example dt { font-size: var(--sim-text-sm); color: var(--sim-color-muted); margin-bottom: var(--space-2xs); }
-.sim-foundation-example dd { line-height: 1.8; }
-.sim-foundation-example > p { margin-top: var(--space-md); }
 .sim-foundation-practice { grid-column: 1/-1; padding-top: var(--space-md); border-top: 1px solid var(--sim-color-rule); }
 .sim-category-guide { margin-block: var(--space-lg); padding-bottom: var(--space-lg); border-bottom: 1px solid var(--sim-color-rule); color: var(--sim-color-ink-2); }
 #simulation-cases { scroll-margin-top: var(--sim-nav-clearance); }
 .sim-case-foundation-context { margin-top: var(--space-md) !important; color: var(--sim-color-ink-2); }
 .sim-case-foundation-context a { color: var(--sim-color-accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.sim-catalog .sim-page-header h1 { font-size: var(--sim-title-size); }
+.sim-catalog .sim-continue { padding: var(--space-md) var(--space-lg); border-radius: var(--sim-radius); margin-bottom: var(--space-lg); }
+.sim-foundation-featured { margin-top: var(--space-lg); }
+.sim-foundation-overview { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: var(--sim-column-gap); align-items: center; }
+.sim-foundation-definition .sim-definition-lead { font-size: var(--sim-section-size); color: var(--sim-color-ink); font-weight: 600; margin-bottom: var(--space-md); }
+.sim-foundation-definition > p, .sim-foundation-definition section p { color: var(--sim-color-ink-2); }
+.sim-foundation-definition section { margin-top: var(--space-lg); }
+.sim-foundation-definition h3 { margin-bottom: var(--space-xs); }
+.sim-foundation-visual { margin: 0; min-width: 0; }
+.sim-foundation-visual img { width: 100%; height: auto; aspect-ratio: 3/2; object-fit: contain; border-radius: var(--sim-card-radius); }
+.sim-foundation-visual figcaption { padding: var(--space-md); background: var(--sim-color-accent-soft); border-radius: var(--sim-radius); }
+.sim-evidence-flow { display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm); color: var(--sim-color-accent-text); }
+.sim-evidence-flow span { display: inline-flex; align-items: center; gap: var(--space-xs); font-weight: 600; }
+.sim-foundation-visual ul { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); list-style-position: inside; padding: 0; margin: var(--space-xs) 0 0; font-size: var(--sim-text-sm); }
+.sim-source-example { margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: 1px solid var(--sim-color-rule); }
+.sim-source-example > h3 { font-size: var(--sim-section-size); }
+.sim-example-intro { margin-top: var(--space-sm) !important; color: var(--sim-color-ink-2); }
+.sim-example-setting { margin-top: var(--space-xs) !important; color: var(--sim-color-muted); font-size: var(--sim-text-sm); }
+.sim-example-exchange { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: var(--sim-column-gap); margin-block: var(--space-lg); }
+.sim-example-exchange > div { padding: var(--space-lg); background: var(--sim-color-paper-2); color: var(--sim-color-ink); border-radius: var(--sim-radius); }
+.sim-example-exchange .sim-example-model { background: var(--sim-color-accent-soft); }
+.sim-source-example h4 { font-size: var(--sim-text-sm); font-weight: 600; margin: 0 0 var(--space-sm); color: var(--sim-color-ink); }
+.sim-source-example .sim-material-title { font-size: var(--sim-text-sm); font-weight: 600; color: var(--sim-color-ink); margin-bottom: var(--space-sm); }
+.sim-source-example .sim-verbatim { white-space: pre-wrap; line-height: 1.8; }
+.sim-example-source > .sim-lesson-material { padding-top: var(--space-sm); }
+.sim-source-example mark { color: var(--sim-color-accent-text); background: var(--sim-color-paper); font-weight: 600; padding: var(--space-3xs) var(--space-2xs); }
+.sim-example-source { padding: var(--space-lg); border: 1px solid var(--sim-color-rule); border-radius: var(--sim-radius); }
+.sim-example-scope { font-size: var(--sim-text-sm); color: var(--sim-color-muted); margin-top: var(--space-sm) !important; }
+.sim-check-example { margin-top: var(--space-md); border-color: var(--sim-color-field-edge); min-height: var(--sim-target-size); }
+.sim-example-conclusion { margin-top: var(--space-md); padding: var(--space-lg); background: var(--sim-color-paper-2); border-radius: var(--sim-radius); }
+.sim-example-conclusion dl { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: var(--space-lg); margin-top: var(--space-md); }
+.sim-example-conclusion dt { font-weight: 600; margin-bottom: var(--space-xs); }
+.sim-example-conclusion dd { margin: 0; color: var(--sim-color-ink-2); }
+.sim-foundation-featured > .sim-foundation-practice { margin-top: var(--space-lg); }
+@media(max-width:760px) {
+ .sim-foundation-overview, .sim-example-exchange, .sim-example-conclusion dl { grid-template-columns: minmax(0,1fr); gap: var(--space-lg); }
+ .sim-catalog .sim-continue { flex-direction: row; align-items: center; }
+ .sim-continue span { display: none; }
+ .sim-continue .sim-primary { flex-shrink: 0; }
+ .sim-foundation-visual figcaption { padding: var(--space-md); }
+}
 @media(hover:hover) { .sim-foundation-actions button:hover { background: var(--sim-color-paper-2); } .sim-foundation-actions a:hover { text-decoration: underline; } }
 @media(max-width:760px) {
  .sim-foundation-header { align-items: flex-start; flex-direction: column; gap: var(--space-sm); }
  .sim-foundation-actions { width: 100%; justify-content: space-between; }
- .sim-foundation-content { grid-template-columns: minmax(0,1fr); }
- .sim-foundation-example { padding: var(--space-md); }
 }

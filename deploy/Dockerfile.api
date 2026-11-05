@@ -1,0 +1,18 @@
+ARG NODE_IMAGE=node@sha256:2c87ef9bd3c6a3bd4b472b4bec2ce9d16354b0c574f736c476489d09f560a203
+FROM ${NODE_IMAGE}
+ARG SOURCE_REVISION=unknown
+ARG SOURCE_SNAPSHOT=unknown
+LABEL org.opencontainers.image.title="LLM Safety Simulation API" \
+      org.opencontainers.image.revision="${SOURCE_REVISION}" \
+      io.llmsafety.source-snapshot="${SOURCE_SNAPSHOT}"
+ENV NODE_ENV=production SIMULATION_HOST=0.0.0.0 SIMULATION_PORT=8787
+WORKDIR /app
+COPY package.json ./
+COPY server/ server/
+COPY src/simulation/ src/simulation/
+COPY public/simulation-data/age-premise-001.json public/simulation-data/age-premise-001.json
+USER node
+EXPOSE 8787
+HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=3 \
+  CMD node --input-type=module -e "const r=await fetch('http://127.0.0.1:8787/api/simulations');if(!r.ok||!(await r.json()).cases?.length)process.exit(1)"
+CMD ["node", "--experimental-strip-types", "server/index.ts"]
