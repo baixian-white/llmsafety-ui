@@ -16,6 +16,12 @@ import {freshProgress,selectAnswer,chooseBranch} from '../src/simulation/progres
 import {analysisQuestions,branches,finalQuestion} from '../src/simulation/content.ts'
 function prepared(l:typeof lessons[number]){const p=freshLessonProgress(l);p.stage='analysis';touch(p);for(const s of l.analysis)recordAnswer(l,p,s.question,s.question.correctOptionId);p.stage='experiment';return p}
 
+test('every catalog case has its own cover illustration', async () => {
+  const svg = await readFile(new URL('../public/simulation-illustrations/catalog/case-scenes.svg', import.meta.url), 'utf8')
+  const covers = [...svg.matchAll(/<symbol id="([^"]+)"/g)].map((match) => match[1])
+  assert.deepEqual(covers.sort(), lessons.map((lesson) => lesson.id).sort())
+})
+
 test('category foundations cover the six categories and connect every case to its own category',()=>{
  assert.deepEqual(Object.keys(categoryFoundations).sort(),categories.map(c=>c.id).sort())
  const covered=new Set<string>()

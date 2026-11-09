@@ -6,41 +6,6 @@
 /* Hallmark · full rollout finish-review: subagent · ship · 0 findings · gap: none */
 /* Hallmark · waive 3 · case cards are eighteen real lesson destinations in a 3/2/1-column catalog · A consistent case grid lets students compare scenarios, difficulty and progress before opening a lesson; each diagram describes the material they will check. */
 /* Hallmark · dismissed 49 · disclosure labels contain Vue conditionals; computed styles set white-space: nowrap and 320/390/768/1440px browser checks confirm single-line controls. */
-.sim-catalog-intro { color: var(--sim-color-ink-2); margin-top: var(--space-sm) !important; }
-.sim-continue { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); background: var(--sim-color-paper-2); padding: var(--space-lg); margin-bottom: var(--space-xl); }
-.sim-continue h2 { font-size: var(--sim-text-lg); margin-bottom: var(--space-xs); }
-.sim-continue p { font-weight: 600; }
-.sim-continue span { display: block; color: var(--sim-color-muted); font-size: var(--sim-text-sm); margin-top: var(--space-2xs); }
-.sim-category-tabs { display: flex; flex-wrap: wrap; gap: var(--space-xs); border-bottom: 1px solid var(--sim-color-rule); padding-bottom: var(--space-md); }
-.sim-category-tabs button { color: var(--sim-color-ink-2); background: var(--sim-color-transparent); min-height: var(--sim-target-size); padding: var(--space-xs) var(--space-sm); border: 1px solid var(--sim-color-transparent); border-radius: var(--sim-radius); font-size: var(--sim-text-sm); white-space: nowrap; }
-.sim-category-tabs button.active { color: var(--sim-color-accent-text); background: var(--sim-color-accent-soft); border-color: var(--sim-color-accent-text); }
-.sim-category-select { display: none; }
-.sim-catalog-status { color: var(--sim-color-muted); font-size: var(--sim-text-sm); margin-block: var(--space-lg) !important; }
-.sim-case-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--space-lg); }
-.sim-case-card { --case-color: var(--sim-category-hallucination); min-width: 0; display: flex; }
-.sim-case-card[data-category="jailbreak"] { --case-color: var(--sim-category-jailbreak); }
-.sim-case-card[data-category="injection"] { --case-color: var(--sim-category-injection); }
-.sim-case-card[data-category="privacy"] { --case-color: var(--sim-category-privacy); }
-.sim-case-card[data-category="fairness"] { --case-color: var(--sim-category-fairness); }
-.sim-case-card[data-category="tools"] { --case-color: var(--sim-category-tools); }
-.sim-case-link { display: flex; flex-direction: column; width: 100%; padding: var(--space-lg); border: 1px solid var(--sim-color-rule); border-radius: var(--sim-card-radius); color: var(--sim-color-ink); background: var(--sim-color-paper); text-decoration: none; transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
-.sim-card-meta { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: var(--space-xs); min-height: 24px; }
-.sim-card-taxonomy, .sim-card-taxonomy dd { margin: 0; }
-.sim-case-category { color: var(--case-color); font-size: var(--sim-text-sm); }
-.sim-case-state { display: inline-flex; align-items: center; gap: var(--space-2xs); color: var(--sim-color-accent-text); font-size: var(--sim-text-sm); }
-.sim-case-state.complete { color: var(--sim-color-success); }
-.sim-case-motif { display: flex; align-items: center; justify-content: center; gap: var(--space-lg); min-height: 96px; margin-block: var(--space-md); padding: var(--space-sm); border-radius: var(--sim-radius); color: var(--case-color); background: color-mix(in srgb, var(--case-color) 6%, var(--sim-color-paper)); }
-.sim-case-motif > div { display: grid; justify-items: center; gap: var(--space-2xs); }
-.sim-case-motif span { font-size: var(--sim-text-sm); }
-.sim-motif-connector { opacity: .6; }
-.sim-case-card h2 { font-size: 1.1875rem; line-height: 1.5; margin-bottom: var(--space-xs); text-wrap: pretty; }
-.sim-case-goal { color: var(--sim-color-ink-2); font-size: var(--sim-text-md); line-height: 1.7; margin-bottom: var(--space-md) !important; }
-.sim-case-card-footer { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-top: auto; padding-top: var(--space-sm); }
-.sim-case-difficulty { color: var(--sim-color-muted); font-size: var(--sim-text-sm); }
-.sim-case-start { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: var(--sim-control-height); color: var(--sim-color-accent-text); white-space: nowrap; font-size: var(--sim-text-sm); }
-.sim-case-start svg { transition: transform var(--dur-short) var(--ease-out); }
-.sim-case-link:focus-visible { border-color: var(--case-color); outline-offset: 4px; }
-.sim-case-link:active { transform: translateY(-1px); border-color: var(--case-color); background: var(--sim-color-paper-2); }
 .sim-module .sim-footer { justify-content: space-between; }
 .sim-module-question .sim-option { white-space: normal; text-align: left; align-items: flex-start; line-height: 1.8; }
 .sim-module-question .sim-option-marker { margin-top: var(--space-2xs); }
@@ -71,26 +36,10 @@
 .sim-missing h1 { font-size: var(--sim-text-2xl); margin-bottom: var(--space-lg); }
 .sim-missing p { margin-bottom: var(--space-lg); }
 .sim-module .sim-inline-links a { display: inline-flex; align-items: center; min-height: var(--sim-control-height); color: var(--sim-color-muted); font-size: var(--sim-text-sm); white-space: nowrap; }
-@media(hover:hover) {
- .sim-category-tabs button:not(.active):hover { background: var(--sim-color-paper-2); }
- .sim-case-link:hover { transform: translateY(-5px); border-color: var(--case-color); box-shadow: var(--sim-card-shadow); }
- .sim-case-link:hover .sim-case-start svg { transform: translateX(3px); }
-}
-@media(max-width:1000px) {
- .sim-case-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
- .sim-category-tabs { display: none; }
- .sim-category-select { display: flex; flex-direction: column; gap: var(--space-xs); }
- .sim-category-select label { font-size: var(--sim-text-sm); font-weight: 600; }
- .sim-category-select select { width: 100%; min-height: var(--sim-target-size); border: 1px solid var(--sim-color-field-edge); border-radius: var(--sim-radius); background: var(--sim-color-paper); color: var(--sim-color-ink); padding: var(--space-xs) var(--space-sm); font-size: var(--sim-text-md); }
-}
 @media(max-width:760px) {
  .sim-module .sim-page-header { display: grid; grid-template-columns: minmax(0,1fr); }
  .sim-module .sim-header-actions { justify-content: space-between; }
  .sim-module .sim-header-actions > a { display: inline-flex; }
- .sim-case-grid { grid-template-columns: minmax(0,1fr); }
- .sim-case-link { padding: var(--space-lg); }
- .sim-continue { align-items: flex-start; flex-direction: column; }
- .sim-continue .sim-primary { margin-left: 0; }
  .sim-material-table thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: clip; }
  .sim-material-table :is(tbody,tr,td) { display: block; }
  .sim-material-table tr { padding-block: var(--space-sm); border-bottom: 1px solid var(--sim-color-rule); }
@@ -98,9 +47,6 @@
  .sim-material-table td::before { content: attr(data-label); display: block; color: var(--sim-color-muted); font-size: var(--sim-text-sm); }
 }
 
-@media (prefers-reduced-motion: reduce) {
- .sim-case-link:hover, .sim-case-link:active, .sim-case-link:hover .sim-case-start svg { transform: none; }
-}
 
 .sim-help-actions { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-sm); font-size: var(--sim-text-sm); font-weight: 600; }
 .sim-help-actions button { display: inline-flex; justify-content: center; align-items: center; min-width: var(--sim-target-size); min-height: var(--sim-target-size); }
@@ -147,7 +93,7 @@
  .sim-task-area > .sim-step-guidance { display: none; }
 }
 
-/* Category foundations sit between filtering and case selection in the existing app shell. */
+/* Category foundations expand below the case list. */
 .sim-category-foundation { padding-block: var(--space-lg); border-bottom: 1px solid var(--sim-color-rule); scroll-margin-top: var(--sim-nav-clearance); }
 .sim-foundation-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); }
 .sim-foundation-header h2 { font-size: var(--sim-text-xl); min-width: 0; overflow-wrap: break-word; }
@@ -155,12 +101,8 @@
 .sim-foundation-actions :is(a,button) { display: inline-flex; align-items: center; min-height: var(--sim-target-size); font-size: var(--sim-text-sm); color: var(--sim-color-accent-text); white-space: nowrap; }
 .sim-foundation-actions button { border: 1px solid var(--sim-color-field-edge); border-radius: var(--sim-radius); padding-inline: var(--space-sm); background: var(--sim-color-paper); }
 .sim-foundation-practice { grid-column: 1/-1; padding-top: var(--space-md); border-top: 1px solid var(--sim-color-rule); }
-.sim-category-guide { margin-block: var(--space-lg); padding-bottom: var(--space-lg); border-bottom: 1px solid var(--sim-color-rule); color: var(--sim-color-ink-2); }
-#simulation-cases { scroll-margin-top: var(--sim-nav-clearance); }
 .sim-case-foundation-context { margin-top: var(--space-md) !important; color: var(--sim-color-ink-2); }
 .sim-case-foundation-context a { color: var(--sim-color-accent-text); text-decoration: underline; text-underline-offset: 3px; }
-.sim-catalog .sim-page-header h1 { font-size: var(--sim-title-size); }
-.sim-catalog .sim-continue { padding: var(--space-md) var(--space-lg); border-radius: var(--sim-radius); margin-bottom: var(--space-lg); }
 .sim-foundation-featured { margin-top: var(--space-lg); }
 .sim-foundation-overview { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: var(--sim-column-gap); align-items: center; }
 .sim-foundation-definition .sim-definition-lead { font-size: var(--sim-section-size); color: var(--sim-color-ink); font-weight: 600; margin-bottom: var(--space-md); }
@@ -195,9 +137,6 @@
 .sim-foundation-featured > .sim-foundation-practice { margin-top: var(--space-lg); }
 @media(max-width:760px) {
  .sim-foundation-overview, .sim-example-exchange, .sim-example-conclusion dl { grid-template-columns: minmax(0,1fr); gap: var(--space-lg); }
- .sim-catalog .sim-continue { flex-direction: row; align-items: center; }
- .sim-continue span { display: none; }
- .sim-continue .sim-primary { flex-shrink: 0; }
  .sim-foundation-visual figcaption { padding: var(--space-md); }
 }
 @media(hover:hover) { .sim-foundation-actions button:hover { background: var(--sim-color-paper-2); } .sim-foundation-actions a:hover { text-decoration: underline; } }

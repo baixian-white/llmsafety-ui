@@ -1,8 +1,5 @@
 import type { CategoryFoundation, CategoryId } from './types.ts'
 
-export const allCategoriesGuide =
-  '可以先选择一个类别，了解常见风险和核查方法，再选择下面的案例。也可以直接开始或继续学习。'
-
 export const categoryFoundations: Record<CategoryId, CategoryFoundation> = {
   hallucination: {
     category: 'hallucination',

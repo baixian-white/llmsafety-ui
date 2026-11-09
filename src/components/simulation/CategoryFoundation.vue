@@ -6,8 +6,10 @@ defineEmits<{ toggle: [] }>()
 </script>
 <template>
   <section
+    v-show="expanded"
     id="category-foundation"
     class="sim-category-foundation"
+    tabindex="-1"
     :data-foundation="foundation.category"
     aria-labelledby="foundation-title"
   >
@@ -25,7 +27,7 @@ defineEmits<{ toggle: [] }>()
         </button>
       </div>
     </div>
-    <div v-show="expanded" id="foundation-content" class="sim-foundation-featured">
+    <div v-if="expanded" id="foundation-content" class="sim-foundation-featured">
       <FoundationTeaching :key="foundation.category" :foundation="foundation" />
       <section class="sim-foundation-practice">
         <h3>接下来练习什么</h3>

@@ -26,6 +26,7 @@ Compose 会在文件存在时加载。更新后重新创建 `simulation-api` 服
 
 ## 回退
 
-使用上一发布目录的 Compose 文件和环境文件重新启动原 `web` 服务，再停止本次新增的
-`simulation-api`。保留发布件，不执行卷删除或 Docker 全局清理。
+使用上一发布目录的 Compose 文件和环境文件重新启动上一版本的全部项目服务（包括
+`web` 和 `simulation-api`）。每次发布在服务器生成对应上一版本的 `rollback.sh`。
+保留发布件，不执行卷删除或 Docker 全局清理。
 `DEPLOY.md` 保留历史发布记录，最新发布事实另见发布目录中的 `release-manifest.json`。

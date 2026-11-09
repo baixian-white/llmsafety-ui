@@ -36,25 +36,26 @@ const action = computed(() => {
       :aria-labelledby="`card-title-${lesson.id}`"
       @click="$emit('open')"
     >
-      <div v-if="showCategory || state" class="sim-card-meta">
-        <dl v-if="showCategory" class="sim-card-taxonomy">
-          <dt class="sr-only">类别</dt>
-          <dd class="sim-case-category">{{ categoryTitle(lesson.category) }}</dd>
-        </dl>
-        <span v-if="state" class="sim-case-state" :class="{ complete: progress?.completedAt }">
-          <Check v-if="progress?.completedAt" :size="14" />
-          {{ state }}
-        </span>
+      <div class="sim-card-cover">
+        <CaseMotif :case-id="lesson.id" />
+        <div v-if="showCategory || state" class="sim-card-meta">
+          <span v-if="showCategory" class="sim-case-category">{{ categoryTitle(lesson.category) }}</span>
+          <span v-if="state" class="sim-case-state" :class="{ complete: progress?.completedAt }">
+            <Check v-if="progress?.completedAt" aria-hidden="true" :size="14" />
+            {{ state }}
+          </span>
+        </div>
       </div>
-      <CaseMotif :category="lesson.category" :case-id="lesson.id" :cues="copy.cues" />
-      <h2 :id="`card-title-${lesson.id}`">{{ copy.title }}</h2>
-      <p class="sim-case-goal">{{ copy.summary }}</p>
-      <div class="sim-case-card-footer">
-        <span class="sim-case-difficulty">{{ lesson.difficulty }}</span>
-        <span class="sim-case-start">
-          {{ action }}
-          <ArrowRight :size="16" />
-        </span>
+      <div class="sim-card-body">
+        <h3 :id="`card-title-${lesson.id}`">{{ copy.title }}</h3>
+        <p class="sim-case-goal">{{ copy.summary }}</p>
+        <div class="sim-case-card-footer">
+          <span class="sim-case-difficulty">{{ lesson.difficulty }}</span>
+          <span class="sim-case-start">
+            {{ action }}
+            <ArrowRight aria-hidden="true" :size="16" />
+          </span>
+        </div>
       </div>
     </RouterLink>
   </article>

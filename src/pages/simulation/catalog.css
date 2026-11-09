@@ -1,0 +1,295 @@
+.sim-catalog {
+  --catalog-bg: color-mix(in srgb, var(--sim-color-accent) 3%, var(--sim-color-paper));
+  --hero-bg: color-mix(in srgb, var(--sim-color-accent) 11%, var(--sim-color-paper));
+  --hero-edge: color-mix(in srgb, var(--sim-color-accent) 17%, var(--sim-color-rule));
+  --case-color: var(--sim-category-hallucination);
+  background: var(--catalog-bg);
+  padding-top: max(72px, calc(var(--sim-nav-clearance) - 16px));
+}
+body:has(.sim-catalog) header a[href="/simulation"] {
+  border-radius: 8px;
+  background: var(--sim-color-accent-soft);
+  color: var(--sim-color-accent-text);
+}
+
+.sim-catalog-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: 228px;
+  border: 1px solid var(--hero-edge);
+  border-radius: 18px;
+  background: var(--hero-bg);
+}
+.sim-hero-art {
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 0 34%;
+  mask-image: linear-gradient(to right, transparent, black 30%);
+}
+.sim-hero-art img { width: 100%; height: 100%; object-fit: cover; object-position: 63% 65%; }
+.dark .sim-hero-art { opacity: .77; }
+
+/* Motion Prompt #165 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#165 */
+.sim-hero-waves {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  width: 100%;
+  height: clamp(44px, 4.6vw, 66px);
+  pointer-events: none;
+  overflow: hidden;
+}
+.sim-hero-wave-back {
+  fill: color-mix(in srgb, var(--catalog-bg) 72%, var(--sim-color-accent-text));
+  opacity: .65;
+}
+.sim-hero-waves .sim-hero-wave-front {
+  fill: var(--catalog-bg);
+  opacity: .94;
+}
+.sim-hero-copy { max-width: 58%; padding: 30px clamp(24px, 4.3vw, 62px); }
+.sim-hero-copy h1 {
+  font-size: clamp(2.2rem, 4.5vw, 4rem);
+  font-weight: 750;
+  line-height: 1.13;
+  letter-spacing: -.045em;
+}
+.sim-hero-copy p { margin-top: 10px; color: var(--sim-color-ink-2); font-size: clamp(1rem, 1.35vw, 1.18rem); }
+.sim-hero-copy .sim-primary { margin: 18px 0 0; min-height: 44px; padding-inline: 20px; border-radius: 22px; font-weight: 600; text-decoration: none; }
+.sim-catalog .sim-hero-motion {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--sim-color-rule);
+  border-radius: 50%;
+  background: var(--sim-color-paper);
+  color: var(--sim-color-ink-2);
+}
+.sim-catalog .sim-hero-motion:disabled { opacity: .65; cursor: default; }
+
+.sim-catalog-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 780px;
+  margin: 20px auto 16px;
+  padding: 4px 4px 4px 16px;
+  border: 1px solid var(--hero-edge);
+  border-radius: 26px;
+  background: var(--sim-color-paper);
+  color: var(--sim-color-muted);
+}
+.sim-catalog-search:focus-within { border-color: var(--sim-color-accent-text); }
+.sim-catalog-search input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--sim-color-ink);
+  font: inherit;
+}
+.sim-catalog-search input:focus-visible { outline: 2px solid var(--sim-color-focus); outline-offset: 2px; }
+.sim-catalog-search input::placeholder { color: var(--sim-color-muted); }
+.sim-catalog-search input::-webkit-search-cancel-button { display: none; }
+.sim-catalog-search .sim-primary { margin-left: 0; min-height: 44px; padding-inline: 20px; border-radius: 22px; font-weight: 600; }
+.sim-search-clear {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 20px;
+  color: var(--sim-color-muted);
+}
+.sim-search-clear:hover { background: var(--sim-color-paper-2); }
+
+.sim-category-tabs {
+  display: flex;
+  gap: clamp(8px, 1.15vw, 16px);
+  padding: 3px 3px 6px;
+  margin-inline: -3px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.sim-category-tabs button {
+  display: inline-flex;
+  flex: 1 0 auto;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px clamp(10px, 1.25vw, 18px);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--case-color) 10%, var(--sim-color-paper));
+  color: var(--case-color);
+  font-size: var(--sim-text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sim-category-tabs button:hover { background: color-mix(in srgb, var(--case-color) 16%, var(--sim-color-paper)); }
+.sim-category-tabs button.active {
+  border-color: var(--case-color);
+  background: color-mix(in srgb, var(--case-color) 20%, var(--sim-color-paper));
+}
+.sim-category-tabs button.active:not([data-category]) {
+  background: var(--sim-color-accent);
+  color: var(--sim-color-accent-ink);
+}
+.sim-catalog [data-category="jailbreak"] { --case-color: var(--sim-category-jailbreak); }
+.sim-catalog [data-category="injection"] { --case-color: var(--sim-category-injection); }
+.sim-catalog [data-category="privacy"] { --case-color: var(--sim-category-privacy); }
+.sim-catalog [data-category="fairness"] { --case-color: var(--sim-category-fairness); }
+.sim-catalog [data-category="tools"] { --case-color: var(--sim-category-tools); }
+
+.sim-catalog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  min-height: 44px;
+  margin: 15px 0 11px;
+}
+.sim-catalog-heading-text { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; }
+.sim-catalog-heading h2 {
+  padding-left: 12px;
+  border-left: 4px solid var(--sim-color-accent-text);
+  font-size: var(--sim-section-size);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.sim-catalog-status { color: var(--sim-color-muted); font-size: var(--sim-text-sm); }
+.sim-catalog-actions { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.sim-catalog-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  border-radius: 7px;
+  color: var(--sim-color-accent-text);
+  font-size: var(--sim-text-sm);
+  white-space: nowrap;
+  text-decoration: none;
+  scroll-margin-top: var(--space-md);
+}
+.sim-catalog-action:hover { text-decoration: underline; }
+.sim-resume-title { max-width: 22ch; overflow: hidden; text-overflow: ellipsis; color: var(--sim-color-ink-2); }
+.sim-catalog-empty { padding: var(--space-lg); text-align: center; color: var(--sim-color-muted); }
+.sim-catalog-empty button { margin-top: 8px; color: var(--sim-color-accent-text); }
+
+.sim-case-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.sim-case-card { display: flex; min-width: 0; }
+.sim-case-link {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--sim-color-rule);
+  border-radius: var(--sim-card-radius);
+  background: var(--sim-color-paper);
+  color: var(--sim-color-ink);
+  text-decoration: none;
+  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+}
+.sim-card-cover { position: relative; isolation: isolate; }
+.sim-card-meta {
+  position: absolute;
+  z-index: 1;
+  top: 11px;
+  inset-inline: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.sim-case-category, .sim-case-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: var(--sim-color-paper);
+  color: var(--case-color);
+  font-size: .76rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.sim-case-state { margin-left: auto; color: var(--sim-color-accent-text); }
+.sim-case-state.complete { color: var(--sim-color-success); }
+.sim-case-motif {
+  display: flex;
+  justify-content: flex-end;
+  height: 126px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 84% 24%, color-mix(in srgb, var(--case-color) 27%, transparent), transparent 64%),
+    radial-gradient(ellipse at 19% 119%, color-mix(in srgb, var(--case-color) 24%, transparent), transparent 53%),
+    color-mix(in srgb, var(--case-color) 12%, var(--sim-color-paper));
+  color: var(--case-color);
+}
+.sim-case-illustration { width: min(88%, 330px); height: 100%; margin-right: 7px; }
+.sim-card-body { display: flex; flex: 1; flex-direction: column; padding: 13px 16px 14px; }
+.sim-case-card h3 { margin-bottom: 5px; font-size: var(--sim-text-lg); line-height: 1.4; font-weight: 700; text-wrap: pretty; }
+.sim-case-goal { color: var(--sim-color-ink-2); font-size: var(--sim-text-sm); line-height: 1.6; }
+.sim-case-card-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: auto; padding-top: 12px; }
+.sim-case-difficulty { color: var(--sim-color-muted); font-size: .8125rem; }
+.sim-case-start {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 12px;
+  border-radius: 10px;
+  background: var(--sim-color-accent-soft);
+  color: var(--sim-color-accent-text);
+  font-size: var(--sim-text-sm);
+  font-weight: 650;
+  white-space: nowrap;
+}
+.sim-case-start svg { transition: transform var(--dur-short) var(--ease-out); }
+.sim-case-link:focus-visible { border-color: var(--case-color); outline-offset: 3px; }
+.sim-case-link:active { border-color: var(--case-color); background: var(--sim-color-paper-2); }
+
+/* Motion Prompt #081 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#081 */
+@media (hover: hover) and (pointer: fine) {
+  .sim-case-link:hover { transform: translateY(-5px); border-color: var(--case-color); box-shadow: var(--sim-card-shadow); }
+  .sim-case-link:hover .sim-case-start svg { transform: translateX(3px); }
+}
+.sim-catalog .sim-category-foundation { margin-top: var(--space-xl); border-top: 1px solid var(--sim-color-rule); }
+.sim-catalog #simulation-cases, .sim-catalog .sim-category-foundation { scroll-margin-top: var(--space-md); }
+
+@media (max-width: 1000px) {
+  .sim-case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sim-hero-art { inset-inline-start: 26%; }
+}
+@media (max-width: 640px) {
+  .sim-catalog-hero { min-height: 207px; }
+  .sim-hero-art { inset-inline-start: 28%; mask-image: linear-gradient(to right, transparent 7%, #0009 63%, black); }
+  .sim-hero-art img { object-position: 56% 65%; }
+  .sim-hero-copy { max-width: 77%; padding: 21px 18px; }
+  .sim-hero-copy h1 { font-size: 2rem; }
+  .sim-hero-copy p { max-width: 13em; }
+  .sim-hero-copy .sim-primary { margin-top: 14px; }
+  .sim-case-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .sim-catalog-search { margin-block: 14px 12px; padding-left: 10px; gap: 6px; }
+  .sim-catalog-search .sim-primary { padding-inline: 12px; }
+  .sim-category-tabs button { flex-grow: 0; }
+  .sim-catalog-heading { margin-top: 12px; }
+  .sim-resume-title { max-width: 18ch; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sim-case-link:hover, .sim-case-link:hover .sim-case-start svg { transform: none; }
+}

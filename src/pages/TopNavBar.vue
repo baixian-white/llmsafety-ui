@@ -39,7 +39,8 @@
                             </NavigationMenuContent>
                         </template>
                         <template v-else>
-                            <NavigationMenuLink as-child class="text-md">
+                            <NavigationMenuLink as-child class="text-md"
+                                :active="item.href === '/simulation' && $route.path === item.href">
                                 <RouterLink :to="item.href"
                                     class="group/link items-center flex-row flex-shrink-0 hover:text-purple hover:bg-transparent dark:hover:bg-transparent font-medium p-2 rounded-md">
                                     {{ item.title }}
@@ -84,6 +85,7 @@
                             <div @click="item.open = !item.open"
                                 class="w-full flex justify-between items-center p-2 rounded-lg hover:bg-purple-50 dark:hover:bg-slate-800 transition-colors duration-200">
                                 <a :href="item.href"
+                                    :aria-current="item.href === '/simulation' && $route.path === item.href ? 'page' : undefined"
                                     class="flex items-center gap-1 font-medium text-slate-700 dark:text-slate-300">
                                     {{ item.title }}
                                     <IconExternalLink v-if="!item.children" class="size-5" />
@@ -264,7 +266,7 @@ const navItems = reactive<NavItem[]>([
         href: '/solution/adversarial-test',
     },
     {
-        title: '仿真实验',
+        title: '案例实验',
         href: '/simulation',
     }
     

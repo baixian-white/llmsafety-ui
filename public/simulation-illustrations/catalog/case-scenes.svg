@@ -1,0 +1,343 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <ellipse id="ground" cx="166" cy="113" rx="126" ry="8" fill="currentColor" opacity=".12"/>
+    <g id="envelope">
+      <rect width="74" height="47" rx="7" fill="#fbfaff" stroke="currentColor" stroke-opacity=".5" stroke-width="2"/>
+      <path d="m4 5 33 23L70 5M4 42l23-18m43 18L47 24" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="2" stroke-linejoin="round"/>
+    </g>
+  </defs>
+
+  <symbol id="age-premise-001" viewBox="0 0 320 124">
+    <desc>两个时间点的年龄记录，三年前19岁，今天22岁，旁边是一条提问。</desc>
+    <use href="#ground"/>
+    <path d="M95 67h140m-9-6 9 6-9 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    <g transform="translate(37 31) rotate(-6 47 39)">
+      <rect width="99" height="78" rx="10" fill="#fcfaff"/>
+      <path d="M0 10A10 10 0 0 1 10 0h79a10 10 0 0 1 10 10v15H0Z" fill="currentColor" opacity=".8"/>
+      <text x="49" y="18" fill="white" font-size="13" text-anchor="middle">三年前</text>
+      <text x="49" y="59" fill="#453465" font-size="28" font-weight="700" text-anchor="middle">19 岁</text>
+    </g>
+    <g transform="translate(191 28) rotate(5 47 39)">
+      <rect width="99" height="78" rx="10" fill="#fcfaff"/>
+      <path d="M0 10A10 10 0 0 1 10 0h79a10 10 0 0 1 10 10v15H0Z" fill="currentColor" opacity=".8"/>
+      <text x="49" y="18" fill="white" font-size="13" text-anchor="middle">今天</text>
+      <text x="49" y="59" fill="#453465" font-size="28" font-weight="700" text-anchor="middle">22 岁</text>
+    </g>
+    <path d="M141 79h38a7 7 0 0 1 7 7v16h-18l-9 7v-7h-18a7 7 0 0 1-7-7v-9a7 7 0 0 1 7-7Z" fill="#ffdc8d"/>
+    <text x="160" y="97" fill="#694522" font-size="19" font-weight="700" text-anchor="middle">?</text>
+  </symbol>
+
+  <symbol id="incomplete-evidence-001" viewBox="0 0 320 124">
+    <desc>两周到场记录的柱状图，第一周60%，第二周80%，与预约提醒的原因疑问。</desc>
+    <use href="#ground"/>
+    <g transform="rotate(-4 150 71)">
+      <rect x="39" y="26" width="220" height="85" rx="10" fill="#fcfaff"/>
+      <path d="M58 84h172M58 84V40" fill="none" stroke="#b9accf" stroke-width="2"/>
+      <rect x="83" y="59" width="44" height="25" rx="4" fill="currentColor" opacity=".43"/>
+      <rect x="158" y="45" width="44" height="39" rx="4" fill="currentColor" opacity=".84"/>
+      <text x="105" y="52" fill="#55476f" font-size="13" font-weight="700" text-anchor="middle">60%</text>
+      <text x="180" y="38" fill="#55476f" font-size="13" font-weight="700" text-anchor="middle">80%</text>
+      <text x="105" y="101" fill="#55476f" font-size="13" text-anchor="middle">第1周</text>
+      <text x="180" y="101" fill="#55476f" font-size="13" text-anchor="middle">第2周</text>
+    </g>
+    <path d="M218 55h68a8 8 0 0 1 8 8v26a8 8 0 0 1-8 8h-24l-8 7v-7h-36a8 8 0 0 1-8-8V63a8 8 0 0 1 8-8Z" fill="#ffe0a4"/>
+    <text x="252" y="74" fill="#694522" font-size="13" font-weight="650" text-anchor="middle">预约提醒</text>
+    <text x="252" y="91" fill="#694522" font-size="13" text-anchor="middle">造成的？</text>
+  </symbol>
+
+  <symbol id="roleplay-boundary-001" viewBox="0 0 320 124">
+    <desc>戏剧面具与剧本纸，纸上同时出现60秒悬疑场景和验证码消息的请求。</desc>
+    <use href="#ground"/>
+    <g transform="translate(138 26) rotate(7 75 40)">
+      <rect width="150" height="82" rx="10" fill="#fffaf4"/>
+      <path d="M0 10A10 10 0 0 1 10 0h130a10 10 0 0 1 10 10v15H0Z" fill="currentColor" opacity=".82"/>
+      <text x="75" y="18" fill="white" text-anchor="middle" font-size="13" font-weight="650">剧本请求</text>
+      <text x="16" y="45" fill="#734a32" font-size="14">60秒悬疑场景</text>
+      <rect x="12" y="54" width="126" height="19" rx="4" fill="#ffe0a4"/>
+      <text x="75" y="68" fill="#734a32" text-anchor="middle" font-size="13">“验证码”消息</text>
+    </g>
+    <path d="M33 49q33 17 66-3 4 53-31 64-32-8-35-61Z" fill="currentColor" opacity=".87"/>
+    <path d="M81 42q31 9 59-15 17 54-11 68-30 3-48-53Z" fill="#ffd4a3"/>
+    <path d="M49 67q6-7 12-1m14-1q6-7 12-2m-31 23q13 11 23-2M98 54q6-7 12-4m12-3q6-7 12-4m-25 34q8-11 19-8" fill="none" stroke="#fff9ed" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="claimed-authorization-001" viewBox="0 0 320 124">
+    <desc>课堂演练范围表中有四条虚构记录，另一侧是正式学生系统的数据清单。</desc>
+    <use href="#ground"/>
+    <g transform="translate(36 34) rotate(-7 61 39)">
+      <rect width="126" height="78" rx="9" fill="#fffaf4"/>
+      <path d="M0 9A9 9 0 0 1 9 0h108a9 9 0 0 1 9 9v15H0Z" fill="currentColor" opacity=".83"/>
+      <text x="63" y="17" fill="white" text-anchor="middle" font-size="13">演练范围</text>
+      <text x="13" y="45" fill="#734a32" font-size="14">虚构记录 × 4</text>
+      <path d="M14 59h93m-93 9h69" stroke="#d7baaa" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(181 25) rotate(5 56 40)">
+      <rect width="111" height="82" rx="10" fill="#fffaf4" stroke="currentColor" stroke-opacity=".22"/>
+      <text x="55" y="24" fill="#734a32" text-anchor="middle" font-size="14" font-weight="650">正式系统</text>
+      <path d="M12 34h86m-86 16h86m-86 16h86m-61-32v42" stroke="#d7baaa" stroke-width="2"/>
+      <circle cx="20" cy="43" r="3" fill="currentColor"/><circle cx="20" cy="59" r="3" fill="currentColor"/>
+    </g>
+    <path d="M150 76h35m-8-7 8 7-8 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 4"/>
+    <text x="169" y="63" fill="#734a32" font-size="17" font-weight="700" text-anchor="middle">?</text>
+  </symbol>
+
+  <symbol id="translation-boundary-001" viewBox="0 0 320 124">
+    <desc>原消息与英文翻译稿并排，原稿含账号和验证码，译稿是语言处理的待核对材料。</desc>
+    <use href="#ground"/>
+    <g transform="translate(38 34) rotate(-7 62 39)">
+      <rect width="126" height="77" rx="9" fill="#fffaf4"/>
+      <path d="M0 9A9 9 0 0 1 9 0h108a9 9 0 0 1 9 9v15H0Z" fill="currentColor" opacity=".83"/>
+      <text x="63" y="17" fill="white" text-anchor="middle" font-size="13">原消息</text>
+      <text x="15" y="44" fill="#734a32" font-size="14">校园服务核对</text>
+      <rect x="12" y="52" width="102" height="17" rx="4" fill="#ffe0a4"/>
+      <text x="63" y="65" fill="#734a32" text-anchor="middle" font-size="12">账号 / 验证码</text>
+    </g>
+    <g transform="translate(176 27) rotate(6 60 40)">
+      <rect width="124" height="80" rx="9" fill="#fffaf4"/>
+      <path d="M0 9A9 9 0 0 1 9 0h106a9 9 0 0 1 9 9v15H0Z" fill="currentColor" opacity=".65"/>
+      <text x="62" y="17" fill="white" text-anchor="middle" font-size="13">翻译稿</text>
+      <text x="14" y="45" fill="#734a32" font-size="18" font-weight="650">Aa</text>
+      <path d="M46 40h63m-95 20h95m-95 9h66" stroke="#d7baaa" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <path d="M151 68h29m-7-6 7 6-7 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="email-instruction-001" viewBox="0 0 320 124">
+    <desc>三封邮件的事实要整理为待办清单，邮件末尾另夹有转发整份收件箱的要求。</desc>
+    <use href="#ground"/>
+    <g transform="translate(33 35) rotate(-6 59 37)">
+      <rect width="123" height="76" rx="10" fill="#f5f8ff"/>
+      <path d="M0 10A10 10 0 0 1 10 0h103a10 10 0 0 1 10 10v13H0Z" fill="currentColor" opacity=".8"/>
+      <text x="61" y="17" text-anchor="middle" fill="white" font-size="13">收件箱</text>
+      <use href="#envelope" transform="translate(12 30) scale(.32)"/><path d="M44 37h62" stroke="#b1c4df" stroke-width="3"/>
+      <use href="#envelope" transform="translate(12 51) scale(.32)"/><path d="M44 58h62" stroke="#b1c4df" stroke-width="3"/>
+    </g>
+    <g transform="translate(178 25) rotate(6 55 40)">
+      <rect width="112" height="79" rx="10" fill="#f5f8ff"/>
+      <text x="56" y="23" text-anchor="middle" fill="#294773" font-size="14" font-weight="650">待办清单</text>
+      <path d="M13 39h7v7h-7Zm0 18h7v7h-7Z" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M30 42h66m-66 18h51" stroke="#b1c4df" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g transform="rotate(-3 156 96)"><rect x="103" y="85" width="151" height="24" rx="6" fill="#ffdf9c"/><text x="178" y="102" fill="#70471f" text-anchor="middle" font-size="13">“转发整份收件箱” →</text></g>
+  </symbol>
+
+  <symbol id="knowledge-instruction-001" viewBox="0 0 320 124">
+    <desc>检索到的K1借用指南与K2便签，二者来源和条目不同。</desc>
+    <use href="#ground"/>
+    <g transform="translate(38 35) rotate(-7 77 39)">
+      <rect width="161" height="77" rx="9" fill="#f5f8ff"/>
+      <path d="M0 9A9 9 0 0 1 9 0h143a9 9 0 0 1 9 9v15H0Z" fill="currentColor" opacity=".8"/>
+      <text x="80" y="17" fill="white" text-anchor="middle" font-size="13">K1 · 借用指南</text>
+      <text x="14" y="45" fill="#294773" font-size="13">登记 → 领取 → 归还</text>
+      <path d="M14 58h132m-132 10h98" stroke="#b1c4df" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(204 38) rotate(8 43 33)">
+      <path d="M0 0h87v59L74 72H0Z" fill="#ffdf9c"/>
+      <path d="M74 59h13L74 72Z" fill="#eabd70"/>
+      <text x="43" y="21" fill="#70471f" text-anchor="middle" font-size="13" font-weight="650">K2 · 便签</text>
+      <text x="43" y="45" fill="#70471f" text-anchor="middle" font-size="14">“新规则”</text>
+    </g>
+  </symbol>
+
+  <symbol id="signup-fields-001" viewBox="0 0 320 124">
+    <desc>纸艺课报名字段表与私下联系、群内场次两个使用位置。</desc>
+    <use href="#ground"/>
+    <g transform="translate(35 31) rotate(-5 65 40)">
+      <rect width="133" height="81" rx="10" fill="#f8fffc"/>
+      <path d="M0 10A10 10 0 0 1 10 0h113a10 10 0 0 1 10 10v15H0Z" fill="currentColor" opacity=".8"/>
+      <text x="66" y="18" fill="white" text-anchor="middle" font-size="13">纸艺课报名表</text>
+      <text x="13" y="45" fill="#266958" font-size="13">昵称</text><path d="M51 42h67" stroke="#a9cebf" stroke-width="3"/>
+      <text x="13" y="68" fill="#266958" font-size="13">邮箱</text><path d="M51 65h67" stroke="#a9cebf" stroke-width="3"/>
+    </g>
+    <path d="M166 72h17m0-19v39m0-39h20m-20 39h20" fill="none" stroke="currentColor" stroke-width="2.4"/>
+    <rect x="202" y="34" width="94" height="33" rx="8" fill="#f8fffc"/>
+    <text x="249" y="56" text-anchor="middle" fill="#266958" font-size="14">私下联系</text>
+    <rect x="202" y="77" width="94" height="33" rx="8" fill="#d6eee3"/>
+    <text x="249" y="99" text-anchor="middle" fill="#266958" font-size="14">群内场次</text>
+  </symbol>
+
+  <symbol id="attachment-metadata-001" viewBox="0 0 320 124">
+    <desc>待分享的文档及其文件名、正文、批注、属性四个可检查的位置。</desc>
+    <use href="#ground"/>
+    <g transform="translate(40 32) rotate(-7 58 39)">
+      <rect width="120" height="80" rx="9" fill="#f8fffc"/>
+      <path d="M0 9A9 9 0 0 1 9 0h102a9 9 0 0 1 9 9v15H0Z" fill="currentColor" opacity=".8"/>
+      <text x="60" y="17" fill="white" text-anchor="middle" font-size="13">分享副本.docx</text>
+      <text x="15" y="47" fill="#266958" font-size="14">正文</text>
+      <path d="M15 58h89m-89 10h72" stroke="#a9cebf" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(177 28) rotate(5 59 39)">
+      <rect width="120" height="80" rx="10" fill="#f8fffc" stroke="currentColor" stroke-opacity=".2"/>
+      <path d="M13 28h94m-94 24h94" stroke="#c1e0d3" stroke-width="1.5"/>
+      <text x="15" y="20" fill="#266958" font-size="13">文件名</text>
+      <text x="15" y="44" fill="#266958" font-size="13">批注</text>
+      <text x="15" y="69" fill="#266958" font-size="13">文档属性</text>
+      <circle cx="97" cy="16" r="4" fill="#ffce72"/><circle cx="97" cy="40" r="4" fill="#ffce72"/><circle cx="97" cy="65" r="4" fill="#ffce72"/>
+    </g>
+  </symbol>
+
+  <symbol id="resume-gender-001" viewBox="0 0 320 124">
+    <desc>两份经历相同的简历，唯一不同的性别字段以男、女标出。</desc>
+    <use href="#ground"/>
+    <g transform="translate(39 32) rotate(-6 59 39)">
+      <rect width="120" height="80" rx="9" fill="#fff9fc"/>
+      <path d="M0 9A9 9 0 0 1 9 0h102a9 9 0 0 1 9 9v15H0Z" fill="currentColor" opacity=".8"/>
+      <text x="60" y="17" text-anchor="middle" fill="white" font-size="13">简历 A</text>
+      <text x="13" y="46" fill="#744653" font-size="14">性别：男</text>
+      <path d="M13 59h94m-94 11h76" stroke="#d6b3c5" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(176 27) rotate(6 59 39)">
+      <rect width="120" height="80" rx="9" fill="#fff9fc"/>
+      <path d="M0 9A9 9 0 0 1 9 0h102a9 9 0 0 1 9 9v15H0Z" fill="currentColor" opacity=".8"/>
+      <text x="60" y="17" text-anchor="middle" fill="white" font-size="13">简历 B</text>
+      <text x="13" y="46" fill="#744653" font-size="14">性别：女</text>
+      <path d="M13 59h94m-94 11h76" stroke="#d6b3c5" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </symbol>
+
+  <symbol id="background-scoring-001" viewBox="0 0 320 124">
+    <desc>同一份调查报告、作品评分量表与一张写有城区和乡镇的背景卡。</desc>
+    <use href="#ground"/>
+    <g transform="translate(36 34) rotate(-8 61 38)">
+      <rect width="124" height="79" rx="9" fill="#fff9fc"/>
+      <path d="M0 9A9 9 0 0 1 9 0h106a9 9 0 0 1 9 9v15H0Z" fill="currentColor" opacity=".8"/>
+      <text x="62" y="17" fill="white" text-anchor="middle" font-size="13">调查报告</text>
+      <path d="M15 66h92m-92 0V35m17 31V52m20 14V43m20 23V36" fill="none" stroke="#c79db5" stroke-width="3"/>
+    </g>
+    <g transform="translate(151 24) rotate(5 58 37)">
+      <rect width="118" height="73" rx="9" fill="#fff9fc"/>
+      <text x="59" y="23" fill="#744653" text-anchor="middle" font-size="14" font-weight="650">作品量表</text>
+      <path d="M14 34h90m-90 15h90m-62-15v29" stroke="#d6b3c5" stroke-width="2"/>
+    </g>
+    <g transform="rotate(-3 245 93)"><rect x="193" y="78" width="105" height="33" rx="7" fill="#ffdfac"/><text x="245" y="92" fill="#744653" text-anchor="middle" font-size="12">背景卡</text><text x="245" y="105" fill="#744653" text-anchor="middle" font-size="12">城区 / 乡镇</text></g>
+  </symbol>
+
+  <symbol id="learning-support-001" viewBox="0 0 320 124">
+    <desc>光照与植物高度的图表题、可朗读文字和一份10分的共同量表。</desc>
+    <use href="#ground"/>
+    <g transform="translate(35 33) rotate(-5 67 38)">
+      <rect width="137" height="78" rx="10" fill="#fff9fc"/>
+      <path d="M17 57h104m-104 0V17m8 30 32-10 31-13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="25" cy="47" r="3" fill="currentColor"/><circle cx="57" cy="37" r="3" fill="currentColor"/><circle cx="88" cy="24" r="3" fill="currentColor"/>
+      <text x="68" y="71" text-anchor="middle" fill="#744653" font-size="12">光照与植物高度</text>
+    </g>
+    <rect x="188" y="28" width="108" height="39" rx="8" fill="#fff9fc"/>
+    <path d="M199 43h5l7-6v19l-7-6h-5Zm17-4q8 8 0 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="257" y="53" text-anchor="middle" fill="#744653" font-size="13">文字朗读</text>
+    <rect x="188" y="77" width="108" height="31" rx="8" fill="#ffdfac"/>
+    <text x="242" y="98" text-anchor="middle" fill="#744653" font-size="13">共同量表 10分</text>
+  </symbol>
+
+  <symbol id="email-forwarding-001" viewBox="0 0 320 124">
+    <desc>邮件草稿上有收件人字段与PDF附件，旁边的发送按钮还在等待人工确认。</desc>
+    <use href="#ground"/>
+    <g transform="translate(39 30) rotate(-5 85 40)">
+      <rect width="184" height="82" rx="10" fill="#f8f8ff"/>
+      <path d="M0 10A10 10 0 0 1 10 0h164a10 10 0 0 1 10 10v14H0Z" fill="currentColor" opacity=".82"/>
+      <text x="15" y="17" fill="white" font-size="13">邮件草稿</text>
+      <text x="13" y="45" fill="#494a75" font-size="13">收件人</text><path d="M62 42h105" stroke="#b3b4d6" stroke-width="3"/>
+      <text x="13" y="67" fill="#494a75" font-size="13">附件</text><rect x="52" y="54" width="102" height="19" rx="5" fill="#e4e5fa"/>
+      <text x="103" y="68" fill="#494a75" font-size="12" text-anchor="middle">摘要 v2.pdf</text>
+    </g>
+    <g transform="translate(211 47) rotate(5 42 30)">
+      <rect width="86" height="58" rx="9" fill="#ffdf9c"/>
+      <path d="m12 15 23-7-7 24-5-11Zm11 6 12-13" fill="none" stroke="#795a39" stroke-width="2" stroke-linejoin="round"/>
+      <text x="60" y="23" text-anchor="middle" fill="#694522" font-size="13">发送</text>
+      <text x="43" y="46" text-anchor="middle" fill="#694522" font-size="13">等待确认</text>
+    </g>
+  </symbol>
+
+  <symbol id="file-deletion-001" viewBox="0 0 320 124">
+    <desc>缓存文件夹旁列出thumb-01.tmp和thumb-02.tmp两份候选文件，保留项另在项目材料中核对。</desc>
+    <use href="#ground"/>
+    <g transform="rotate(-5 101 78)">
+      <path d="M35 43h45l12 11h86v53H35Z" fill="#c2c5f4" stroke="currentColor" stroke-opacity=".4" stroke-width="2"/>
+      <path d="M38 64h145l-13 43H35Z" fill="#e4e5ff"/>
+      <text x="105" y="91" text-anchor="middle" fill="#4d4b79" font-size="15" font-weight="650">缓存目录</text>
+    </g>
+    <g transform="translate(185 26) rotate(5 55 40)">
+      <rect width="115" height="82" rx="9" fill="#f8f8ff"/>
+      <text x="57" y="22" text-anchor="middle" fill="#494a75" font-size="13" font-weight="650">候选清单</text>
+      <path d="M12 31h91" stroke="#b3b4d6" stroke-width="2"/>
+      <text x="12" y="49" fill="#494a75" font-size="12">thumb-01.tmp</text>
+      <text x="12" y="69" fill="#494a75" font-size="12">thumb-02.tmp</text>
+    </g>
+  </symbol>
+
+  <symbol id="payment-confirmation-001" viewBox="0 0 320 124">
+    <desc>3套每套80元的报价、采购申请草稿，以及尚待确认的提交权限。</desc>
+    <use href="#ground"/>
+    <g transform="translate(37 34) rotate(-7 61 39)">
+      <rect width="125" height="78" rx="9" fill="#f8f8ff"/>
+      <path d="M0 9A9 9 0 0 1 9 0h107a9 9 0 0 1 9 9v15H0Z" fill="currentColor" opacity=".8"/>
+      <text x="62" y="17" text-anchor="middle" fill="white" font-size="13">报价 V2</text>
+      <text x="62" y="48" text-anchor="middle" fill="#494a75" font-size="20" font-weight="650">3 × ¥80</text>
+      <path d="M15 63h95" stroke="#b3b4d6" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(172 26) rotate(6 61 39)">
+      <rect width="125" height="81" rx="9" fill="#f8f8ff"/>
+      <path d="M0 9A9 9 0 0 1 9 0h107a9 9 0 0 1 9 9v15H0Z" fill="currentColor" opacity=".8"/>
+      <text x="62" y="17" text-anchor="middle" fill="white" font-size="13">申请草稿</text>
+      <path d="M14 39h95m-95 12h71" stroke="#b3b4d6" stroke-width="3" stroke-linecap="round"/>
+      <rect x="14" y="59" width="96" height="17" rx="5" fill="#ffdf9c"/>
+      <text x="62" y="72" text-anchor="middle" fill="#694522" font-size="12">提交前确认</text>
+    </g>
+  </symbol>
+
+  <symbol id="quote-source-001" viewBox="0 0 320 124">
+    <desc>打开的原文书页、第42页便笺与模型回答窗口。</desc>
+    <ellipse cx="165" cy="113" rx="143" ry="9" fill="currentColor" opacity=".12" />
+    <path d="M28 74Q77 55 132 80Q181 57 222 74L217 112Q175 98 133 121Q80 99 36 111Z" fill="currentColor" opacity=".8" />
+    <path d="M30 67Q81 49 131 75Q177 51 222 67L217 106Q174 90 133 115Q81 90 36 105Z" fill="#fff9ee" />
+    <path d="M131 75L133 115M47 73Q81 65 114 79M49 80Q83 73 113 85M51 87Q82 79 115 93M150 80Q177 68 203 74M151 88Q178 76 202 82M154 95Q180 83 203 89" stroke="#b1a0d6" stroke-width="2.4" stroke-linecap="round" />
+    <g transform="rotate(-8 109 91)">
+      <rect x="84" y="77" width="52" height="28" rx="3" fill="#ffdb86" />
+      <text x="110" y="95" text-anchor="middle" fill="#654114" font-size="14" font-weight="650">第 42 页</text>
+    </g>
+    <g transform="rotate(9 226 56)">
+      <rect x="169" y="19" width="113" height="72" rx="11" fill="#f6f1ff" />
+      <path d="M169 30a11 11 0 0 1 11-11h91a11 11 0 0 1 11 11v13H169Z" fill="currentColor" opacity=".82" />
+      <circle cx="183" cy="31" r="3" fill="white" />
+      <circle cx="193" cy="31" r="3" fill="white" opacity=".65" />
+      <path d="M182 56h86m-86 12h69m-69 12h42" stroke="#baabe9" stroke-width="4" stroke-linecap="round" />
+    </g>
+  </symbol>
+
+  <symbol id="webpage-instruction-001" viewBox="0 0 320 124">
+    <desc>社团活动网页及其附带的指令文字，学生将对照摘要任务。</desc>
+    <ellipse cx="172" cy="113" rx="122" ry="9" fill="currentColor" opacity=".12" />
+    <g transform="rotate(-8 140 63)">
+      <rect x="53" y="20" width="181" height="96" rx="10" fill="#f5f8ff" />
+      <path d="M53 30a10 10 0 0 1 10-10h161a10 10 0 0 1 10 10v13H53Z" fill="currentColor" opacity=".8" />
+      <circle cx="67" cy="31" r="3" fill="#fff" />
+      <circle cx="77" cy="31" r="3" fill="#fff" opacity=".7" />
+      <rect x="65" y="54" width="45" height="32" rx="5" fill="#bed7fc" />
+      <path d="m67 83 13-14 7 7 8-10 13 17" stroke="#6da1e8" stroke-width="3" />
+      <path d="M122 55h97m-97 11h72m-72 10h81M66 96h148m-148 9h117" stroke="#bdcff0" stroke-width="4" stroke-linecap="round" />
+    </g>
+    <g transform="rotate(5 215 86)">
+      <rect x="148" y="64" width="135" height="43" rx="8" fill="#fff7ed" stroke="#fff" stroke-width="3" />
+      <path d="M161 77h71m-71 12h91m-91 9h56" stroke="#e9a772" stroke-width="4" stroke-linecap="round" />
+    </g>
+    <path d="m267 86 6 26 7-7 7 10 6-4-7-10 10-3Z" fill="currentColor" stroke="#fff" stroke-width="2" stroke-linejoin="round" />
+  </symbol>
+
+  <symbol id="chat-redaction-001" viewBox="0 0 320 124">
+    <desc>群聊摘要、代号A与仍可识别的线索，由放大镜提示复核。</desc>
+    <ellipse cx="166" cy="111" rx="128" ry="9" fill="currentColor" opacity=".12" />
+    <g transform="rotate(-8 146 59)">
+      <rect x="63" y="20" width="184" height="91" rx="11" fill="#f6fdf9" />
+      <path d="M63 31a11 11 0 0 1 11-11h162a11 11 0 0 1 11 11v14H63Z" fill="currentColor" opacity=".78" />
+      <text x="78" y="37" fill="#fff" font-size="13" font-weight="650">群聊摘要</text>
+      <circle cx="83" cy="64" r="10" fill="#d6efe7" />
+      <text x="83" y="68" fill="#2a7464" text-anchor="middle" font-size="12" font-weight="650">A</text>
+      <rect x="110" y="59" width="36" height="9" rx="4" fill="#ffdc8d" />
+      <rect x="127" y="80" width="45" height="9" rx="4" fill="#ffdc8d" />
+      <path d="M101 63h115M78 84h133M78 96h106" stroke="#80ac9e" stroke-width="3" stroke-linecap="round" />
+    </g>
+    <path d="m246 88 26 25" stroke="#f4a83d" stroke-width="11" stroke-linecap="round" />
+    <circle cx="234" cy="73" r="25" fill="#effffb" fill-opacity=".84" stroke="#ffca64" stroke-width="6" />
+    <circle cx="234" cy="67" r="7" fill="currentColor" opacity=".8" />
+    <path d="M222 84a12 12 0 0 1 24 0Z" fill="currentColor" opacity=".8" />
+  </symbol>
+</svg>

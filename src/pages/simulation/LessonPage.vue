@@ -43,12 +43,16 @@ const stages = [
 ]
 const back = computed(() => ({
   path: '/simulation',
-  query: categories.some((c) => c.id === route.query.category)
-    ? {
-        category: route.query.category,
-        ...(route.query.basics === 'closed' ? { basics: 'closed' } : {}),
-      }
-    : {},
+  query: {
+    q: typeof route.query.q === 'string' ? route.query.q : undefined,
+    ...(categories.some((c) => c.id === route.query.category)
+      ? {
+          category: route.query.category,
+          basics: route.query.basics === 'open' || route.query.basics === 'closed'
+            ? route.query.basics : undefined,
+        }
+      : {}),
+  },
 }))
 const categoryFocus = computed(() =>
   lesson.value ? categoryCaseFocus(lesson.value.category, lesson.value.id) : '',
@@ -223,7 +227,7 @@ function undoRestart() {
   }
 }
 onMounted(() => {
-  document.title = '仿真实验｜大模型安全交互式教学平台'
+  document.title = '案例实验｜大模型安全交互式教学平台'
 })
 </script>
 <template>
