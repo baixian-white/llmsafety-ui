@@ -1,0 +1,25 @@
+.scroll-table { min-width:0; max-height:clamp(240px,40vh,420px); overflow:auto; border:1px solid var(--lab-line); border-radius:11px; background:var(--lab-panel) }
+table { width:100%; table-layout:fixed; font-size:var(--minor); text-align:left; border-collapse:separate; border-spacing:0 }
+th,td { padding:11px 12px; overflow-wrap:anywhere; font-variant-numeric:tabular-nums }
+th { position:sticky; top:0; z-index:1; color:var(--lab-muted); background:var(--lab-wash); font-weight:600 }
+td { border-top:1px solid var(--lab-line); color:var(--lab-secondary) }
+button { display:inline-flex; gap:5px; align-items:center; justify-content:center; border-radius:8px; padding:7px 10px; font-size:var(--minor); font-weight:600; color:var(--lab-secondary); background:var(--lab-wash) }
+button:hover:enabled,button.tint { color:var(--lab-ink); background:var(--step) }
+button.apply,button.apply:hover { background:var(--accent); color:#fff }
+button:disabled { opacity:.52 }
+button svg { width:16px; height:16px }
+input,select { display:block; width:100%; min-width:0; padding:6px 8px; border:1px solid var(--lab-line); border-radius:7px; background:var(--lab-panel); color:var(--lab-text); font-size:var(--minor) }
+select { appearance:auto; cursor:pointer }
+input:focus,select:focus { outline:2px solid var(--lab-tint); outline-offset:1px }
+.tip { font-size:var(--minor); color:var(--lab-muted); line-height:1.65; text-wrap:pretty }
+@media(max-width:1050px) {
+  th,td { padding:9px 7px }
+  input,select { padding:6px 4px }
+  button { padding:7px }
+}
+@media(max-width:620px) {
+  th,td { font-size:12px; padding:9px 5px }
+  th { padding:8px 4px }
+  button { font-size:12px }
+  .scroll-table { max-height:55vh }
+}

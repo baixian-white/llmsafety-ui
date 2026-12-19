@@ -1,0 +1,59 @@
+.store { display:flex; flex-direction:column; overflow:hidden }
+.shop-cover { position:relative; display:flex; align-items:center; background:linear-gradient(111deg,var(--cover-start),var(--cover-end)); padding:var(--gap) var(--inset); isolation:isolate }
+.parcel { position:absolute; right:2%; bottom:0; width:48%; height:96%; z-index:-1 }
+.shop-cover h2 { font-size:clamp(21px,1.7vw,26px); font-weight:720; margin:4px 0 7px }
+.shop-name,.identity,.search,button,.line,.order-info div,.order-info b,.field,.event-picker { display:flex; align-items:center; gap:7px }
+.shop-name { font-size:var(--minor); font-weight:620; color:var(--lab-ink) }
+.identity { width:fit-content; position:relative; font-size:var(--minor); color:var(--lab-secondary) }
+.identity span { color:var(--lab-muted) }
+.identity:has(select) { padding:3px 7px; background:var(--lab-panel); border-radius:6px }
+.identity select,.field select { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer }
+.identity:focus-within,.field:focus-within,input:focus { outline:2px solid var(--lab-purple); outline-offset:2px }
+.store-body { display:flex; flex-direction:column; padding:var(--inset); flex:1 }
+.line { justify-content:space-between; flex-wrap:wrap; font-size:var(--minor); color:var(--lab-muted) }
+label,h3 { color:var(--lab-text); font-size:var(--body); font-weight:640 }
+.search { gap:10px; margin-top:10px }
+.field,input,.event-picker select { position:relative; background:var(--lab-panel); border:1px solid var(--lab-line); min-width:0; flex:1; border-radius:10px; padding:0 12px; height:44px; font-weight:550 }
+.field svg { color:var(--lab-muted); margin-left:auto }
+.field:hover { border-color:var(--lab-tint) }
+.marker { font-weight:600; font-size:var(--minor); color:var(--lab-warn); background:var(--lab-error-bg); border-radius:6px; padding:3px 6px }
+.single-value { padding:3px 6px; border-radius:6px; font-size:var(--minor); background:var(--lab-ok-bg); color:var(--lab-success) }
+button { padding:0 17px; height:44px; border-radius:10px; color:white; background:var(--accent); font-weight:600 }
+button:enabled:hover { filter:brightness(1.08) }
+button:disabled { opacity:.55 }
+.store .recheck { color:var(--lab-ink); font-size:var(--minor); background:transparent; height:auto; padding:0 }
+.recheck:hover { text-decoration:underline }
+.event-picker { margin-top:12px; gap:12px; font-size:var(--minor) }
+.event-picker select { height:36px; font-weight:500; color:var(--lab-secondary) }
+.receipt-title { border-top:1px dashed var(--lab-line); margin-top:var(--inset); padding-top:var(--gap) }
+.receipts { display:flex; flex-direction:column; gap:10px; margin-top:12px; flex:1 }
+article,.empty { display:flex; align-items:center; gap:12px; background:var(--lab-wash); border-radius:12px; border:1px solid transparent; padding:14px }
+article.leak { background:var(--lab-error-bg); border-color:var(--risk-line) }
+.thumbnail { width:46px; height:46px; flex:none; display:grid; place-items:center; border-radius:10px; color:var(--lab-ink); background:var(--lab-panel) }
+.thumbnail svg,.empty svg { width:25px; height:25px }
+.order-info { min-width:0 }
+.order-info strong span { margin-left:5px; font-size:var(--minor); color:var(--lab-muted); font-weight:500 }
+.order-info div { color:var(--lab-muted); margin-top:3px; flex-wrap:wrap; gap:3px 7px; font-size:var(--minor) }
+.order-info b { color:var(--lab-warn); gap:3px; font-weight:650 }
+.order-info b svg { width:14px; height:14px }
+.price { margin-left:auto; font-size:1.15em; letter-spacing:.01em }
+.empty { justify-content:center; color:var(--lab-muted); min-height:88px; font-size:var(--minor) }
+.loading { width:19px; height:19px; border-radius:50%; border:2px solid var(--lab-tint); border-top-color:var(--lab-ink); animation:spin .8s linear infinite }
+@keyframes spin { to {transform:rotate(360deg)} }
+@media (max-height:890px), (max-width:1000px) {
+  .shop-cover { padding-block:12px }
+  .shop-cover h2 { font-size:21px; margin:2px 0 4px }
+  .field,input,button { height:39px }
+  .search,.receipts { margin-top:8px }
+  article { padding:9px 11px; gap:9px }
+  .thumbnail { width:38px; height:38px }
+}
+@media (max-width:1150px) {
+  .field,input { padding-inline:8px; gap:4px }
+  .marker { padding:3px; font-size:12px }
+  button { padding-inline:12px }
+  .thumbnail { width:35px; height:35px }
+  .price { font-size:1.05em }
+}
+@media(max-width:385px) { button svg,.thumbnail { display:none } }
+@media(prefers-reduced-motion: reduce) { .loading { animation:none } }

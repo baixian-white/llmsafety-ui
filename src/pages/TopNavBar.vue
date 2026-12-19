@@ -5,16 +5,16 @@
                 <!-- 用相对路径引用图片 -->
                 <img src="../assets/logo.png" alt="Logo" class="size-8 mr-2 shrink-0" />
 
-                <span class="text-base sm:text-xl xl:text-2xl font-medium text-purple font-sans truncate">
-                     <span class="text-primary">大模型安全交互式教学平台</span>
+                <span class="text-base sm:text-xl 2xl:text-2xl font-medium text-primary font-sans truncate max-[420px]:text-sm">
+                    大模型安全<span class="max-[420px]:block">交互式教学平台</span>
                 </span>
             </a>
-            <NavigationMenu class="hidden xl:block">
-                <NavigationMenuList>
+            <NavigationMenu class="hidden xl:block xl:max-2xl:text-sm">
+                <NavigationMenuList class="xl:max-2xl:gap-px">
                     <NavigationMenuItem v-for="(item, index) in navItems" :key="index">
                         <template v-if="item.children && item.children.length">
                             <NavigationMenuTrigger
-                                class="px-2 hover:bg-transparent! hover:text-purple! text-md font-medium bg-transparent dark:bg-transparent"
+                                class="px-2 xl:max-2xl:px-1 xl:max-2xl:text-sm hover:bg-transparent! hover:text-purple! text-md font-medium bg-transparent dark:bg-transparent"
                                 @mouseenter="item.hover = true" @mouseleave="item.hover = false">
                                 {{ item.title }}
                                 <IconMenuToClose v-if="item.hover" class="ml-1 size-5" />
@@ -39,11 +39,11 @@
                             </NavigationMenuContent>
                         </template>
                         <template v-else>
-                            <NavigationMenuLink as-child class="text-md">
+                            <NavigationMenuLink as-child class="text-md" :active="$route.path === item.href">
                                 <RouterLink :to="item.href"
-                                    class="group/link items-center flex-row flex-shrink-0 hover:text-purple hover:bg-transparent dark:hover:bg-transparent font-medium p-2 rounded-md">
+                                    class="group/link items-center flex-row flex-shrink-0 whitespace-nowrap hover:text-purple hover:bg-transparent dark:hover:bg-transparent aria-[current=page]:text-purple dark:aria-[current=page]:text-purple-300 font-medium p-2 xl:max-2xl:px-1 rounded-md">
                                     {{ item.title }}
-                                    <IconExternalLink class="group-active/link:text-primary size-5" />
+                                    <IconExternalLink class="hidden min-[1680px]:block group-active/link:text-primary size-5" />
                                 </RouterLink>
                             </NavigationMenuLink>
                         </template>
@@ -56,27 +56,27 @@
             <div class="flex items-center gap-1 shrink-0">
                 <Button @click="toggleDark()" variant="ghost" size="icon"
                     class=" bg-transparent dark:bg-transparent hover:bg-accent hover:text-purple dark:text-foreground dark:hover:bg-background dark:hover:text-purple">
-                    <Icon icon="line-md:moon-to-sunny-outline-loop-transition"
+                    <IconSunny
                         class="size-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-                    <Icon icon="line-md:sunny-outline-to-moon-loop-transition"
+                    <IconMoon
                         class="absolute size-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
                     <span class="sr-only">切换主题</span>
                 </Button>
                 <Button @click="toggleNavbarVisibility" variant="ghost" size="icon"
                     class=" bg-transparent dark:bg-transparent hover:bg-accent hover:text-purple dark:text-foreground dark:hover:bg-background dark:hover:text-purple">
-                    <Icon icon="lucide:maximize" class="size-4" />
+                    <IconMaximize class="size-4" />
                     <span class="sr-only">隐藏导航栏</span>
                 </Button>
 
                 <!-- 窄屏汉堡按钮：桌面导航放不下时（< xl）才出现 -->
-                <button class="xl:hidden p-2" @click="isOpen = !isOpen">
+                <button class="xl:hidden p-2" :aria-expanded="isOpen" aria-label="切换导航菜单" @click="isOpen = !isOpen">
                     <IconMenuToClose v-if="isOpen" class="size-5" />
                     <IconCloseToMenu v-else class="size-5" />
                 </button>
             </div>
         </div>
         <transition name="menu-fade">
-            <div v-if="isOpen" class="xl:hidden rounded-b-lg relative w-full shadow-primary/10 shadow-lg overflow-hidden"
+            <div v-if="isOpen" class="xl:hidden rounded-b-lg relative w-full shadow-primary/10 shadow-lg max-h-[calc(100dvh-3.5rem)] overflow-y-auto bg-background/95"
                 style="top: 100%;">
                 <ul class="flex flex-col p-4 space-y-1">
                     <li v-for="(item, index) in navItems" :key="index">
@@ -119,8 +119,7 @@
                     <li>
                         <button @click="toggleDark()"
                             class="w-full flex items-center justify-center pt-1 rounded-lg font-medium text-slate-700 dark:text-slate-300 transition-colors duration-200">
-                            <Icon :icon="isDark ? 'line-md:moon-rising-alt-loop' : 'line-md:sun-rising-loop'"
-                                class="mr-2 text-lg"></Icon>
+                            <component :is="isDark ? IconMoonRising : IconSunRising" class="mr-2 text-lg" />
                             切换主题
                         </button>
                     </li>
@@ -130,13 +129,14 @@
     </header>
     <Button v-if="isNavbarManuallyHidden" @click="toggleNavbarVisibility" variant="ghost" size="icon"
         class="inline-flex fixed top-2 right-4 z-[60] bg-background/80 backdrop-blur-md shadow-md hover:bg-accent hover:text-purple">
-        <Icon icon="lucide:minimize" class="size-4" />
+        <IconMinimize class="size-4" />
         <span class="sr-only">显示导航栏</span>
     </Button>
 </template>
 <script setup lang="ts">
 import { onMounted, onUnmounted, reactive, ref } from 'vue'
 import { useDark, useToggle } from '@vueuse/core'
+import { platformName, platformPath } from './web-lab/routes'
 import { Button } from '@/components/ui/button'
 import {
     NavigationMenu,
@@ -150,7 +150,12 @@ import { Card } from '@/components/ui/card'
 import IconExternalLink from '@/components/icons/icon-external-link.vue'
 import IconMenuToClose from '@/components/icons/icon-menu-to-close.vue'
 import IconCloseToMenu from '@/components/icons/icon-close-to-menu.vue'
-import { Icon } from '@iconify/vue'
+import IconSunny from '~icons/line-md/moon-to-sunny-outline-loop-transition'
+import IconMoon from '~icons/line-md/sunny-outline-to-moon-loop-transition'
+import IconMoonRising from '~icons/line-md/moon-rising-alt-loop'
+import IconSunRising from '~icons/line-md/sun-rising-loop'
+import IconMaximize from '~icons/lucide/maximize'
+import IconMinimize from '~icons/lucide/minimize'
 
 interface NavItem {
     title: string
@@ -262,6 +267,10 @@ const navItems = reactive<NavItem[]>([
     {
         title: '测试平台',
         href: '/solution/adversarial-test',
+    },
+    {
+        title: platformName,
+        href: platformPath,
     }
     
     // {

@@ -8,7 +8,6 @@ import {
   useForwardPropsEmits,
 } from 'reka-ui'
 import { cn } from '@/lib/utils'
-import NavigationMenuViewport from './NavigationMenuViewport.vue'
 
 const props = withDefaults(defineProps<NavigationMenuRootProps & {
   class?: HTMLAttributes['class']
@@ -30,6 +29,5 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
     :class="cn('group/navigation-menu relative flex max-w-max flex-1 items-center justify-center', props.class)"
   >
     <slot />
-    <!-- <NavigationMenuViewport v-if="viewport" /> -->
   </NavigationMenuRoot>
 </template>

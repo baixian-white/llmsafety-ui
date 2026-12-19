@@ -3,6 +3,7 @@ import { createApp } from 'vue'
 import App from './App.vue'
 import { MotionPlugin } from '@vueuse/motion' // 1. 导入插件
 import {createRouter,createWebHistory} from 'vue-router'
+import { securityRoutes } from './pages/web-lab/routes'
 
 
 console.log("API_BASE =", import.meta.env.VITE_API_BASE)
@@ -148,6 +149,7 @@ const routes = [
     name: '对抗性攻击测试',
     component: () => import('./pages/solution/AdversarialTest.vue'),
   },
+  ...securityRoutes,
   {
     path: '/solution/threat-intelligence',
     name: '威胁情报分析',

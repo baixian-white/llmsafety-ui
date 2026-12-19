@@ -1,0 +1,29 @@
+.comparing .summary { scroll-margin-top:62px }
+.waiting-query { padding:var(--inset); display:flex; flex-direction:column }
+.waiting-query h2 { font-size:calc(var(--body) + 3px); border-bottom:1px solid var(--lab-line); padding-bottom:var(--gap) }
+.waiting-query>div { display:grid; align-content:center; justify-items:center; text-align:center; gap:8px; flex:1; min-height:155px }
+.waiting-query .signal { color:var(--lab-ink); background:var(--step) }
+.waiting-query p { font-size:var(--minor); color:var(--lab-muted) }
+.practice-pane { display:flex; flex-direction:column; min-width:0; align-self:stretch; overflow:hidden }
+.practice-pane :deep(.trace) { border:none; border-radius:0; box-shadow:none; flex:1; padding-top:9px }
+.practice-pane :deep(.steps) { justify-content:flex-start; gap:var(--gap) }
+.practice-pane :deep(.top-line) { padding-bottom:5px }
+.practice-pane :deep(.top-line h2) { font-size:var(--body) }
+.practice-pane :deep(.top-line h2 svg) { display:none }
+.practice-pane :deep(.records td) { padding-block:6px }
+.practice-tabs { display:flex; align-items:center; border-bottom:1px solid var(--lab-line); background:var(--lab-panel); padding-inline:var(--inset); gap:clamp(16px,2vw,32px) }
+.practice-tabs button { display:flex; align-items:center; justify-content:center; gap:6px; border-bottom:3px solid transparent; padding:13px 3px 10px; font-weight:620; color:var(--lab-muted); font-size:var(--body) }
+.practice-tabs button[aria-pressed=true] { color:var(--lab-ink); border-bottom-color:var(--lab-purple) }
+.practice-tabs button:enabled:hover { color:var(--lab-ink) }
+.practicing button:disabled { opacity:.55 }
+.practice-tabs b { background:var(--step); padding:0 7px; font-size:12px; border-radius:6px; color:var(--lab-ink) }
+@media (max-width:620px) {
+  .practice-tabs { gap:2px; padding:0 6px; justify-content:space-around }
+  .practice-tabs button { font-size:13px; gap:3px }
+  .practice-tabs button svg { display:none }
+}
+@media (max-height:850px) and (min-width:880px) {
+  .practice-tabs button { padding-block:8px 5px }
+  .practice-pane :deep(.trace) { padding-block:9px }
+  .practice-pane :deep(.records td) { padding-block:4px }
+}
