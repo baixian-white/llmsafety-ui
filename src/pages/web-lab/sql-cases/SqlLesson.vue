@@ -7,6 +7,7 @@ import {
   ShoppingBag, Ticket, TriangleAlert, History, ListOrdered,
 } from 'lucide-vue-next'
 import { useLabStage } from '../useLabStage'
+import { setLauncherTarget } from '@/features/assistant/launcher'
 import type { Phase } from '../order-lesson/lesson'
 import { useOrderLesson } from '../order-lesson/useOrderLesson'
 import Storefront from '../order-lesson/Storefront.vue'
@@ -133,6 +134,7 @@ function submit() {
           </template>
         </nav>
         <div class="extras">
+          <span :ref="setLauncherTarget" class="inline-flex"></span>
           <button class="plain" :disabled="editing" :aria-pressed="free" @click="change(free ? 'normal' : 'practice')"><FlaskConical />自由演练</button>
           <button class="plain" :disabled="editing" :title="practicing ? '恢复示例订单和默认设置，保留实验记录' : '重置'" @click="resetLesson"><RotateCcw />重置</button>
         </div>

@@ -7,6 +7,7 @@ import {
   Shield, ShieldAlert, ShieldCheck, TriangleAlert,
 } from 'lucide-vue-next'
 import { useLabStage } from '../useLabStage'
+import { setLauncherTarget } from '@/features/assistant/launcher'
 import { cases, phases, type CaseId, type Lesson } from './catalog'
 import { useXssLesson, type RecordItem } from './useXssLesson'
 import SceneDesk from './SceneDesk.vue'
@@ -106,6 +107,7 @@ onBeforeUnmount(() => { document.title = oldTitle })
           </template>
         </nav>
         <div class="extras">
+          <span :ref="setLauncherTarget" class="inline-flex"></span>
           <button class="plain" :disabled="editing" :aria-pressed="free" @click="change(free ? 'normal' : 'practice')"><FlaskConical />自由演练</button>
           <button class="plain" :disabled="editing" @click="reset(); panel='data'"><RotateCcw />重置</button>
         </div>

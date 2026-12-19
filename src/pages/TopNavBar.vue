@@ -5,7 +5,7 @@
                 <!-- 用相对路径引用图片 -->
                 <img src="../assets/logo.png" alt="Logo" class="size-8 mr-2 shrink-0" />
 
-                <span class="text-base sm:text-xl 2xl:text-2xl font-medium text-primary font-sans truncate max-[420px]:text-sm">
+                <span class="text-base sm:text-xl font-medium text-primary font-sans truncate max-[420px]:text-sm">
                     大模型安全<span class="max-[420px]:block">交互式教学平台</span>
                 </span>
             </a>
@@ -83,11 +83,11 @@
                         <div>
                             <div @click="item.open = !item.open"
                                 class="w-full flex justify-between items-center p-2 rounded-lg hover:bg-purple-50 dark:hover:bg-slate-800 transition-colors duration-200">
-                                <a :href="item.href"
+                                <RouterLink :to="item.href" @click="!item.children && (isOpen = false)"
                                     class="flex items-center gap-1 font-medium text-slate-700 dark:text-slate-300">
                                     {{ item.title }}
                                     <IconExternalLink v-if="!item.children" class="size-5" />
-                                </a>
+                                </RouterLink>
                                 <!-- 如果有子菜单，则显示展开/收起按钮 -->
                                 <button v-if="item.children"
                                     class="p-1 rounded-full hover:bg-purple-100 dark:hover:bg-slate-700">
@@ -101,11 +101,11 @@
                             <div v-if="item.children" :class="['submenu-wrapper', { 'open': item.open }]">
                                 <ul class="submenu pl-3 space-y-1">
                                     <li v-for="(child, key) in item.children" :key="key">
-                                        <a :href="child.href"
+                                        <RouterLink :to="child.href" @click="isOpen = false"
                                             class="flex items-center gap-1 p-2 rounded-md text-slate-600 dark:text-slate-400 hover:bg-purple-50 dark:hover:bg-slate-800 hover:text-purple-600 dark:hover:text-purple-400 transition-colors duration-200">
                                             {{ child.title }}
                                             <IconExternalLink class="size-5" />
-                                        </a>
+                                        </RouterLink>
                                     </li>
                                 </ul>
                             </div>
@@ -263,6 +263,10 @@ const navItems = reactive<NavItem[]>([
             { title: '国外政策', href: '/law4' },
             { title: '政策解读', href: '/law6' }
         ]
+    },
+    {
+        title: '虚拟仿真实验',
+        href: '/experiment',
     },
     {
         title: '测试平台',
