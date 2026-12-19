@@ -1,5 +1,5 @@
 import { computed, ref } from 'vue'
-import { courseAnswer } from './course'
+import { courseAnswer, isDefenseComparison, isEastQuestion } from './course'
 
 const endpoint = '/api/xiaoan'
 export const questionLimit = 1000
@@ -40,7 +40,7 @@ export function useXiaoan() {
     const previous = last.value
     const topic = previous?.topic && !courseAnswer(question) ? previous.topic : undefined
     const local = localReply(question, topic)
-    if (!online.value || (topic && local.source === 'course')) {
+    if (!online.value || isDefenseComparison(question) || isEastQuestion(question) || (topic && local.source === 'course')) {
       turns.value.push(local)
       return
     }

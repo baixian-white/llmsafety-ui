@@ -62,6 +62,10 @@ describe('小安同源问答接口', () => {
       messages: [{ role: 'system', content: expect.stringContaining('小安') }, question, reply, followup],
     })
     expect(JSON.parse(String(init?.body)).messages[2]).toEqual(reply)
+    const instruction = JSON.parse(String(init?.body)).messages[0].content
+    expect(instruction).toContain('网安专业')
+    expect(instruction).toContain('法规')
+    expect(instruction).toContain('不提供攻击步骤')
   })
 
   it('拒绝无效内容、超限请求和跨站请求，不消耗额度', async ({ onTestFinished }) => {

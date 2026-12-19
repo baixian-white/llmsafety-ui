@@ -1,17 +1,39 @@
 import { describe, expect, it } from 'vitest'
-import { courseAnswer, courseQuestions } from './course'
+import { courseAnswer, courseQuestions, searchGuides } from './course'
+
+describe('思政伴学检索', () => {
+  it.each([
+    [' 皖知  1066 ', '生成式人工智能服务管理暂行办法'],
+    ['网络安全法', '中华人民共和国网络安全法'],
+    ['隐私', '中华人民共和国个人信息保护法'],
+    ['gb45438-2025', '人工智能生成合成内容标识办法'],
+  ])('用案例、法名或标准号检索：%s', (term, expected) => {
+    const matches = searchGuides(term)
+    expect(matches.map(g => g.law)).toContain(expected)
+    expect(matches[0]?.url).toMatch(/^https:\/\/www\.cac\.gov\.cn\//)
+  })
+
+  it('没有命中时不推荐无关条文，清空检索后可恢复', () => {
+    expect(searchGuides('无关主题XYZ')).toEqual([])
+    expect(searchGuides('  ').length).toBeGreaterThan(1)
+  })
+})
 
 describe('小安的本地课程问答', () => {
   it('每个快捷问题都能直接得到对应主题的回答', () => {
     const answers = courseQuestions.map(q => courseAnswer(q))
     expect(answers.slice(0, 3)).toEqual([
-      expect.stringMatching(/幻觉/), expect.stringMatching(/指令/), expect.stringMatching(/隐私|个人信息/),
+      expect.stringMatching(/认证.*授权/), expect.stringMatching(/权限/), expect.stringMatching(/分区/),
     ])
     expect(answers.every(answer => answer?.trim())).toBe(true)
     expect(new Set(answers).size).toBe(answers.length)
   })
 
   it.each([
+    ['IDS 和 IPS 的区别是什么？', /检测.*告警.*阻断/s],
+    ['什么是最小权限原则？', /权限/],
+    ['网络分区有什么用？', /分区/],
+    ['身份认证和授权有什么区别？', /认证.*授权/],
     ['小安，你好！', /小安/],
     ['你是谁？', /小安/],
     ['你叫什么？', /小安/],

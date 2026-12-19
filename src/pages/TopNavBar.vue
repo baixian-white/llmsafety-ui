@@ -2,11 +2,8 @@
     <header ref="navbar" :class="['fixed top-0 rounded-b-lg md:rounded-b-none left-0 right-0 z-50 bg-transparent backdrop-blur-md transition-all duration-300', { 'navbar-hidden': isNavbarHidden || isNavbarManuallyHidden, 'navbar-manually-hidden': isNavbarManuallyHidden }]">
         <div class="container mx-auto flex h-14 items-center justify-between px-4">
             <a href="/" class="flex h-8 items-center min-w-0 mr-3">
-                <!-- 用相对路径引用图片 -->
-                <img src="../assets/logo.png" alt="Logo" class="size-8 mr-2 shrink-0" />
-
-                <span class="text-base sm:text-xl font-medium text-primary font-sans truncate max-[420px]:text-sm">
-                    大模型安全<span class="max-[420px]:block">交互式教学平台</span>
+                <span class="text-base sm:text-lg xl:text-xl font-medium text-primary font-sans truncate max-[420px]:text-sm">
+                    SafeLLM·大模型安全<span class="max-[420px]:block">交互式教学平台</span>
                 </span>
             </a>
             <NavigationMenu class="hidden xl:block xl:max-2xl:text-sm">

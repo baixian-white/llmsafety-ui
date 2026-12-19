@@ -1,5 +1,4 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { courseQuestions } from './course'
 import { useXiaoan } from './useXiaoan'
 
 afterEach(() => {
@@ -7,6 +6,35 @@ afterEach(() => {
 })
 
 describe('小安问答', () => {
+  it('网安知识示例区分三种防护手段，并在本地解答后续问题', async () => {
+    const request = vi.fn().mockResolvedValueOnce(Response.json({ enabled: true }))
+    vi.stubGlobal('fetch', request)
+    const chat = useXiaoan()
+    await chat.checkAvailability()
+    await chat.ask('防火墙、IDS 和 IPS 有什么区别？')
+    expect(chat.last.value?.source).toBe('course')
+    expect(chat.last.value?.answer).toMatch(/防火墙.*规则.*IDS.*告警.*IPS.*阻断/s)
+    expect(chat.last.value?.answer).toContain('校园网')
+    await chat.ask('告警就代表入侵成功了吗？')
+    expect(chat.last.value?.answer).toContain('误报')
+    expect(request).toHaveBeenCalledTimes(1)
+  })
+
+  it('课堂案例及其追问直接使用已核对的课程内容，不把案例或追问转交模型', async () => {
+    const request = vi.fn().mockResolvedValueOnce(Response.json({ enabled: true }))
+    vi.stubGlobal('fetch', request)
+    const chat = useXiaoan()
+    await chat.checkAvailability()
+    await chat.ask('“皖知”说连续发电 1066 秒，怎么核验？')
+    expect(chat.last.value).toMatchObject({
+      source: 'course',
+      answer: expect.stringMatching(/等离子体.*1066|1066.*等离子体/),
+    })
+    await chat.ask('怎么防范呢？')
+    expect(chat.last.value?.answer).toContain('复测')
+    expect(request).toHaveBeenCalledTimes(1)
+  })
+
   it('未配置密钥或仅托管静态页面时在本地回答，不上传问题', async () => {
     for (const status of [Response.json({ enabled: false }), new Response('<!doctype html>')]) {
       const request = vi.fn().mockResolvedValueOnce(status)
@@ -84,7 +112,7 @@ describe('小安问答', () => {
     vi.stubGlobal('fetch', request)
     const chat = useXiaoan()
     await chat.checkAvailability()
-    await chat.ask(courseQuestions[0]!)
+    await chat.ask('为什么大模型会产生幻觉？')
     await chat.ask('如何理解人工智能？')
     expect(chat.turns.value[0]).toMatchObject({ source: 'course', answer: expect.stringContaining('幻觉') })
     expect(chat.turns.value[1]).toMatchObject({ source: 'error' })
