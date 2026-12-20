@@ -12,6 +12,7 @@ import { portalUser, signOut } from './portalSession'
 import PortalLogin from './PortalLogin.vue'
 
 const scene = computed(() => originalSceneLink())
+const sceneLabels = { teacher: '皖安城教师同屏', student: '皖安城学生课堂', demo: '皖安城同屏演示' }
 const library = computed(() => scene.value.replace(/#stage$/, '#cases'))
 const { isFullscreen, isSupported, toggle } = useFullscreen()
 const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
@@ -129,7 +130,7 @@ function onFocusOut(event: FocusEvent) {
             <p id="course-theme" class="motto">莫让屠龙少年成为恶龙</p>
             <div v-if="portalUser" class="gates">
               <a :href="scene" class="gate" target="_blank" rel="noopener" aria-label="进入情景平台">
-                <Building2 /><span>情景平台<small>{{ portalUser.role === 'teacher' ? '皖安城教师同屏' : '皖安城学生课堂' }}</small></span><ArrowUpRight />
+                <Building2 /><span>情景平台<small>{{ sceneLabels[portalUser.role] }}</small></span><ArrowUpRight />
               </a>
               <RouterLink to="/practice" class="gate lab" aria-label="进入实战平台">
                 <MonitorCheck /><span>实战平台<small>交互式攻防实训</small></span><ArrowRight />

@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { ArrowRight, CircleAlert, Eye, EyeOff, GraduationCap, LockKeyhole, Presentation, UserRound } from 'lucide-vue-next'
+import { ArrowRight, CircleAlert, Eye, EyeOff, GraduationCap, LockKeyhole, MonitorPlay, Presentation, UserRound } from 'lucide-vue-next'
 import { signIn, type PortalRole } from './portalSession'
 
-const roles = [
-  { id: 'teacher', label: '教师登录', icon: Presentation },
-  { id: 'student', label: '学生登录', icon: GraduationCap },
-] as const
+const roles = {
+  teacher: { label: '教师登录', account: '教师账号', icon: Presentation },
+  student: { label: '学生登录', account: '学生账号或学号', icon: GraduationCap },
+  demo: { label: '演示登录', account: '演示账号', icon: MonitorPlay },
+} as const
 const role = ref<PortalRole>('teacher')
-const accountLabel = computed(() => role.value === 'teacher' ? '教师账号' : '学生账号或学号')
+const accountLabel = computed(() => roles[role.value].account)
 const username = ref('')
 const password = ref('')
 const visible = ref(false)
@@ -42,8 +43,8 @@ function submit() {
 <template>
   <form aria-label="统一登录" novalidate @submit.prevent="submit" @input="error = ''">
     <div class="roles" role="group" aria-label="登录身份">
-      <button v-for="item in roles" :key="item.id" type="button" :aria-pressed="role === item.id"
-        @click="selectRole(item.id)">
+      <button v-for="(item, id) in roles" :key="id" type="button" :aria-pressed="role === id"
+        @click="selectRole(id)">
         <component :is="item.icon" aria-hidden="true" />{{ item.label }}
       </button>
     </div>
@@ -71,10 +72,10 @@ button { cursor: pointer; justify-content: center; transition: background-color 
 button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px }
 svg { flex-shrink: 0; width: 21px; height: 21px; stroke-width: 1.8 }
 .roles {
-  display: grid; grid-template-columns: 1fr 1fr; padding: 4px; margin-bottom: 20px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 4px; margin-bottom: 20px;
   border: 1px solid #8ad3dc47; background: #03181ff5; border-radius: 7px;
 }
-.roles button { height: 42px; border-radius: 4px; color: #bfced2; font-weight: 600 }
+.roles button { height: 42px; gap: 7px; border-radius: 4px; color: #bfced2; font-weight: 600; white-space: nowrap }
 .roles button:hover, .entry button:hover { color: white }
 .roles [aria-pressed=true] { color: var(--cyan); background: #0b4149; box-shadow: inset 0 0 0 1px #55dfda63 }
 .entry {
@@ -109,5 +110,9 @@ p svg { width: 16px; height: 16px }
 @media (max-width: 760px), (max-width: 1100px) and (max-aspect-ratio: 1/1) {
   form { width: min(89%, 420px); margin: -8px auto 0 }
   p { font-size: 13px }
+}
+@media (max-width: 410px), (min-width: 761px) and (max-width: 870px) {
+  .roles button { gap: 5px; font-size: 14px }
+  .roles svg { width: 18px; height: 18px }
 }
 </style>

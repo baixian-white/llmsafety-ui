@@ -29,6 +29,22 @@ describe('统一入口演示身份', () => {
     expect(sceneLink(1, '/student/')).toBe('/student/#case-1')
   })
 
+  it('演示账号使用独立身份，进入原版和九案同屏演示', () => {
+    expect(signIn('demo', 'yanshi', '123456')).toBe(true)
+    expect(portalUser.value).toEqual({ role: 'demo', label: '演示', username: 'yanshi' })
+    expect(originalSceneLink('/original/')).toBe('/original/#stage')
+    expect(sceneLink(7, '/wanan/')).toBe('/wanan/#civic-stage')
+  })
+
+  it('演示账号不能混用师生入口，密码错误时保持未登录', () => {
+    expect(signIn('teacher', 'yanshi', '123456')).toBe(false)
+    expect(signIn('student', 'yanshi', '123456')).toBe(false)
+    expect(signIn('demo', 'teacher1', '123456')).toBe(false)
+    expect(signIn('demo', '001', '123456')).toBe(false)
+    expect(signIn('demo', 'yanshi', 'wrong')).toBe(false)
+    expect(portalUser.value).toBeNull()
+  })
+
   it('拒绝身份错配、错误密码和缺少前导零的学号', () => {
     expect(signIn('teacher', 'student1', '123456')).toBe(false)
     expect(signIn('teacher', '001', '123456')).toBe(false)
