@@ -23,22 +23,22 @@ const steps = [
   {
     title: '研判', icon: ScanEye, label: '核查授权边界', time: '17:30',
     heading: '查自己的参保进度，为什么多了一条记录？',
-    task: '老周的查询页面多出一条别人的记录。封存个人初判，核对授权范围，再到技术值班室对照登录、服务回传和记录归属。',
+    task: '市民在政务大厅反映查询结果异常。对照脱敏的前台、服务和存储记录，区分已确认的事实与仍待查证的问题。',
   },
   {
     title: '抉择', icon: Scale, label: '权衡处置方案', time: '17:40',
-    heading: '查询暂停后，三件申请今天还能办吗？',
-    task: '陈晓雨要陪父亲做检查，17:45 前等一个回电。小组会商接件方案，核实哪些通道能用，说明谁能先办、谁还要等。',
+    heading: '暂停异常查询，还是暂停全部线上办理？',
+    task: '急诊备案即将截止。核实独立受理通道能否继续服务，提出小组方案，说明如何兼顾隐私保护和紧急就医。',
   },
   {
-    title: '实战', icon: ShieldCheck, label: '核对复测报告', time: '17:50',
-    heading: '复测通过，就能恢复医保查询吗？',
-    task: '在 Web 实战平台复核校园报名样例。返回技术验收室，等教师发放李工的医保复测报告，作出验收判断，再到医院联络席核实受理情况、答复家属。',
+    title: '实战', icon: ShieldCheck, label: '验证防护效果', time: '17:50',
+    heading: '两条防线，能否同时守住查询和权限边界？',
+    task: '在脱敏样本上分别复测参数化查询和服务端权限隔离。比较各轮结果，记录仍需核查的风险与恢复条件。',
   },
   {
     title: '反思', icon: FileCheck2, label: '回访业务现场', time: '18:00',
-    heading: '大厅下班了，还有谁在等一个答复？',
-    task: '帮吴阿姨读懂短信，约好赵师傅的回电时间，答复老周的隐私疑问。对照当班结果，决定保留还是修订最初的判断。',
+    heading: '急件有没有受理，市民能不能得到答复？',
+    task: '回到政务大厅，核对受理凭据和市民回访记录。结合业务结果重新审视最初的判断，说明哪些决定需要修正。',
   },
 ]
 const current = computed(() => steps[active.value]!)
@@ -160,10 +160,11 @@ function onFocusOut(event: FocusEvent) {
           <div id="lesson-detail" class="lesson-detail">
             <img src="/practice/7.jpg" alt="皖安市政务服务中心的医保服务大厅" loading="lazy">
             <div aria-live="polite">
-              <p class="case-label"><span>{{ current.time }}</span>第 7 案 · 医保告警：最后的三十分钟</p>
+              <p class="case-label"><span>{{ current.time }}</span>第 11 章 · 数字为民</p>
               <h3>{{ current.heading }}</h3>
               <p class="task">{{ current.task }}</p>
-              <a :href="sceneLink(7)" target="_blank" rel="noopener">进入第 7 案课堂 <ArrowUpRight /></a>
+              <RouterLink v-if="active === 2" to="/practice/7">进入防护工作台 <ArrowRight /></RouterLink>
+              <a v-else :href="sceneLink(7)" target="_blank" rel="noopener">进入九案联动课堂 <ArrowUpRight /></a>
             </div>
           </div>
           <p class="principle">以情景立界，以实战验技，以数智伴学</p>

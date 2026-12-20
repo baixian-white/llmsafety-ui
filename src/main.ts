@@ -334,7 +334,7 @@ scrollBehavior: () => ({ top: 0 }),
 })
 router.afterEach(to => {
   if (to.meta.portal) document.title = '守护皖安 | 网络攻击与防护 · 安徽大学'
-  else document.title = to.meta.practice || to.meta.classroom
+  else document.title = to.meta.practice
     ? `${to.meta.title} | 守护皖安 · 网络空间安全交互式攻防实战平台`
     : 'SafeLLM·大模型安全交互式教学平台'
 })

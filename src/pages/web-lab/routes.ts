@@ -15,11 +15,6 @@ function redirectTo(topic: 'sql' | 'xss') {
 
 export const securityRoutes: RouteRecordRaw[] = [
   { path: platformPath, name: platformName, component: () => import('./SecurityLab.vue') },
-  {
-    path: `${platformPath}/classroom`, name: 'CampusClassroom',
-    meta: { classroom: true, title: '校园活动报名复核' },
-    component: () => import('./CampusClassroom.vue'),
-  },
   { path: '/solution/sql-injection', name: 'SQL 注入测试平台', redirect: redirectTo('sql') },
   { path: '/solution/xss-attack', name: 'XSS 攻击测试平台', redirect: redirectTo('xss') },
 ]
