@@ -12,6 +12,7 @@ export type Attempt<R> = { control: R; result: R }
 export function useSession<K extends string, R extends { stopped: boolean }>(
   empty: () => boolean,
   run: (layers: K[]) => Attempt<R>,
+  options: { manual?: boolean } = {},
 ) {
   const phase = ref<Phase>('normal')
   const checkingNormal = ref(false)
@@ -20,12 +21,12 @@ export function useSession<K extends string, R extends { stopped: boolean }>(
   const defense = shallowRef<K[]>([])
   const practice = shallowRef<K[]>([])
   const enabled = computed(() => free.value ? practice.value : comparing.value ? defense.value : [])
-  // Guided demonstrations can run automatically. A comparison has no outcome
-  // until its form submits, even if the switches return to their original state.
+  // Manual labs keep a submitted snapshot even for the two introductory phases.
+  // The other consumers retain their existing guided playback.
   const comparison = shallowRef<Attempt<R>>()
   const exercise = shallowRef<Attempt<R>>()
   const attempt = computed(() => {
-    if (comparing.value) return free.value ? exercise.value : comparison.value
+    if (options.manual || comparing.value) return free.value ? exercise.value : comparison.value
     return run([])
   })
   const pending = computed(() => !attempt.value)
@@ -57,7 +58,7 @@ export function useSession<K extends string, R extends { stopped: boolean }>(
     timer = setTimeout(advance, 2600)
   }
   function submit() {
-    if (!comparing.value || empty() || playing.value) return
+    if ((!options.manual && !comparing.value) || empty() || playing.value) return
     const target = free.value ? exercise : comparison
     target.value = run([...enabled.value])
     seek(3)
@@ -67,9 +68,10 @@ export function useSession<K extends string, R extends { stopped: boolean }>(
     pause()
     checkingNormal.value = false
     comparison.value = undefined
+    if (options.manual) exercise.value = undefined
     phase.value = next
     step.value = 3
-    if (next === 'incident') play(true)
+    if (!options.manual && next === 'incident') play(true)
   }
   function changed() {
     pause()

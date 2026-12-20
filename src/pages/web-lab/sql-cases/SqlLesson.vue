@@ -145,7 +145,10 @@ function submit() {
           :data-effective="done && item.on && item.effective" :aria-label="item.title" :title="item.hint"
           class="sheet" @click="item.toggle()">
           <span><component :is="layerIcons[item.key]" />{{ item.title }}<i /></span>
-          <small :id="'status-' + item.key">{{ done && item.on ? item.status : item.hint }}</small>
+          <small :id="'status-' + item.key">
+            {{ item.hint }}
+            <b v-if="done && item.on" class="strategy-result">{{ item.status }}</b>
+          </small>
         </button>
       </section>
       <div class="panels">

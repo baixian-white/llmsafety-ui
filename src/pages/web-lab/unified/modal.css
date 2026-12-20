@@ -1,0 +1,50 @@
+dialog[open] {
+  margin: auto;
+  padding: clamp(14px, 2vw, 26px);
+  border-radius: 18px;
+  background: var(--lab-panel);
+  color: var(--lab-text);
+  border: 1px solid var(--lab-line);
+  box-shadow: var(--lab-shadow);
+  width: min(var(--modal-width, 1024px), 96vw);
+  max-height: 90dvh;
+}
+dialog::backdrop {
+  background: #19123370;
+  backdrop-filter: blur(3px);
+}
+header,
+footer,
+button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+header {
+  justify-content: space-between;
+  margin-bottom: 9px;
+}
+h2 {
+  font-weight: 700;
+  font-size: 20px;
+}
+button {
+  border-radius: 8px;
+  color: var(--lab-ink);
+  background: var(--lab-soft);
+  padding: 9px 12px;
+  font-weight: 630;
+  font-size: var(--minor);
+}
+button:hover {
+  background: var(--step);
+}
+p {
+  font-size: var(--minor);
+  line-height: 1.7;
+  color: var(--lab-secondary);
+}
+footer {
+  margin-top: 12px;
+}

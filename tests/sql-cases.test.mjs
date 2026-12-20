@@ -70,12 +70,38 @@ test('library: an internal log, a generic public response and prevention are ind
     assert.equal(r.card.logged, error && on('log'))
     assert.equal(r.metrics.泄露, leaked ? 3 : 0)
     assert.equal(Boolean(r.card.message), leaked)
+    assert.equal(r.card.visibleDetails.length, r.metrics.泄露)
+    if (leaked) {
+      assert.match(r.card.message, /书名缺少结束标记/)
+      assert.deepEqual(r.card.visibleDetails, r.rows.map(row => row.cells))
+    } else {
+      assert.deepEqual(r.card.visibleDetails, [])
+    }
     assert.equal(r.rows.filter(row => row.state === 'leak').length, leaked ? 3 : 0)
     assert.equal(r.effects.log.effective, false)
   })
   const borrowed = evaluateCase('library', { input: '边城', event: null })
   assert.equal(borrowed.card.book.stock, 0)
   assert.equal(borrowed.card.error, false)
+})
+
+test('library separates the reader response from diagnostic logging and valid empty searches', () => {
+  const sample = preset('library')
+  const run = (...layers) => evaluateCase('library', sample, layers)
+  const unprotected = run()
+  const logged = run('log')
+  const redacted = run('redact', 'log')
+  const bound = run('binding', 'redact', 'log')
+  assert.deepEqual(logged.card.visibleDetails, unprotected.card.visibleDetails)
+  assert.equal(logged.card.logged, true)
+  assert.equal(redacted.card.error, true)
+  assert.equal(redacted.card.message, '')
+  assert.deepEqual(redacted.card.visibleDetails, [])
+  assert.equal(redacted.rows.filter(row => row.outcome === '隐藏').length, 3)
+  assert.equal(bound.card.error, false)
+  assert.equal(bound.card.logged, false)
+  assert.equal(bound.card.book, undefined)
+  assert.equal(bound.card.visibleDetails.length, 0)
 })
 
 test('only the preset event selector can affect the simulation, never a typed label or a foreign event', () => {
@@ -93,6 +119,7 @@ test('only the preset event selector can affect the simulation, never a typed la
     assert.equal(evaluateCase(id, { input: '图'.repeat(16), event: null }, ['length']).stopped, false)
     const stopped = evaluateCase(id, { input: '图'.repeat(17), event: null }, ['length','binding'])
     assert.ok(stopped.stopped)
+    assert.equal(stopped.size,17)
     assert.equal(stopped.effects.binding.status, '未执行')
   }
 })

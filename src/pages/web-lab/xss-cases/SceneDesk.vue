@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { BookOpen, CalendarDays, ChevronDown, CircleAlert, Cookie, Eye, Info, MapPin, MessageSquare, Search, Send, UserRound } from 'lucide-vue-next'
 import SceneArt from '../SceneArt.vue'
+import ResultCompare from '../sql-cases/ResultCompare.vue'
 import { eventLabel, events, viewers, type Event as EventId, type Sample } from './catalog'
 import type { Lab } from './useXssLesson'
 
@@ -10,6 +11,17 @@ const emit = defineEmits<{ submit: [] }>()
 const { scene, phase, sample, saved, stored, free, rows, result, playing, done, empty, action, edit, readPost, checkNormal } = props.lab
 const icons = { search: Search, board: MessageSquare, preview: CalendarDays }
 const record = computed(() => rows.value[sample.value.index])
+const originalSource = { search:'课程库', board:'教务系统', preview:'活动中心' }
+const resultLabel = computed(() => {
+  const r = result.value
+  if (!done.value || !r) return ''
+  if (r.stopped) return '入口已拦截'
+  if (r.change) return scene.label + '被替换'
+  if (r.notice) return '多出 1 条假通知'
+  if (r.read) return '暴露 ' + r.leaked + ' 项信息'
+  if (r.incident) return '已阻止本次风险'
+  return r.formatted ? '格式对照' : '正常展示'
+})
 const isBoard = scene.id === 'board'
 const getValue = (e: Event) => (e.target as HTMLInputElement | HTMLSelectElement).value
 const hint = computed(() => {
@@ -89,11 +101,11 @@ function update(change: Partial<Sample>) { edit(change) }
       </form>
       <div class="line receipt-title">
         <h3>{{ isBoard ? viewers[sample.viewer] + '看到的留言' : scene.id === 'search' ? '搜索结果' : '活动卡片' }}</h3>
-        <span v-if="done && !result?.stopped">{{ result?.ran ? '模拟页面' : '页面预览' }}</span>
+        <span v-if="resultLabel" class="outcome-label" :class="{danger:result?.affected,good:result?.stopped || (result?.incident && !result.ran)}">{{ resultLabel }}</span>
       </div>
       <div class="receipts" aria-live="polite">
         <template v-if="result && done && !result.stopped">
-          <article :class="{leak:result.change}">
+          <article>
             <span class="thumbnail"><component :is="scene.id === 'search' ? BookOpen : icons[scene.id]" /></span>
             <div class="order-info">
               <small v-if="isBoard">{{ result.author }} · {{ result.saved ? '已存留言' : '刚刚发布' }}</small>
@@ -101,24 +113,37 @@ function update(change: Partial<Sample>) { edit(change) }
               <div class="main-copy" :class="{ bold:scene.id === 'search' || (result.formatted && !result.text) }">
                 {{ scene.id === 'search' ? record.value : result.rendered }}
               </div>
-              <div :class="{changed:result.change}">
+              <div v-if="result.event !== 'change'">
                 <MapPin v-if="scene.id === 'search'"/>{{ scene.label }}
-                <s v-if="result.change">{{ record.original }}</s><strong>{{ result.actual }}</strong>
+                <strong>{{ result.actual }}</strong>
               </div>
             </div>
           </article>
-          <div v-if="result.notice" class="alert-line"><CircleAlert /><div><b>模拟假通知</b>　{{ scene.notice }}</div></div>
+          <ResultCompare v-if="result.event === 'change'" :before="record.original" :after="result.actual"
+            :before-label="originalSource[scene.id] + '记录'" :after-label="'页面' + scene.label"
+            :tone="result.change ? 'risk' : 'safe'"
+            :note="result.change ? '只有页面显示发生变化，' + originalSource[scene.id] + '中的原始记录未改动。' : '页面与原始记录一致，未发生替换。'" />
+          <div v-else-if="result.notice" class="alert-line">
+            <CircleAlert /><div><b>页面新增的假通知</b><p>{{ scene.notice }}</p></div>
+          </div>
           <template v-if="result.event === 'privacy'">
             <div class="privacy" :class="{leaked:result.read}">
               <Eye /><span>{{ scene.privateLabel }}　{{ result.code }}</span><b>{{ result.read ? '可被读取' : '未被读取' }}</b>
             </div>
             <div class="privacy" :class="{leaked:result.cookie}">
-              <Cookie /><span>模拟 Cookie</span><b>{{ result.cookie ? '可被读取' : result.read ? 'HttpOnly 已保护' : '未被读取' }}</b>
+              <Cookie /><span>模拟 Cookie　theme=violet</span><b>{{ result.cookie ? '可被读取' : result.read ? 'HttpOnly 已保护' : '未被读取' }}</b>
             </div>
+            <p v-if="result.read" class="reason">{{ result.cookie ? '页面外观没有变化，但模拟脚本能读取以上两项信息。' : '模拟 Cookie 已受保护，正文里的' + scene.privateLabel + '仍可被读取。' }}</p>
           </template>
-          <p v-else-if="result.change" class="reason">{{ scene.id === 'search' ? '课程库' : '后台' }}记录仍为 {{ record.original }}，仅本次页面显示发生变化。</p>
-          <p v-else-if="isBoard && !result.notice" class="reason">教务系统没有发布额外通知。</p>
+          <p v-else-if="result.event === 'notice'" class="reason">
+            {{ result.notice ? originalSource[scene.id] + '没有发布这条通知。' : '假通知已拦截，' + originalSource[scene.id] + '的记录未改变。' }}
+          </p>
+          <p v-else-if="result.formatted" class="reason">{{ result.text ? '格式标记按原文显示，没有加粗。' : '只有文字加粗，未执行脚本。' }}</p>
+          <p v-else-if="isBoard && result.event === 'plain'" class="reason">教务系统没有发布额外通知。</p>
         </template>
+        <div v-else-if="done && result?.stopped" class="empty">
+          <Info />共 {{ result.length }} 个字符，超过 24 个字符。{{ isBoard ? '留言未保存。' : '页面未更新。' }}
+        </div>
         <div v-else class="empty"><span v-if="playing" class="loading"></span><Info v-else />{{ hint }}</div>
       </div>
     </div>
@@ -144,8 +169,14 @@ input:read-only { background:var(--lab-wash) }
 .order-info .bold { font-weight:700 }
 .order-info .echo { display:block; white-space:pre-wrap }
 .order-info small,.reason { color:var(--lab-muted); font-size:var(--minor) }
-.order-info .changed,.leak .main-copy { color:var(--lab-warn) }
-.changed s { color:var(--lab-muted) }
+.outcome-label { font-weight:650 }
+.outcome-label.danger { color:var(--lab-warn) }
+.outcome-label.good { color:var(--lab-success) }
+.alert-line p { margin-top:2px; color:var(--lab-text) }
+.alert-line { align-items:flex-start }
+.alert-line svg { margin-top:2px }
+.privacy>span { min-width:0 }
+.reason { line-height:1.5 }
 .privacy,.alert-line { padding:8px 11px; color:var(--lab-success); background:var(--lab-ok-bg); border-radius:8px; overflow-wrap:anywhere }
 .privacy b { margin-left:auto; flex:none }
 .privacy.leaked,.alert-line { color:var(--lab-warn); background:var(--lab-error-bg) }

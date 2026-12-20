@@ -1,0 +1,223 @@
+.web-lab {
+  --body: clamp(14px, 1vw, 16px);
+  --minor: clamp(13px, 0.9vw, 14px);
+  --gap: clamp(12px, 1.65vh, 18px);
+  --inset: clamp(14px, 1.3vw, 22px);
+  --lab-panel: #fff;
+  --lab-ground: var(--color-gray-50, #f9fafb);
+  --lab-wash: #f4f5f7;
+  --lab-line: var(--color-gray-200, #e5e7eb);
+  --lab-text: var(--color-gray-900, #101828);
+  --lab-secondary: var(--color-gray-700, #364153);
+  --lab-muted: #586579;
+  --lab-purple: var(--color-purple-500, #ad46ff);
+  --accent: var(--color-purple-600, #9810fa);
+  --lab-ink: var(--color-purple-700, #8200db);
+  --lab-tint: var(--color-purple-300, #dab2ff);
+  --lab-soft: var(--color-purple-50, #faf5ff);
+  --step: #f1e6ff;
+  --lab-success: #057653;
+  --lab-ok-bg: #ecfdf5;
+  --lab-warn: #be2030;
+  --lab-error-bg: #fef2f2;
+  --risk-line: #fbc7ca;
+  --mark: #ffdee2;
+  --amber: #995301;
+  --sand: #fff6e5;
+  --grid: rgb(0 0 0 / 5%);
+  --lab-shadow: 0 10px 15px -3px rgb(0 0 0 / 9%), 0 4px 6px -4px rgb(0 0 0 / 9%);
+  --edge: clamp(16px, 2vw, 36px);
+  --mast: clamp(86px, 11.2vh, 118px);
+  --panel-height: clamp(540px, calc(100dvh - var(--nav-height, 56px) - var(--mast) - 24px), 800px);
+  color: var(--lab-text);
+  font: var(--body)/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+  min-height: 100dvh;
+  background-color: var(--lab-ground);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 2rem 2rem;
+  transition: background-color .35s, color .35s;
+}
+.dark .web-lab {
+  color-scheme: dark;
+  --grid: rgb(255 255 255 / 5%);
+  --lab-panel: #141427;
+  --lab-ground: #0a071a;
+  --lab-wash: #202436;
+  --lab-line: rgb(255 255 255 / 12%);
+  --lab-text: #f9fafb;
+  --lab-secondary: #e5e7eb;
+  --lab-muted: #b8c2d5;
+  --lab-purple: #ab51f5;
+  --lab-ink: #d8b4fe;
+  --lab-tint: #854abe;
+  --lab-soft: #a855f71f;
+  --step: #382653;
+  --lab-success: #6ee7b7;
+  --lab-ok-bg: #0f332c;
+  --lab-warn: #fda4af;
+  --lab-error-bg: #491e31;
+  --risk-line: #913549;
+  --mark: #5e1d34;
+  --amber: #ffcb75;
+  --sand: #45301f;
+  background-image: radial-gradient(ellipse 560px 460px at top left, #c084fc25, transparent),
+    radial-gradient(ellipse 510px 420px at bottom right, #f9a8d41f, transparent),
+    linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: auto, auto, 2rem 2rem, 2rem 2rem;
+}
+.page {
+  max-width: 1880px;
+  margin-inline: auto;
+  padding: var(--nav-height, 56px) var(--edge) 24px;
+}
+.masthead {
+  height: var(--mast);
+  display: grid;
+  align-content: start;
+  padding-top: 7px;
+  text-align: center;
+  gap: 5px;
+}
+.masthead h1 {
+  font-size: clamp(28px, 2.25vw, 36px);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -.045em;
+  background: linear-gradient(to right, var(--lab-text), var(--lab-muted));
+  background-clip: text;
+  color: transparent;
+}
+.masthead p {
+  font-size: clamp(14px, 1.1vw, 18px);
+  font-weight: 600;
+  color: var(--lab-purple);
+  letter-spacing: .035em;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: clamp(207px, calc(20% - 10px), 330px) minmax(0, 1fr);
+  gap: clamp(12px, 1vw, 16px);
+  align-items: start;
+}
+.catalog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-height: var(--panel-height);
+  position: sticky;
+  top: calc(var(--nav-height, 56px) + 10px);
+}
+.rail-card, .lab-card {
+  min-width: 0;
+  border: 1px solid var(--lab-line);
+  border-radius: 14px;
+  background: var(--lab-panel);
+  box-shadow: var(--lab-shadow);
+}
+.rail-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(14px, 2.3vh, 24px) clamp(12px, 1vw, 18px);
+  gap: clamp(12px, 2.15vh, 24px);
+}
+.rail-card h2, .rail-card button, .case-tabs a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: var(--body);
+  font-weight: 650;
+}
+.rail-card h2 {
+  padding-inline: 5px;
+}
+.rail-card svg {
+  color: var(--lab-purple);
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.cases h2 svg { color: var(--color-red-500, #fb2c36) }
+.cases { flex: 1 }
+.course-switch, .case-tabs {
+  display: grid;
+  gap: clamp(8px, 1.25vh, 12px);
+}
+.case-tabs {
+  grid-template-rows: repeat(4, 1fr);
+  flex: 1;
+}
+.case-tabs a, .course-switch button {
+  color: var(--lab-text);
+  padding: 10px clamp(10px, 1vw, 16px);
+  border: 1px solid var(--lab-line);
+  border-radius: 9px;
+  text-align: left;
+  transition: background-color .18s, color .18s, border-color .18s, box-shadow .18s;
+}
+.course-switch button {
+  min-height: clamp(44px, 6.25vh, 64px);
+  cursor: pointer;
+}
+.case-tabs a { box-shadow: 0 1px 3px #0001; }
+.case-tabs small {
+  display: block;
+  font-size: var(--minor);
+  font-weight: 400;
+  color: var(--lab-muted);
+  margin-top: 3px;
+}
+.rail-card :is(a,button):hover {
+  background: var(--lab-soft);
+  border-color: var(--lab-tint);
+}
+.rail-card :is([aria-pressed=true],[aria-current=page]) {
+  border-color: var(--lab-purple);
+  background: var(--lab-purple);
+  color: white;
+  box-shadow: 0 4px 8px -2px #9333ea35;
+}
+.rail-card [aria-pressed=true] svg, .rail-card [aria-current=page] small { color: inherit }
+.rail-card .tick { margin-left: auto; color: white; stroke-width: 2.5 }
+.web-lab :deep(:focus-visible) { outline: 2px solid var(--lab-purple); outline-offset: 2px }
+@media (min-width: 1100px) and (max-height: 780px) {
+  .web-lab { --gap: 10px; --inset: 14px }
+  .rail-card { padding-block: 13px; gap: 12px }
+  .case-tabs a { padding-block: 6px }
+}
+@media (max-height: 635px) {
+  .catalog { position: static }
+}
+@media (max-width: 1099px) {
+  .web-lab { --edge: 15px; --mast: 85px; --panel-height: auto }
+  .workspace { grid-template-columns: minmax(0, 1fr) }
+  .catalog { position: static; display: grid; grid-template-columns: 1fr 2fr; gap: 10px }
+  .rail-card { padding: 7px; gap: 0 }
+  .rail-card h2, .rail-card .tick, .case-tabs small { display: none }
+  .course-switch, .case-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; grid-template-rows: auto }
+  .case-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+  .case-tabs a, .course-switch button { min-height: 38px; justify-content: center; padding: 7px 2px; gap: 5px }
+}
+@media (max-width: 740px) {
+  .web-lab { --edge: 12px; --gap: 10px; --mast: 81px; --inset: 12px }
+  .page { padding-bottom: calc(84px + env(safe-area-inset-bottom)) }
+  .catalog { grid-template-columns: minmax(0,1fr); gap: 6px }
+  .rail-card { padding: 4px; border-radius: 10px; box-shadow: 0 1px 3px #0001 }
+  .course-switch button, .case-tabs a { min-height: 36px; font-size: 13px; padding: 5px 1px; gap: 4px }
+  .case-tabs a { border-color: transparent; box-shadow: none }
+  .masthead h1 { font-size: 25px }
+  .masthead p { font-size: 13px }
+  .workspace { gap: 10px }
+}
+@media (max-width: 369px) {
+  .case-tabs { gap: 0 }
+  .case-tabs a { font-size: 12px; letter-spacing: -.04em }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .masthead { animation: title-in .32s ease-out }
+  .workspace { animation: rise .28s ease-out }
+}
+@media (prefers-reduced-motion: reduce) {
+  .web-lab, .rail-card :is(a, button) { transition: none }
+}
+@keyframes title-in { from { opacity: 0; transform: translateY(-8px) } }
+@keyframes rise { from { opacity: 0; transform: translateY(6px) } }

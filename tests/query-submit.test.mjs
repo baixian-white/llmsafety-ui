@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import { effectScope } from 'vue'
 import { useSession } from '../src/pages/web-lab/sql-cases/useSession.ts'
 import { useOrderLesson } from '../src/pages/web-lab/order-lesson/useOrderLesson.ts'
+import { cases } from '../src/pages/web-lab/xss-cases/catalog.ts'
+import { useXssLesson } from '../src/pages/web-lab/xss-cases/useXssLesson.ts'
 import { useCampusLesson } from '../src/pages/web-lab/sql-cases/useCampusLesson.ts'
 
 function open(t, init) {
@@ -22,6 +24,28 @@ function waiting(lab) {
   assert.equal(lab.summary.value.tone, 'neutral')
   assert.ok(lab.strategies.value.every(s => !s.effective && s.status === s.hint))
 }
+
+test('each defense retains its purpose across submissions, then clears the run-specific status on edit', t => {
+  const labs = [
+    open(t, useOrderLesson),
+    ...['grades','enrollment','library'].map(id => open(t, () => useCampusLesson(id))),
+    ...cases.map(scene => open(t, () => useXssLesson(scene))),
+  ]
+  for (const lab of labs) {
+    lab.selectPhase('defense')
+    for (const initial of lab.strategies.value) {
+      const strategy = () => lab.strategies.value.find(s => s.key === initial.key)
+      assert.ok(initial.hint.length > 5)
+      lab.toggle(initial.key)
+      waiting(lab)
+      lab.submit()
+      assert.equal(strategy().hint,initial.hint)
+      assert.notEqual(strategy().status,initial.hint)
+      lab.toggle(initial.key)
+      waiting(lab)
+    }
+  }
+})
 
 test('switches and playback never run a comparison before form submission', t => {
   const requests = []

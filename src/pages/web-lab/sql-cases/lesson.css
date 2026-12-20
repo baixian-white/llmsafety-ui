@@ -81,10 +81,12 @@ nav button[aria-current] span { background:var(--accent); border-color:var(--acc
 .sheet { min-width:0; background:var(--lab-panel); border-radius:17px; box-shadow:var(--lab-shadow); border:1px solid var(--lab-line) }
 .trace-wrap { display:grid; min-width:0; scroll-margin-top:62px }
 .defenses { display:grid; grid-template-columns:repeat(4,1fr); gap:12px }
-.defenses button { padding:13px 16px; text-align:left; border-radius:12px }
+.defenses button { padding:13px 16px; text-align:left; border-radius:12px; display:flex; flex-direction:column; align-items:stretch }
 .defenses button span { font-weight:630; font-size:var(--body); line-height:1.5 }
 .defenses button span svg { color:var(--lab-muted) }
-.defenses button small { display:block; font-size:var(--minor); margin-top:4px }
+.defenses button small { display:block; font-size:var(--minor); margin-top:4px; line-height:1.5; text-wrap:pretty }
+.strategy-result { display:block; margin-top:3px; font-size:var(--minor); font-weight:650; overflow-wrap:anywhere }
+.strategy-result::before { content:'本次 · '; font-weight:500 }
 .defenses button:hover { border-color:var(--lab-tint) }
 .defenses i { width:33px; height:19px; flex:none; margin-left:auto; padding:3px; background:#959db0; border-radius:10px }
 .defenses i::after { content:''; display:block; height:13px; width:13px; background:white; border-radius:50%; transition:transform .18s }
@@ -95,6 +97,9 @@ nav button[aria-current] span { background:var(--accent); border-color:var(--acc
 .defenses [data-effective=true] :is(span,svg,small) { color:var(--lab-success) }
 .defenses [data-effective=true] i { background:#0b9268 }
 .defenses [aria-checked=true] i::after { transform:translateX(14px) }
+.defenses button[aria-checked=true] small:has(.strategy-result) { color:var(--lab-secondary) }
+.defenses [aria-checked=true] .strategy-result { color:var(--lab-ink) }
+.defenses [data-effective=true] .strategy-result { color:var(--lab-success) }
 .summary { --tone:var(--lab-ink); --wash:var(--step); padding:var(--gap) var(--inset); justify-content:space-between; gap:16px }
 .summary[data-tone=risk] { --tone:var(--lab-warn); --wash:var(--lab-error-bg) }
 .summary[data-tone=safe] { --tone:var(--lab-success); --wash:var(--lab-ok-bg) }
@@ -198,6 +203,7 @@ nav button[aria-current] span { background:var(--accent); border-color:var(--acc
   .plain svg { width:15px; height:15px }
   .defenses button { padding:9px }
   .defenses button small { font-size:12px }
+  .defenses .strategy-result { font-size:12px }
   .defenses button span { font-size:13px }
   .summary { padding:13px; gap:10px }
   .summary .signal { display:none }
@@ -221,8 +227,31 @@ nav button[aria-current] span { background:var(--accent); border-color:var(--acc
   .metrics small { grid-column:1/-1 }
 }
 @media(max-height:740px) and (min-width:880px) {
-  .comparing .page { padding-top:calc(var(--nav-height,56px) + 8px) }
-  .web-lab.comparing { --gap:8px }
+  .comparing .page { padding-top:calc(var(--nav-height,56px) + 6px) }
+  .web-lab.comparing { --gap:6px }
+  .comparing .summary { padding-block:5px }
+  .comparing .defenses button { padding-block:5px }
+  .comparing .strategy-result { margin-top:0; font-size:12px }
+  .comparing .conclusion p { margin-top:1px }
+}
+@media(max-height:940px) and (min-width:880px) {
+  .comparing .trace-wrap :deep(.trace) { padding-block:9px }
+  .comparing .trace-wrap :deep(.steps) { gap:8px; margin-top:8px }
+  .comparing .trace-wrap :deep(.records :is(th,td)) { padding-block:4px }
+  .comparing .trace-wrap :deep(.code-line) { padding-block:3px }
+  .comparing .trace-wrap :deep(.top-line) { padding-bottom:5px }
+}
+@media(max-height:800px) and (min-width:880px) {
+  .comparing .trace-wrap :deep(.trace) { padding-block:6px }
+  .comparing .trace-wrap :deep(.top-line) { padding-bottom:3px }
+  .comparing .trace-wrap :deep(.steps) { gap:5px; margin-top:5px }
+  .comparing .trace-wrap :deep(.records :is(th,td)) { padding-block:3px }
+  .comparing .trace-wrap :deep(.records) { margin-top:4px }
+  .comparing .trace-wrap :deep(.code-line) { padding-block:2px }
+  .comparing :deep(.receipt-title) { padding-top:7px; margin-top:9px }
+  .comparing :deep(.shop-cover) { padding-block:8px }
+  .comparing :deep(.store-body) { padding-block:10px }
+  .comparing :deep(.receipts) { gap:5px }
 }
 @media(prefers-reduced-motion:reduce) {
   .lesson :deep(button),.defenses i::after { transition:none }

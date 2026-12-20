@@ -21,7 +21,7 @@ const rows = computed(() => {
   const v = r.value
   const changes = [
     { label:v.scene.label, before:v.entry.original, after:v.actual, changed:v.change, blocked:v.event === 'change' && !v.change },
-    { label:'页面通知', before:'无', after:v.notice ? '新增假通知' : '无', changed:v.notice, blocked:v.event === 'notice' && !v.notice },
+    { label:'页面通知', before:'无', after:v.notice ? v.scene.notice : '无', changed:v.notice, blocked:v.event === 'notice' && !v.notice },
     { label:v.scene.privateLabel, before:v.code, after:v.read ? '可被读取' : '无读取', changed:v.read, blocked:v.event === 'privacy' && !v.read },
     { label:'模拟 Cookie', before:'theme=violet', after:v.cookie ? '可被读取' : v.read ? '禁止读取' : '无读取', changed:v.cookie, blocked:v.event === 'privacy' && !v.cookie },
   ]

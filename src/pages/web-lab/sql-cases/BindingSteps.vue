@@ -2,7 +2,7 @@
 import { Braces, Check, LockKeyhole } from 'lucide-vue-next'
 import type { Binding } from './binding'
 
-defineProps<{ binding: Binding; step: number }>()
+defineProps<{ binding: Omit<Binding, 'id'>; step: number }>()
 </script>
 
 <template>
@@ -26,7 +26,7 @@ defineProps<{ binding: Binding; step: number }>()
       <small v-else>模板中的 ? 是参数位置</small>
     </div>
   </div>
-  <p class="binding-note" v-if="step > 1">{{ binding.message }}<span>绑定结果仅作示意，模板与参数分开传递。</span></p>
+  <p class="binding-note" v-if="step > 1">{{ binding.message }}<span>模板与参数分开传递。</span></p>
   <p class="binding-note" v-else>先确定查询字段和筛选条件，再单独传入参数。</p>
 </template>
 

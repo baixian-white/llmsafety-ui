@@ -4,10 +4,10 @@ import { orderData, people } from '../workbench.ts'
 export type Order = { id: string; owner: number; product: string; amount: number }
 export const orders: readonly Order[] = orderData().map(({ id, owner, product, amount }) => ({ id, owner, product, amount }))
 export const safeguards = [
-  { key: 'length', title: '长度校验', hint: '最多接受 16 个字符' },
-  { key: 'binding', title: '参数化查询', hint: '把整段输入绑定为一个值' },
-  { key: 'readOnly', title: '数据库只读', hint: '禁止修改，仍允许读取' },
-  { key: 'owner', title: '访问授权', hint: '只返回本人的订单' },
+  { key: 'length', title: '长度校验', hint: '订单号超过 16 个字符就拒绝查询' },
+  { key: 'binding', title: '参数化查询', hint: '整段输入只作订单号，不能新增条件' },
+  { key: 'readOnly', title: '数据库只读', hint: '禁止改写订单，仍允许读取' },
+  { key: 'owner', title: '访问授权', hint: '返回前核对购买人，过滤他人订单' },
 ] as const
 export type Layer = typeof safeguards[number]['key']
 export type Phase = 'normal' | 'incident' | 'defense' | 'practice'
@@ -71,8 +71,8 @@ export function explain(result: Outcome, selected?: Layer): { title: string; not
 export function layerStatus(result: Outcome, layer: Layer) {
   if (layer === 'length') return result.stopped ? '超长，已拒绝' : result.size + ' / 16 字符，放行'
   if (result.stopped) return '未执行'
-  if (layer === 'binding') return '已绑定为一个值'
-  if (layer === 'readOnly') return '读取操作，放行'
+  if (layer === 'binding') return '已按完整订单号匹配'
+  if (layer === 'readOnly') return '允许本次读取'
   if (!result.matches.length) return '无记录可核对'
   return result.denied.length ? '拦下 ' + result.denied.length + ' 笔他人订单' : '均为本人订单'
 }

@@ -1,6 +1,6 @@
 import type { LocationQuery, RouteLocationGeneric, RouteRecordRaw } from 'vue-router'
 
-export const platformName = 'SQL注入和XSS攻击测试平台'
+export const platformName = 'Web攻击测试平台'
 export const platformPath = '/solution/sql-xss'
 export const topicFromQuery = (topic: LocationQuery[string] | undefined) => topic === 'xss' ? 'xss' : 'sql'
 

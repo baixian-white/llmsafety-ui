@@ -12,13 +12,13 @@ export const events: Record<Event, string> = {
 }
 const config = {
   search: { heading: '校园搜索与反射型 XSS 防护', page: '课程搜索', action: '搜索', field: '搜索词', entry: '课程', label: '上课地点',
-    primary: 'change', text: 'HTML 输出编码', hint: '把搜索词编码为正文文本', path: ['搜索请求','服务器响应','结果页'],
+    primary: 'change', text: 'HTML 输出编码', hint: '转义搜索词中的标记，按原文显示', path: ['搜索请求','服务器响应','结果页'],
     explanation: '服务器把本次搜索词写回结果页，课程库里的教室保持原样。' },
   board: { heading: '课程留言与存储型 XSS 防护', page: '课程留言板', action: '发布并查看', field: '留言内容', entry: '留言', label: '作业截止',
-    primary: 'notice', text: '留言文本编码', hint: '每次读取留言后安全输出', path: ['发布留言','保存原文','同学查看'],
+    primary: 'notice', text: '留言文本编码', hint: '每次显示留言时转义标记，含旧留言', path: ['发布留言','保存原文','同学查看'],
     explanation: '留言先保存，查看时才由浏览器处理。' },
   preview: { heading: '活动预览与 DOM 型 XSS 防护', page: '活动预览', action: '更新预览', field: '预览标题', entry: '活动', label: '入场时间',
-    primary: 'privacy', text: '文本节点写入', hint: '用 textContent 更新标题', path: ['地址片段','前端读取','更新标题'],
+    primary: 'privacy', text: '文本节点写入', hint: '把标题写成纯文本，不解析标签', path: ['地址片段','前端读取','更新标题'],
     explanation: '标题来自模拟地址片段，浏览器直接更新当前页面。' },
 } as const
 export const cases = scenes.map(scene => ({ ...scene, ...config[scene.id] }))
@@ -31,10 +31,10 @@ export const phases = [
 ] as const
 export function layersFor(scene: Lesson) {
   return [
-    { key: 'length', title: '长度校验', hint: scene.id === 'board' ? '发布时最多 24 个字符' : '最多接受 24 个字符' },
+    { key: 'length', title: '长度校验', hint: scene.id === 'board' ? '拒绝超过 24 个字符的新留言' : scene.id === 'search' ? '搜索词超过 24 个字符就拒绝搜索' : '标题超过 24 个字符就停止预览' },
     { key: 'text', title: scene.text, hint: scene.hint },
-    { key: 'csp', title: '内容安全策略', hint: '限制未授权的脚本执行' },
-    { key: 'httpOnly', title: 'HttpOnly', hint: '仅保护指定 Cookie' },
+    { key: 'csp', title: '内容安全策略', hint: '浏览器拦截未获许可的内联脚本' },
+    { key: 'httpOnly', title: 'HttpOnly', hint: scene.id === 'preview' ? '保护 Cookie，不隐藏预约编号' : '限制脚本读取 Cookie，不防页面改写' },
   ] as const
 }
 export function entriesFor(scene: Lesson): Entry[] {

@@ -2,11 +2,12 @@
 import { computed } from 'vue'
 import {
   ChevronDown, CircleAlert, Headphones, Keyboard, Laptop, PackageOpen, Package,
-  Search, ShoppingBag, Smartphone, UserRound,
+  Search, ShoppingBag, Smartphone, UserRound, ShieldCheck,
 } from 'lucide-vue-next'
 import { people } from '../workbench'
 import { ownOrders, type Outcome, type Sample } from './lesson'
 import ParcelArt from './ParcelArt.vue'
+import ResultCompare from '../sql-cases/ResultCompare.vue'
 
 const props = defineProps<{
   sample: Sample
@@ -31,6 +32,7 @@ const hint = computed(() => {
   return '没有匹配这个编号的订单'
 })
 const valueOf = (e: Event) => (e.target as HTMLInputElement | HTMLSelectElement).value
+const expected = computed(() => props.result?.rows.find(row => row.id === props.result?.query.value && row.owner === props.sample.actor))
 </script>
 
 <template>
@@ -86,23 +88,42 @@ const valueOf = (e: Event) => (e.target as HTMLInputElement | HTMLSelectElement)
       </form>
       <div class="line receipt-title">
         <h3>查询结果 <small v-if="trial">第 {{ trial }} 次</small></h3>
-        <span v-if="done && result && !result.stopped">共 {{ result.shown.length }} 笔</span>
+        <span v-if="done && result && !result.stopped">
+          共 {{ result.shown.length }} 笔
+          <b v-if="result.leaks.length" class="exposed"> · 含 {{ result.leaks.length }} 笔他人订单</b>
+          <b v-else-if="result.denied.length" class="filtered"> · 已拦下 {{ result.denied.length }} 笔</b>
+        </span>
       </div>
       <div class="receipts" :class="{ many: free && done && result && result.shown.length > 1 }" aria-live="polite">
-        <template v-if="done && result && result.shown.length">
+        <ResultCompare v-if="done && result && !result.stopped && result.query.bound && result.query.tagged && expected"
+          :before="expected.product + ' · ¥' + expected.amount.toLocaleString('zh-CN')" :before-label="'只查 ' + expected.id"
+          after="未匹配订单" after-label="按完整输入查询" tone="safe"
+          :note="'订单表里没有编号为「' + result.query.submitted + '」的订单，商品名不再单独参与筛选。'" />
+        <template v-else-if="done && result && result.shown.length">
           <article v-for="row in result.shown" :key="row.id" :class="{ leak: row.leak }">
             <span class="thumbnail"><component :is="icons.get(row.product) ?? Package" /></span>
             <div class="order-info">
               <strong>{{ row.product }} <span>{{ row.id }}</span></strong>
-              <div>{{ row.name }}的订单 <b v-if="row.leak"><CircleAlert />他人订单</b></div>
+              <div>{{ row.name }}的订单 <b v-if="row.leak"><CircleAlert />越权可见</b>
+                <b v-else-if="row.id !== result.query.value && row.matched" class="extra">额外匹配</b>
+              </div>
             </div>
             <strong class="price">¥{{ row.amount.toLocaleString('zh-CN') }}</strong>
           </article>
         </template>
+        <div v-else-if="done && result?.stopped" class="empty">
+          <ShieldCheck />输入共 {{ result.size }} 个字符，超过 16 个字符，未查询订单。
+        </div>
         <div v-else class="empty">
           <span v-if="playing" class="loading"></span><PackageOpen v-else />{{ hint }}
         </div>
       </div>
+      <p v-if="done && result?.leaks.length" class="return-note">
+        {{ result.actor }}只能查看本人订单，本次还看到了他人的商品和金额。
+      </p>
+      <p v-else-if="done && result?.denied.length" class="return-note filtered">
+        访问授权已过滤 {{ result.denied.length }} 笔非本人订单，商城未显示这些订单的内容。
+      </p>
     </div>
   </section>
 </template>
@@ -110,6 +131,13 @@ const valueOf = (e: Event) => (e.target as HTMLInputElement | HTMLSelectElement)
 <style scoped src="../sql-cases/desk.css"></style>
 <style scoped>
 .run { width:100%; justify-content:center; margin-top:14px }
+.exposed { color:var(--lab-warn) }
+.filtered { color:var(--lab-success) }
+.return-note { margin-top:7px; font-size:var(--minor); line-height:1.5 }
+.order-info .extra { color:var(--amber) }
+.leak .price { color:var(--lab-warn) }
+.receipts { flex:0 1 auto }
+@media(max-height:860px) { .receipts { gap:6px } .receipts article { padding-block:6px } }
 .independent .event-picker select { appearance:auto; cursor:pointer }
 .independent .receipts { flex:0 1 auto; max-height:285px; overflow:auto }
 .independent .order-info { overflow-wrap:anywhere }

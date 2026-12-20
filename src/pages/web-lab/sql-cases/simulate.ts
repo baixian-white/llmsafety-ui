@@ -104,7 +104,7 @@ function enrollment(ctx: Context) {
   return { ...report, card: { kind: 'enrollment' as const, activity, count, extra, capacity, available, filtered } }
 }
 
-const details = [['内部服务', '馆藏服务'], ['数据表', '图书目录'], ['字段', '书名']]
+const details = [['内部服务', '馆藏服务'], ['数据表', '图书目录'], ['字段', '书名']] as const
 function library(ctx: Context) {
   // A missing end marker exists only in the classroom diagram. Never
   // parse a typed title for SQL syntax or infer an event from its content.
@@ -127,16 +127,18 @@ function library(ctx: Context) {
     final: error ? (redacted ? '只显示通用提示' : '读者看到了 ' + exposed + ' 项内部信息') + (logged ? ' · 已记录错误类型' : '')
       : book ? '返回馆藏信息' : '正常完成检索，没有匹配书名',
     headers: error ? ['内部信息', '错误详情', '读者页面'] : ['书名', '作者', '可借', '检索结果'],
-    rows: error ? details.map(cells => ({ cells, state: redacted ? 'denied' : 'leak', outcome: redacted ? '隐藏' : '泄露' }))
+    rows: error ? details.map(cells => ({ cells: [...cells], state: redacted ? 'denied' : 'leak', outcome: redacted ? '隐藏' : '泄露' }))
       : books.map(b => ({ cells: [b.title, b.author, b.stock + ' 本'], state: b === book ? 'match' : '', outcome: b === book ? '返回' : '—' })),
     metrics: { 报错: +error, 日志: +logged, 泄露: exposed },
     effects: {
       redact: status(redacted ? '隐藏 ' + details.length + ' 项内部信息' : '无错误需处理', redacted),
-      log: status(logged ? '已记录，不改变提示' : '没有发生异常'),
+      log: status(logged ? '已记录书名解析错误' : '没有发生异常'),
     },
   }
-  const message = exposed ? details.map(item => item[1]).join(' / ') : ''
-  return { ...report, card: { kind: 'library' as const, book, error, redacted, logged, message } }
+  // Keep internal diagnostics out of the reader-facing response after redaction.
+  const visibleDetails = exposed ? details : []
+  const message = exposed ? '书名缺少结束标记，检索未执行。' : ''
+  return { ...report, card: { kind: 'library' as const, book, error, redacted, logged, message, visibleDetails } }
 }
 
 const run = { grades, enrollment, library }
@@ -158,7 +160,7 @@ export function evaluateCase(id: CampusCase, sample: Sample, enabled: readonly P
     ...report.effects,
     length: status(size + ' / 16 字符，放行'),
     format: status('课程号格式正确'),
-    binding: status('已绑定为一个值', !!event && bound),
+    binding: status('已按完整' + config.field + '匹配', !!event && bound),
   }
   if (stopped) {
     const reason = invalid ? '只接受 K 加三位数字，当前内容不符合课程号格式。' : '共 ' + size + ' 个字符，超过 16 个字符的上限。'
@@ -171,6 +173,6 @@ export function evaluateCase(id: CampusCase, sample: Sample, enabled: readonly P
       ({ grades: '未产生写入请求。', enrollment: '不再错误统计报名。', library: '检索没有报错。' }[id]))
   }
   if (bound) report.explanation = '先固定 SQL 模板，再把「' + submitted + '」整体绑定到问号位置。'
-  return { ...report, input, event, submitted, altered, stopped, bound, effects }
+  return { ...report, input, event, submitted, size, altered, stopped, bound, effects }
 }
 export type CampusResult = ReturnType<typeof evaluateCase>

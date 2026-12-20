@@ -1,0 +1,236 @@
+.lesson {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: calc(var(--panel-height) - 2px);
+  scroll-margin-top: calc(var(--nav-height, 56px) + 8px);
+}
+.lesson .trace-wrap { display: flex; flex-direction: column }
+.trace-wrap .before-run { flex: 1 }
+.dark .lesson { background: transparent }
+.lesson .sheet {
+  border-radius: 10px;
+  box-shadow: none;
+}
+.lesson-bar {
+  display: block;
+  padding: 16px var(--inset);
+  border-bottom: 1px solid var(--lab-line);
+  border-radius: 14px 14px 0 0;
+  transition: background-color .25s;
+}
+.lesson-bar.protected { background: color-mix(in srgb, #4794ff 8%, transparent) }
+.title-row, .title-row h2, .disclosure, .primary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.title-row { justify-content: space-between; flex-wrap: wrap; gap: 10px }
+.title-row h2 { font-size: clamp(17px, 1.25vw, 20px); font-weight: 750; line-height: 1.4 }
+.title-row h2 svg { width: 21px; height: 21px; color: var(--accent) }
+.protected h2 svg { color: var(--color-blue-500) }
+.extras { gap: 8px; padding: 0 }
+.extras .plain, .extras .plain:first-child {
+  border: 1px solid var(--lab-line);
+  border-radius: 8px;
+  background: var(--lab-panel);
+  padding: 6px 10px;
+  margin: 0;
+  gap: 5px;
+  font-weight: 550;
+  color: var(--lab-secondary);
+  white-space: nowrap;
+}
+.extras .plain:first-child::after { display:none }
+.extras .plain svg { width: 15px; height: 15px }
+.extras .plain:hover, .extras .plain[aria-pressed=true] {
+  color: var(--lab-ink);
+  background: var(--lab-soft);
+  border-color: var(--lab-tint);
+}
+.lesson-bar nav {
+  background: var(--lab-wash);
+  border: 1px solid var(--lab-line);
+  border-radius: 10px;
+  margin-top: 14px;
+  padding: 4px;
+  gap: 4px;
+}
+.lesson-bar nav button {
+  flex: 1;
+  justify-content: center;
+  border-radius: 7px;
+  font-size: var(--body);
+  padding: 6px;
+  min-height: 35px;
+}
+.lesson-bar nav button span { height: 21px; width: 21px; font-size: 12px }
+.lesson-bar nav button[aria-current] {
+  color: var(--lab-ink);
+  background: var(--lab-panel);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 11%);
+}
+.lesson-bar nav button[aria-current] span {
+  background: var(--lab-purple);
+  border-color: var(--lab-purple);
+}
+.defense-group { margin: var(--gap) var(--inset) 0 }
+.disclosure {
+  width: 100%;
+  color: var(--lab-secondary);
+  padding: 8px 12px;
+  font-size: var(--minor);
+  font-weight: 650;
+  background: var(--lab-wash);
+  border: 1px solid var(--lab-line);
+  border-radius: 9px;
+}
+.disclosure small { margin-left: auto; font-size: inherit; color: var(--lab-muted); font-weight: 500 }
+.disclosure svg:last-child { transition: transform .18s }
+.disclosure[aria-expanded=true] svg:last-child { transform: rotate(180deg) }
+.defenses { gap: 9px; margin-top: 9px; grid-template-columns: repeat(4,minmax(0,1fr)) }
+.defenses .sheet { padding: 10px 12px }
+.defenses small { color: var(--lab-muted) }
+.defenses .sheet span { gap: 6px; color: var(--lab-text) }
+.defenses .sheet[aria-checked=true] span { color: var(--lab-ink) }
+.defenses .sheet[data-effective=true] span { color: var(--lab-success) }
+.panels {
+  flex: 1;
+  grid-template-columns: minmax(318px, .92fr) minmax(0, 1.65fr);
+  padding: var(--inset);
+  gap: var(--gap);
+  align-items: stretch;
+}
+.trace-wrap { grid-template-columns: minmax(0,1fr) }
+.before-run {
+  display: flex;
+  flex-direction: column;
+}
+.pending:not(.saved) {
+  background: transparent;
+  padding: var(--gap);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex: 1;
+  min-height: 95px;
+}
+.pending:not(.saved) strong { flex-direction: column; gap: 9px; color: var(--lab-muted); font-weight: 550 }
+.pending:not(.saved) strong svg { width: 28px; height: 28px; color: var(--lab-muted); opacity: .7 }
+.before-run .register { border-top: 1px solid var(--lab-line); padding-top: var(--gap) }
+.summary {
+  margin: 0 var(--inset) var(--inset);
+  padding: 13px 16px;
+  background: var(--lab-ground);
+  gap: 12px;
+}
+.comparing .summary { margin: var(--gap) var(--inset) 0 }
+.summary .primary {
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: 120px;
+  border-radius: 8px;
+  color: white;
+  background: linear-gradient(120deg, var(--color-purple-500), var(--color-purple-600));
+  min-height: 40px;
+  padding: 8px 15px;
+  justify-content: center;
+  font-weight: 600;
+  margin-right: max(0px, 140px - max(0px, 50vw - 940px) - var(--edge) - var(--inset));
+}
+.summary .primary:hover { filter: brightness(1.07) }
+.assessed .conclusion { gap: var(--gap) }
+.query-status, .metrics { padding-left: var(--gap) }
+.assessed .metrics { gap: 3px 10px }
+.summary .finding { gap: 10px }
+.summary .signal { width: 34px; height: 34px }
+@media (min-width: 880px) {
+  .lesson.comparing { --inset: clamp(12px, 1.06vw, 18px); --gap: 10px }
+  .comparing .panels :deep(.shop-cover) { padding-block: 10px }
+  .trace-wrap:has(.trace:not(.expanded)) {
+    contain: size;
+    min-height: clamp(350px, 42vh, 480px);
+  }
+  .panels:has(.trace.expanded) { align-items: start }
+  .panels:has(.trace.expanded) .store { position: sticky; top: calc(var(--nav-height, 56px) + 10px) }
+  .panels :deep(.trace) { padding-block: 12px }
+  .panels :deep(.steps) { margin-block: 9px; gap: 9px }
+  .panels :deep(.code-line) { padding-block: 3px }
+  .panels :deep(.trace .records :is(th,td)) { padding-block: 5px }
+}
+@media (min-width: 880px) and (max-height: 800px) {
+  .lesson-bar { padding-block: 10px }
+  .lesson-bar nav { margin-top: 9px; padding: 3px }
+  .lesson-bar nav button { padding-block: 4px; min-height: 30px }
+  .panels :deep(.trace) { padding-block: 8px }
+  .panels :deep(.code-line) { padding-block: 2px }
+  .panels :deep(.steps) { margin-block: 6px; gap: 6px }
+  .panels :deep(.trace .records :is(th,td)) { padding-block: 3px }
+  .panels :deep(.top-line) { padding-bottom: 5px }
+  .summary { padding-block: 9px }
+}
+@media (min-width: 880px) and (max-width: 1320px) {
+  .lesson, .lesson.comparing { --inset: 13px; --gap: 11px }
+  .panels { grid-template-columns: minmax(297px, .88fr) minmax(0,1.58fr) }
+  .panels :deep(.records table) { min-width: 0 }
+  .panels :deep(.records :is(th,td)) { font-size: 12px; padding-inline: 4px }
+  .panels :deep(.records td small) { margin: 0; display: block }
+  .panels :deep(.options .event-picker) { display: grid; grid-template-columns: minmax(0,1fr); gap: 3px }
+  .defenses .sheet { padding: 9px }
+  .defenses button span svg { display: none }
+  .summary .signal { display: none }
+}
+@media (max-width: 1240px) {
+  .assessed:has(.metrics) { flex-wrap: wrap }
+  .assessed .metrics { padding: 0; border: none; flex-wrap: wrap; display: flex; gap: 6px 14px }
+  .assessed .conclusion { flex-basis: 100% }
+}
+@media (max-width: 879px) {
+  .lesson { min-height: auto; padding-bottom: var(--gap) }
+  .panels { display: contents }
+  .panels > .store, .panels > .trace-wrap { margin: var(--gap) var(--gap) 0 }
+  .lesson .trace-wrap { order: 2 }
+  .lesson :deep(.receipt-title) { scroll-margin-top: calc(var(--nav-height, 56px) + 8px) }
+  .panels :deep(.records table) { min-width: 0 }
+  .lesson-bar { padding: 12px }
+  .defenses { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .defense-group { margin-inline: var(--gap) }
+  .summary { margin: var(--gap) var(--gap) 0 }
+  .summary .conclusion { flex-basis: 100% }
+  .summary .primary { margin: 0; min-width: 0 }
+  .pending:not(.saved) { min-height: 0; padding: 0; text-align: left; align-items: start }
+  .pending:not(.saved) strong { flex-direction: row; gap: 5px }
+  .pending:not(.saved) strong svg { width: 18px; height: 18px }
+}
+@media (max-width: 620px) {
+  .title-row { justify-content: center; text-align: center }
+  .title-row h2 { font-size: 17px }
+  .extras { gap: 6px; width: 100%; justify-content: center }
+  .extras .plain, .extras .plain:first-child { padding: 5px 8px; font-size: 13px }
+  .lesson-bar nav { margin-top: 10px; gap: 2px; padding: 3px }
+  .lesson-bar nav button { font-size: 13px; gap: 4px; padding: 5px 1px }
+  .lesson-bar nav .divider { display: none }
+  .defenses { gap: 6px }
+  .defenses .sheet { padding: 8px }
+  .summary { padding: 10px }
+  .summary .primary { width: fit-content; padding-inline: 12px }
+  .summary .query-status { padding: 7px 0 0 }
+  .panels :deep(.register .heading) { justify-content: flex-start; gap: 12px }
+}
+@media (max-width: 370px) {
+  .lesson-bar nav button span { display: none }
+  .extras .plain svg { display: none }
+  .defenses button span { font-size: 12px }
+  .defenses button i { transform: scale(.85); transform-origin: right }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .panels, .summary, .defenses, .trace-wrap > :not(.practice-tabs) {
+    animation: content-in .2s ease-out;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .disclosure svg, .lesson-bar { transition: none }
+}
+@keyframes content-in { from { opacity: 0; transform: translateY(4px); } }

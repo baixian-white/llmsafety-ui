@@ -27,16 +27,26 @@ export const books = [
   { title: '春水', author: '冰心', area: '诗歌区', stock: 1 },
 ]
 export const protections = {
-  format: { title: '课程号校验', hint: '只接受 K 加三位数字' },
-  length: { title: '长度校验', hint: '最多接受 16 个字符' },
-  binding: { title: '参数化查询', hint: '把整段输入绑定为一个值' },
-  readOnly: { title: '数据库只读', hint: '允许查询，禁止写入' },
-  audit: { title: '变更审计', hint: '记录改分尝试和处理结果' },
-  view: { title: '有效报名视图', hint: '数据库只提供有效报名' },
-  redact: { title: '错误脱敏', hint: '对外只显示通用提示' },
-  log: { title: '异常日志', hint: '在服务端记录错误类型' },
+  format: { title: '课程号校验', hint: '只放行 K 加三位数字，如 K101' },
+  length: { title: '长度校验', hint: '超过 16 个字符就拒绝查询' },
+  binding: { title: '参数化查询', hint: '固定查询结构，输入只作为数据' },
+  readOnly: { title: '数据库只读', hint: '允许查分，拒绝写入新分数' },
+  audit: { title: '变更审计', hint: '记录改分尝试，不阻止写入' },
+  view: { title: '有效报名视图', hint: '统计前先排除已取消的报名' },
+  redact: { title: '错误脱敏', hint: '隐藏内部详情，读者只看通用提示' },
+  log: { title: '异常日志', hint: '在服务端记录报错，不改变页面提示' },
 }
 export type Protection = keyof typeof protections
+
+export function protectionHint(id: CampusCase, key: Protection) {
+  if (key === 'binding') return {
+    grades: '输入只作课程号，不能追加改分操作',
+    enrollment: '只绑定活动名，保留报名状态条件',
+    library: '整段输入只作书名，避免解析错误',
+  }[id]
+  if (key === 'readOnly' && id === 'enrollment') return '禁止改动报名记录，仍允许统计'
+  return protections[key].hint
+}
 
 // Events are closed classroom fixtures. Input text can never select an event.
 export const gradeTargets = { lower: 58, raise: 96 } as const

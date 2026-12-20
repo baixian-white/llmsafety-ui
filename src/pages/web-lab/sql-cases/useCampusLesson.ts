@@ -1,5 +1,5 @@
 import { computed, reactive, ref } from 'vue'
-import { scenarios, protections, type CampusCase, type Protection, type Sample } from './catalog.ts'
+import { scenarios, protections, protectionHint, type CampusCase, type Protection, type Sample } from './catalog.ts'
 import { evaluateCase, type CampusResult } from './simulate.ts'
 import { useSession, waitingForQuery, type Attempt } from './useSession.ts'
 import { campusDefense, type Summary } from './defenseResult.ts'
@@ -18,12 +18,15 @@ export function useCampusLesson(id: CampusCase) {
     input: guided.value, event: phase.value === 'normal' || checkingNormal.value ? null : config.events[0],
   })
   const empty = computed(() => !sample.value.input.trim())
-  const strategies = computed(() => config.layers.map(key => ({
-    ...protections[key], key, on: enabled.value.includes(key),
-    effective: result.value?.effects[key]?.effective ?? false,
-    status: result.value?.effects[key]?.status ?? protections[key].hint,
-    toggle: () => session.toggle(key),
-  })))
+  const strategies = computed(() => config.layers.map(key => {
+    const hint = protectionHint(id, key)
+    const effect = done.value ? result.value?.effects[key] : undefined
+    return {
+      key, title: protections[key].title, hint, on: enabled.value.includes(key),
+      effective: effect?.effective ?? false, status: effect?.status ?? hint,
+      toggle: () => session.toggle(key),
+    }
+  }))
   const metrics = computed(() => {
     const before = control.value
     const after = result.value

@@ -266,7 +266,7 @@ const navItems = reactive<NavItem[]>([
         href: '/experiment',
     },
     {
-        title: '测试平台',
+        title: '大模型安全测试平台',
         href: '/solution/adversarial-test',
     },
     {
