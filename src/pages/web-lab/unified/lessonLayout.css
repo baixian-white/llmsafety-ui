@@ -94,6 +94,34 @@
 .defenses .sheet span { gap: 6px; color: var(--lab-text) }
 .defenses .sheet[aria-checked=true] span { color: var(--lab-ink) }
 .defenses .sheet[data-effective=true] span { color: var(--lab-success) }
+.lesson :deep(.strategy-help) {
+  --tip-bg: #232039;
+  z-index: 51;
+  width: min(312px, 100vw - 24px);
+  padding: 13px 16px;
+  color: #f4f3fc;
+  background: var(--tip-bg);
+  fill: var(--tip-bg);
+  border-radius: 10px;
+  box-shadow: 0 6px 22px #1e133d33;
+  font-size: 14px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.dark .lesson :deep(.strategy-help) {
+  --tip-bg: #35314e;
+  box-shadow: 0 0 0 1px #ffffff30, 0 8px 24px #0005;
+}
+.lesson :deep(.strategy-help strong) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: white;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+.lesson :deep(.strategy-help strong svg) { width: 17px; height: 17px; color: #d8b4fe; fill: none }
+.defenses .sheet[data-state$='open']:not([aria-checked=true]) { border-color: var(--lab-purple) }
 .panels {
   flex: 1;
   grid-template-columns: minmax(318px, .92fr) minmax(0, 1.65fr);

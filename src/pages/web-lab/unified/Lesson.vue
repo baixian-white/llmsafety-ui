@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import { TooltipArrow, TooltipContent, TooltipPortal, TooltipProvider, TooltipRoot, TooltipTrigger } from 'reka-ui'
 import {
   ArrowRight,
   Braces,
@@ -30,6 +31,7 @@ import {
 import type { Phase } from '../order-lesson/lesson'
 import { phases } from '../sql-cases/useSession'
 import type { Lesson } from './catalog'
+import { strategyHelp } from './strategyHelp'
 import { useLab, type Trial, type Workspace } from './useLab'
 import { money, noteWrite } from './model'
 import Desk from './Desk.vue'
@@ -224,24 +226,42 @@ function submit() {
         ><ChevronDown />
       </button>
       <section v-show="expanded" id="defense-list" class="defenses" aria-label="防御策略">
-        <button
-          v-for="item in strategies"
-          :key="item.key"
-          role="switch"
-          :aria-checked="item.on"
-          :aria-describedby="'status-' + item.key"
-          :data-effective="done && item.on && item.effective"
-          :aria-label="item.title"
-          :title="item.hint"
-          class="sheet"
-          @click="toggle(item.key)"
-        >
-          <span><component :is="layerIcons[item.key]" />{{ item.title }}<i /></span>
-          <small :id="'status-' + item.key">
-            {{ item.hint }}
-            <b v-if="done && item.on" class="strategy-result">{{ item.status }}</b>
-          </small>
-        </button>
+        <TooltipProvider v-for="item in strategies" :key="item.key" :delay-duration="230" ignore-non-keyboard-focus>
+          <TooltipRoot v-slot="{ open }">
+            <TooltipTrigger as-child>
+              <button
+                type="button"
+                role="switch"
+                :aria-checked="item.on"
+                v-bind="open ? {} : { 'aria-describedby': 'status-' + item.key }"
+                :data-effective="done && item.on && item.effective"
+                :aria-label="item.title"
+                class="sheet"
+                @click="toggle(item.key)"
+              >
+                <span><component :is="layerIcons[item.key]" />{{ item.title }}<i /></span>
+                <small :id="'status-' + item.key">
+                  {{ item.hint }}
+                  <b v-if="done && item.on" class="strategy-result">{{ item.status }}</b>
+                </small>
+              </button>
+            </TooltipTrigger>
+            <TooltipPortal :to="lessonTop">
+              <TooltipContent
+                class="strategy-help"
+                side="top"
+                :side-offset="6"
+                :collision-padding="{ top: 64, right: 12, bottom: 12, left: 12 }"
+                :aria-label="strategyHelp[item.key](lesson) + (item.on && item.status ? '本次' + item.status : '')"
+                hide-when-detached
+              >
+                <strong><component :is="layerIcons[item.key]" aria-hidden="true" />{{ item.title }}</strong>
+                <p>{{ strategyHelp[item.key](lesson) }}</p>
+                <TooltipArrow :width="14" :height="7" />
+              </TooltipContent>
+            </TooltipPortal>
+          </TooltipRoot>
+        </TooltipProvider>
       </section>
     </div>
     <div class="panels" :key="phase">
