@@ -7,13 +7,11 @@ import {
   Fingerprint, GraduationCap, LogOut, MapPin, Maximize, Menu, Minimize, MonitorCheck, ScanEye, Scale, ShieldCheck, X,
 } from 'lucide-vue-next'
 import { setLauncherTarget } from '../assistant/launcher'
-import { originalSceneLink, sceneLink } from './scene'
+import { sceneLink } from './scene'
 import { portalUser, signOut } from './portalSession'
 import PortalLogin from './PortalLogin.vue'
 
-const scene = computed(() => originalSceneLink())
-const sceneLabels = { teacher: '皖安城教师同屏', student: '皖安城学生课堂', demo: '皖安城同屏演示' }
-const library = computed(() => scene.value.replace(/#stage$/, '#cases'))
+const sceneLabels = { teacher: '九案教师控制台', student: '九案学生课堂', demo: '九案同屏演示' }
 const { isFullscreen, isSupported, toggle } = useFullscreen()
 const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
 const menuOpen = ref(false)
@@ -84,7 +82,6 @@ function onFocusOut(event: FocusEvent) {
         <nav v-if="portalUser" id="portal-menu" ref="navigation" :class="{ open: menuOpen }" aria-label="首页主导航" @click="menuOpen = false">
           <RouterLink to="/" class="current">平台首页</RouterLink>
           <RouterLink to="/practice/course">课程目录</RouterLink>
-          <a v-if="portalUser.role === 'teacher'" :href="library" target="_blank" rel="noopener">思政案例库</a>
           <RouterLink to="/practice/reports">实验报告</RouterLink>
           <RouterLink to="/practice/profile">成长档案</RouterLink>
         </nav>
@@ -129,7 +126,7 @@ function onFocusOut(event: FocusEvent) {
             <h1 id="course-title" aria-describedby="course-theme">网络攻击与<em>防护</em></h1>
             <p id="course-theme" class="motto">莫让屠龙少年成为恶龙</p>
             <div v-if="portalUser" class="gates">
-              <a :href="scene" class="gate" target="_blank" rel="noopener" aria-label="进入情景平台">
+              <a :href="sceneLink()" class="gate" target="_blank" rel="noopener" aria-label="进入情景平台">
                 <Building2 /><span>情景平台<small>{{ sceneLabels[portalUser.role] }}</small></span><ArrowUpRight />
               </a>
               <RouterLink to="/practice" class="gate lab" aria-label="进入实战平台">

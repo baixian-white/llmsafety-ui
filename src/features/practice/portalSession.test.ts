@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { portalUser, signIn, signOut } from './portalSession'
-import { originalSceneLink, sceneLink } from './scene'
+import { sceneLink } from './scene'
 
 afterEach(() => {
   signOut()
@@ -8,13 +8,15 @@ afterEach(() => {
 })
 
 describe('统一入口演示身份', () => {
-  it('教师进入原版同屏，退出后清除当前身份', () => {
+  it('教师进入九案控制台，分案实战仍能进入同屏，退出后清除身份', () => {
     const storage = { setItem: vi.fn(), removeItem: vi.fn() }
     vi.stubGlobal('sessionStorage', storage)
     expect(signIn('teacher', 'teacher1', '123456')).toBe(true)
     expect(portalUser.value).toEqual({ role: 'teacher', label: '教师', username: 'teacher1' })
     expect(storage.setItem).toHaveBeenCalledWith('wanan:portal:demo-role', 'teacher')
-    expect(originalSceneLink('http://127.0.0.1:5438/')).toBe('http://127.0.0.1:5438/#stage')
+    expect(sceneLink(undefined, 'http://127.0.0.1:5638/#stage')).toBe('http://127.0.0.1:5638/')
+    expect(sceneLink(7, '/wanan/')).toBe('/wanan/#civic-stage')
+    expect(sceneLink(8, '/wanan/')).toBe('/wanan/?source=practice#ai-stage')
     signOut()
     expect(portalUser.value).toBeNull()
     expect(storage.removeItem).toHaveBeenCalledWith('wanan:portal:demo-role')
@@ -23,16 +25,16 @@ describe('统一入口演示身份', () => {
   it.each(['student1', '001'])('学生用 %s 登录同一身份，链接指向学生界面', id => {
     expect(signIn('student', id, '123456')).toBe(true)
     expect(portalUser.value).toMatchObject({ role: 'student', username: 'student1', studentId: '001' })
-    expect(originalSceneLink('http://127.0.0.1:5437/')).toBe('http://127.0.0.1:5437/')
+    expect(sceneLink(undefined, 'http://127.0.0.1:5637/')).toBe('http://127.0.0.1:5637/')
     expect(sceneLink(7, '/student/')).toBe('/student/#civic')
     expect(sceneLink(8, '/student/')).toBe('/student/#ai')
     expect(sceneLink(1, '/student/')).toBe('/student/#case-1')
   })
 
-  it('演示账号使用独立身份，进入原版和九案同屏演示', () => {
+  it('演示账号进入三阶九案的城市同屏，分案跳转保留教学场景', () => {
     expect(signIn('demo', 'yanshi', '123456')).toBe(true)
     expect(portalUser.value).toEqual({ role: 'demo', label: '演示', username: 'yanshi' })
-    expect(originalSceneLink('/original/')).toBe('/original/#stage')
+    expect(sceneLink(undefined, '/wanan/')).toBe('/wanan/#stage')
     expect(sceneLink(7, '/wanan/')).toBe('/wanan/#civic-stage')
   })
 

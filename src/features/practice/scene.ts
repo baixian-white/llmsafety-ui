@@ -11,20 +11,17 @@ export interface Handoff {
 
 const classroom = import.meta.env.VITE_SCENE_URL || (import.meta.env.DEV ? 'http://127.0.0.1:5338/' : '/wanan/')
 const studentClassroom = import.meta.env.VITE_SCENE_STUDENT_URL || (import.meta.env.DEV ? 'http://127.0.0.1:5337/' : classroom)
-const original = import.meta.env.VITE_ORIGINAL_SCENE_URL || (import.meta.env.DEV ? 'http://127.0.0.1:5438/' : '/original/')
-const originalStudent = import.meta.env.VITE_ORIGINAL_SCENE_STUDENT_URL || (import.meta.env.DEV ? 'http://127.0.0.1:5437/' : '/original-student/')
-
-export function originalSceneLink(base?: string) {
-  return sceneLink(undefined, base ?? (portalUser.value?.role === 'student' ? originalStudent : original))
-}
 
 export function sceneLink(id?: number, base?: string) {
-  const student = portalUser.value?.role === 'student'
+  const role = portalUser.value?.role
+  const student = role === 'student'
   const slug = id === 7 ? 'civic' : id === 8 ? 'ai' : id ? `case-${id}` : ''
   const url = new URL(base ?? (student ? studentClassroom : classroom), 'https://local.invalid')
-  // The original #ai-stage bookmark without a source opens the city instead.
+  // Teachers start at the console; individual lessons still open in presentation mode.
+  if (!id) url.hash = student || role === 'teacher' ? '' : 'stage'
+  else url.hash = student ? slug : `${slug}-stage`
+  // Without the source, the museum's historical bookmark opens the city instead.
   if (!student && id === 8) url.searchParams.set('source', 'practice')
-  url.hash = student ? slug : slug ? `${slug}-stage` : 'stage'
   return url.origin === 'https://local.invalid' ? url.pathname + url.search + url.hash : url.href
 }
 
