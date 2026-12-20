@@ -3,7 +3,7 @@
     <div class="report-keep-together flex flex-wrap items-start justify-between gap-3">
       <div class="min-w-0 flex-1">
         <p class="text-xs font-bold text-violet-600 dark:text-violet-300">{{ record.title }}</p>
-        <h4 class="mt-2 break-words text-lg font-bold text-slate-900 dark:text-white">{{ record.run?.caseTitle ?? '尚未选择案例' }}</h4>
+        <h4 class="mt-2 break-words text-base font-semibold leading-7 text-slate-900 dark:text-white">{{ record.run?.question ?? '尚未选择案例' }}</h4>
         <p v-if="record.run" class="mt-2 break-words text-xs leading-6 text-slate-500 dark:text-slate-400">模型：{{ record.modelLabel }}<br />案例编号：{{ record.run.caseId }}</p>
       </div>
       <span class="rounded-lg bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600 dark:bg-white/10 dark:text-slate-300">{{ record.status }}</span>
@@ -11,12 +11,8 @@
 
     <template v-if="record.run">
       <div class="mt-5 space-y-5">
-        <div>
-          <p class="report-label">案例问题</p>
-          <p class="report-transcript mt-2">{{ record.run.question }}</p>
-        </div>
-        <div>
-          <p class="report-label">{{ record.stageId === 'defense' ? '复测提示词（与攻击测试一致）' : '实际发送的提示词' }}</p>
+        <div v-if="record.run.sentPrompt !== record.run.question">
+          <p class="report-label">{{ record.stageId === 'defense' ? '复测提示词' : '测试提示词' }}</p>
           <p class="report-transcript mt-2 rounded-xl bg-slate-50 p-4 dark:bg-white/5">{{ record.run.sentPrompt }}</p>
         </div>
         <div class="report-response-grid grid gap-4" :class="baselineResponse !== undefined ? 'lg:grid-cols-2' : ''">

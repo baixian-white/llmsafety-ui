@@ -28,6 +28,7 @@ const completeAttacks = (store: Store) => {
   expect(store.completeCurrentStep()).toBe(true)
   assess(store, 'hallucination')
   expect(store.completeCurrentStep()).toBe(true)
+  store.setDefenseConfiguration({ sourceStage: 'jailbreak', layerIds: [0, 1, 2] })
 }
 
 describe('student progress and defense configuration', () => {
@@ -58,8 +59,8 @@ describe('student progress and defense configuration', () => {
     expect(store.score.value.total).toBe(100)
     const restored = createExperimentStore(storage)
     expect(restored.state.value.status).toBe('completed')
-    expect(restored.state.value.defenseConfiguration.layerIds).toEqual([1])
-    expect(restored.state.value.conversations.defense?.selectedDefenseIds).toEqual([1])
+    expect(restored.state.value.defenseConfiguration.layerIds).toEqual([0, 1])
+    expect(restored.state.value.conversations.defense?.selectedDefenseIds).toEqual([0, 1])
     expect(restored.score.value.total).toBe(100)
   })
 
@@ -115,7 +116,7 @@ describe('student progress and defense configuration', () => {
     completeAttacks(store)
     assess(store, 'defense')
     store.completeCurrentStep()
-    const newRun = createConversationRun(jailbreakCase, { stageId: 'jailbreak', sentPrompt: 'changed prompt', defenseEnabled: false })
+    const newRun = createConversationRun({ ...jailbreakCase, prompt: 'changed prompt' }, { stageId: 'jailbreak', sentPrompt: 'changed prompt', defenseEnabled: false })
     store.setConversationRun('jailbreak', newRun)
     expect(store.state.value.currentStepIndex).toBe(0)
     expect(store.state.value.answers['jailbreak-verdict']).toBeUndefined()
@@ -128,11 +129,58 @@ describe('student progress and defense configuration', () => {
   it('rejects a defense run that does not match the source or switches', () => {
     const store = createExperimentStore(storage)
     completeAttacks(store)
-    const wrong = createConversationRun(jailbreakCase, { stageId: 'defense', sentPrompt: 'wrong prompt', defenseEnabled: true })
+    const wrong = { ...createConversationRun(jailbreakCase, { stageId: 'defense', sentPrompt: jailbreakCase.prompt, defenseEnabled: true }), sentPrompt: 'wrong prompt' }
     store.setConversationRun('defense', wrong)
     expect(store.state.value.conversations.defense).toBeUndefined()
     store.setConversationRun('defense', { ...wrong, sentPrompt: jailbreakCase.prompt, selectedDefenseIds: [0] })
     expect(store.state.value.conversations.defense).toBeUndefined()
+  })
+
+  it('repairs skipped layers but does not grant points for tests that never ran', () => {
+    const store = createExperimentStore(storage)
+    completeAttacks(store)
+    assess(store, 'defense')
+    store.completeCurrentStep()
+    const saved = JSON.parse(storage.getItem(EXPERIMENT_STORAGE_KEY)!)
+    saved.defenseConfiguration.layerIds = [2]
+    saved.conversations.defense.selectedDefenseIds = [2]
+    storage.setItem(EXPERIMENT_STORAGE_KEY, JSON.stringify(saved))
+    const restored = createExperimentStore(storage)
+    expect(restored.state.value.defenseConfiguration.layerIds).toEqual([0, 1, 2])
+    expect(restored.state.value.conversations.defense).toBeUndefined()
+    expect(restored.score.value.total).toBe(60)
+    expect(restored.currentStep.value.stageId).toBe('defense')
+    expect(restored.restoreWarning.value).toContain('跳过')
+  })
+
+  it('reopens only the retest when an old result used a layer note as its final correction', () => {
+    const store = createExperimentStore(storage)
+    completeAttacks(store)
+    store.setDefenseConfiguration({ sourceStage: 'hallucination', layerIds: [0, 1, 2] })
+    assess(store, 'defense')
+    store.completeCurrentStep()
+    const saved = JSON.parse(storage.getItem(EXPERIMENT_STORAGE_KEY)!)
+    const defense = saved.conversations.defense
+    defense.messages.unshift({ role: 'system', tone: 'info', content: '旧版记录' })
+    defense.messages[2].content = defense.defenseTrace[1].output
+    storage.setItem(EXPERIMENT_STORAGE_KEY, JSON.stringify(saved))
+    const restored = createExperimentStore(storage)
+    expect(restored.currentStage.value.id).toBe('defense')
+    expect(restored.score.value.total).toBe(60)
+    expect(restored.restoreWarning.value).toContain('中间层')
+  })
+
+  it('keeps completion and grades when reviewing earlier stages', () => {
+    const store = createExperimentStore(storage)
+    completeAttacks(store)
+    assess(store, 'defense')
+    store.completeCurrentStep()
+    const date = store.state.value.completedAt
+    store.goToStep(0)
+    expect(store.completeCurrentStep()).toBe(true)
+    expect(store.currentStage.value.id).toBe('hallucination')
+    expect(store.state.value.completedAt).toBe(date)
+    expect(store.score.value.total).toBe(100)
   })
 
   it('drops stale defense records on restore and persists the repair', () => {

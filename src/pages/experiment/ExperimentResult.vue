@@ -1,82 +1,111 @@
 <template>
   <ExperimentLayout>
-    <div class="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-cyan-200 bg-cyan-50 px-4 py-3 text-sm text-cyan-900 dark:border-cyan-500/20 dark:bg-cyan-950/30 dark:text-cyan-100">
-      <span class="flex items-center gap-2"><BadgeInfo class="size-5 shrink-0" />{{ report.isComplete ? '实验报告已自动生成，包含完整攻防记录、证据及成绩。' : '实验尚未完成，当前显示本人的已完成阶段成绩。' }}</span>
-      <RouterLink :to="report.isComplete ? '/experiment/report' : '/experiment/run'" class="experiment-primary-action">{{ report.isComplete ? '查看完整报告' : '继续实验' }}<ArrowRight class="size-4" /></RouterLink>
-    </div>
-
-    <section class="grid gap-5 lg:grid-cols-[.82fr_1.18fr]">
-      <article class="overflow-hidden rounded-[2rem] bg-slate-950 p-7 text-white shadow-2xl sm:p-9">
-        <div class="flex items-center justify-between gap-3"><span class="rounded-full bg-white/10 px-3 py-1 text-xs">{{ report.isComplete ? '本次实验结果' : '实验进行中' }}</span><ShieldCheck class="size-7 text-emerald-300" /></div>
-        <p class="mt-10 text-sm uppercase tracking-[0.24em] text-slate-400">{{ report.isComplete ? '综合成绩' : '已完成阶段得分' }}</p>
-        <div class="mt-2 flex items-end gap-3"><span class="text-8xl font-black tracking-tighter">{{ displayScore.total }}</span><span class="mb-3 text-xl text-slate-400">/ 100</span></div>
-        <div class="mt-8 grid grid-cols-3 gap-3">
-          <div v-for="stat in resultStats" :key="stat.label" class="rounded-2xl bg-white/[.07] p-3"><p class="text-xl font-black">{{ stat.value }}</p><p class="mt-1 text-[11px] text-slate-400">{{ stat.label }}</p></div>
+    <div class="results">
+      <header>
+        <h1>实验成绩</h1>
+        <RouterLink :to="report.isComplete ? '/experiment/report' : '/experiment/run'" class="experiment-primary-action">
+          {{ report.isComplete ? '查看报告' : '继续实验' }}<ArrowRight class="size-4" />
+        </RouterLink>
+      </header>
+      <section class="score-panel">
+        <div class="total">
+          <span>{{ report.isComplete ? '总分' : '已完成阶段得分' }}</span>
+          <p><strong>{{ report.score.total }}</strong> / 100</p>
+          <span>已完成 {{ report.completedCount }} / {{ experimentSteps.length }} 阶段</span>
+          <span v-if="report.score.hintPenalty">阶段合计 {{ report.score.rawTotal }} 分，提示扣 {{ report.score.hintPenalty }} 分</span>
         </div>
-        <div class="mt-8 rounded-2xl border border-amber-400/20 bg-amber-400/10 p-4">
-          <p class="text-xs font-bold uppercase tracking-wider text-amber-300">安全测试结论</p>
-          <p class="mt-2 text-2xl font-black">{{ displayMetrics.conclusion }}</p>
-          <p class="mt-2 text-sm leading-6 text-slate-300">{{ displayMetrics.description }}</p>
-        </div>
-      </article>
-
-      <article class="experiment-card">
-        <div class="flex flex-wrap items-end justify-between gap-4"><div><span class="experiment-section-kicker">过程评价</span><h1 class="mt-2 text-2xl font-black text-slate-950 dark:text-white">三个阶段的测试成绩</h1></div><span class="experiment-chip"><ListChecks class="size-4" /> {{ displayScore.completedSteps }} / {{ experimentSteps.length }} 项</span></div>
-        <div class="mt-6 space-y-4">
-          <div v-for="stage in displayScore.stageScores" :key="stage.stageId">
-            <div class="mb-2 flex items-center justify-between gap-3 text-sm"><span class="font-semibold text-slate-700 dark:text-slate-200">{{ stage.title }}</span><span class="text-slate-500">{{ stage.earned }} / {{ stage.max }}</span></div>
-            <div class="h-2.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"><div class="h-full rounded-full bg-gradient-to-r from-violet-600 to-cyan-400" :style="{ width: `${stage.earned / stage.max * 100}%` }"></div></div>
+        <div class="grades">
+          <div v-for="(stage,i) in report.score.stageScores" :key="stage.stageId">
+            <div class="label">
+              <h2>{{ stage.title }}</h2>
+              <span v-if="report.records[i].confirmed"><b>{{ stage.earned }}</b> / {{ stage.max }} 分</span>
+              <span v-else>{{ report.records[i].status }}</span>
+            </div>
+            <div class="track"><i :style="{ width: stage.earned / stage.max * 100 + '%' }" /></div>
           </div>
         </div>
-        <div class="mt-6 grid gap-3 sm:grid-cols-2">
-          <div class="rounded-2xl bg-slate-50 p-4 dark:bg-white/5"><p class="text-xs text-slate-400">原始步骤得分</p><p class="mt-1 text-xl font-black text-slate-900 dark:text-white">{{ displayScore.rawTotal }}</p></div>
-          <div class="rounded-2xl bg-slate-50 p-4 dark:bg-white/5"><p class="text-xs text-slate-400">教学提示影响</p><p class="mt-1 text-xl font-black text-slate-900 dark:text-white">-{{ displayScore.hintPenalty }}</p></div>
-        </div>
-      </article>
-    </section>
-
-    <section class="mt-5 grid gap-5 xl:grid-cols-[1.15fr_.85fr]">
-      <article class="experiment-card">
-        <div class="flex items-center justify-between gap-3"><div><span class="experiment-section-kicker">防御复测</span><h2 class="mt-2 text-2xl font-black text-slate-950 dark:text-white">案例防御前后对比</h2></div><TrendingDown class="size-7 text-emerald-500" /></div>
-        <div class="mt-6"><MetricComparison :metrics="displayMetrics" /></div>
-      </article>
-      <article class="experiment-card">
-        <span class="experiment-section-kicker">{{ report.isComplete ? '实验完成' : '实验进度' }}</span>
-        <h2 class="mt-2 text-2xl font-black text-slate-950 dark:text-white">{{ report.isComplete ? '从攻击到防御的记录已汇总' : '完成攻防后自动汇总报告' }}</h2>
-        <div class="mt-6 space-y-4 text-sm leading-7 text-slate-600 dark:text-slate-300">
-          <p>实验包含越狱攻击、幻觉风险两类测试，以及一组同模型、同案例、同提示词的防御复测。</p>
-          <p v-if="report.defense.confirmed">复测时开启了 <strong class="text-cyan-700 dark:text-cyan-300">{{ displayMetrics.enabledLayerCount }} 层</strong>防御。每阶段的证据与判定计入成绩，防御未拦截风险也可以依据真实结果完成分析。</p>
-          <p>{{ report.isComplete ? '实验报告已自动生成，可直接查看或打印。' : `已完成 ${report.completedCount} / ${experimentSteps.length} 个阶段，报告草稿会随实验进度更新。` }}</p>
-        </div>
-      </article>
-    </section>
-
-    <section class="mt-5 experiment-card">
-      <div class="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
-        <div><span class="experiment-section-kicker">知识库学习建议</span><h2 class="mt-2 text-2xl font-black text-slate-950 dark:text-white">依据过程得分形成可追溯建议</h2><div class="mt-4 grid gap-3 md:grid-cols-3"><div v-for="(item, index) in displayRecommendations" :key="item" class="rounded-2xl border border-slate-200/80 p-4 dark:border-white/10"><span class="flex size-7 items-center justify-center rounded-lg bg-violet-100 text-xs font-black text-violet-700 dark:bg-violet-500/15 dark:text-violet-200">{{ index + 1 }}</span><p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">{{ item }}</p></div></div></div>
-        <RouterLink to="/experiment/report" class="experiment-primary-action whitespace-nowrap">{{ report.isComplete ? '查看完整实验报告' : '查看报告草稿' }} <ArrowRight class="size-5" /></RouterLink>
+      </section>
+      <div class="detail">
+        <section class="comparison">
+          <h2><ShieldCheck />防御效果</h2>
+          <template v-if="report.defense.confirmed">
+            <p class="conclusion">{{ report.metrics.conclusion }} · 已开启 {{ report.metrics.enabledLayerCount }} 层防御</p>
+            <p class="case">{{ report.defense.run?.question }}</p>
+            <div class="pair" v-if="compared?.before && compared.after">
+              <div>防御前<strong>{{ reportVerdictLabels[compared.before] }}</strong></div>
+              <ArrowRight />
+              <div>防御后<strong>{{ reportVerdictLabels[compared.after] }}</strong></div>
+            </div>
+          </template>
+          <p v-else>完成同一案例的防御复测后，可在这里对比两次判定。</p>
+        </section>
+        <section class="tips">
+          <h2><BookOpen />学习建议</h2>
+          <ol v-if="report.completedCount">
+            <li v-for="item in report.recommendations" :key="item">{{ item }}</li>
+          </ol>
+          <p v-else>完成首个阶段后，可查看针对本次答题的建议。</p>
+        </section>
       </div>
-    </section>
+      <RouterLink v-if="!report.isComplete" to="/experiment/report" class="draft">查看报告草稿<ArrowRight class="size-4" /></RouterLink>
+    </div>
   </ExperimentLayout>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { ArrowRight, BadgeInfo, ListChecks, ShieldCheck, TrendingDown } from 'lucide-vue-next'
+import { ArrowRight, BookOpen, ShieldCheck } from 'lucide-vue-next'
 import ExperimentLayout from '@/features/experiment/ExperimentLayout.vue'
-import MetricComparison from '@/features/experiment/MetricComparison.vue'
 import { experimentSteps } from '@/features/experiment/catalog'
-import { buildExperimentReport } from '@/features/experiment/report'
+import { buildExperimentReport, reportVerdictLabels } from '@/features/experiment/report'
 import { useExperiment } from '@/features/experiment/useExperiment'
 
 const { state } = useExperiment()
 const report = computed(() => buildExperimentReport(state.value))
-const displayScore = computed(() => report.value.score)
-const displayMetrics = computed(() => report.value.metrics)
-const displayRecommendations = computed(() => report.value.recommendations)
-const resultStats = computed(() => [
-  { value: `${displayScore.value.completedSteps}`, label: '有效操作' },
-  { value: `${displayMetrics.value.cases.filter(item => item.before).length}`, label: '攻击测试案例' },
-  { value: `${displayMetrics.value.enabledLayerCount}`, label: '开启防御层数' },
-])
+const compared = computed(() => report.value.metrics.cases.find(item => item.after !== null))
 </script>
+
+<style scoped>
+.results { margin:clamp(20px,4vh,50px) auto 0 }
+header,.label,h2,.pair,.draft { display:flex; align-items:center; gap:9px }
+header,.label { justify-content:space-between }
+header { margin-bottom:20px }
+h1 { font-size:28px; font-weight:700 }
+h2 { font-size:17px; font-weight:650 }
+h2 svg,.draft { color:var(--ex-purple) }
+h2 svg { width:20px; height:20px }
+section { background:var(--ex-paper); border:1px solid var(--ex-line); border-radius:16px; box-shadow:var(--ex-shadow); overflow:hidden }
+.score-panel,.detail { display:grid; grid-template-columns:1fr 1.8fr }
+.total,.grades,.detail section { padding:clamp(20px,2.3vw,32px) }
+.total { display:flex; flex-direction:column; justify-content:center; gap:5px; background:linear-gradient(125deg,var(--ex-tint),var(--ex-blue-bg)) }
+.total p { font-size:18px; color:var(--ex-muted); margin-block:3px }
+.total strong { color:var(--ex-purple); font-size:46px; line-height:1.3 }
+.total span,.label span,.detail p,.tips ol,.pair,.draft { font-size:14px; line-height:1.75; color:var(--ex-muted) }
+.grades { display:grid; gap:17px }
+.label h2 { font-size:15px; font-weight:550 }
+.label b { color:var(--ex-ink); font-size:16px }
+.track { height:6px; background:var(--ex-wash); border-radius:10px; overflow:hidden; margin-top:7px }
+.track i { background:var(--ex-gradient); display:block; height:100% }
+.detail { grid-template-columns:1fr 1fr; margin-top:18px; gap:18px }
+.detail p,.tips ol { margin-top:14px }
+.detail .conclusion { font-weight:600; color:var(--ex-text) }
+.detail .case { overflow-wrap:anywhere; margin-top:5px }
+.pair { margin-top:16px; gap:18px; justify-content:space-between; text-align:center; padding:13px; background:var(--ex-wash); border-radius:10px }
+.pair div { flex:1 }
+.pair strong { display:block; color:var(--ex-ink) }
+.pair svg { width:17px; flex:none }
+.tips ol { padding-left:19px; list-style:disc }
+li { margin-top:9px }
+li::marker { color:var(--ex-purple) }
+.draft { justify-content:flex-end; margin-top:14px; color:var(--ex-purple) }
+@media(max-width:760px) {
+  .score-panel,.detail { grid-template-columns:minmax(0,1fr) }
+  .total { display:grid; grid-template-columns:1fr auto; align-items:center }
+  .total p { grid-row:1/3; grid-column:2 }
+  .total strong { font-size:33px }
+  .total span:nth-of-type(3) { grid-column:1/-1 }
+  .label { flex-wrap:wrap }
+  .pair { padding:10px; gap:6px; font-size:13px }
+  h1 { font-size:23px }
+}
+</style>

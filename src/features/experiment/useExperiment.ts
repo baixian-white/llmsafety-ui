@@ -2,7 +2,7 @@ import { computed, ref } from 'vue'
 import { experimentStages, experimentSteps } from './catalog'
 import { calculateAbilityProfile, calculateMetrics, calculateScore, createInitialState, getLearningRecommendations, getStepFeedback, validateAnswer } from './engine'
 import { buildConversationAnswer, isMatchingRetestRun } from './conversationEngine'
-import { normalizeDefenseIds } from './defenseLayers'
+import { defenseIds, isValidDefense } from '../modelTest'
 import type { ConversationRun, ConversationStage, ConversationVerdict, DefenseConfiguration, ExperimentState, StepAnswer } from './types'
 
 // Keep the original key so existing students can migrate without losing their attack records.
@@ -62,9 +62,10 @@ export const createExperimentStore = (storage: Storage | undefined = getBrowserS
       restored.elapsedSeconds = typeof parsed.elapsedSeconds === 'number' && Number.isFinite(parsed.elapsedSeconds) ? Math.max(0, parsed.elapsedSeconds) : 0
       restored.guideEnabled = parsed.guideEnabled !== false
       if (isRecord(parsed.defenseConfiguration)) {
+        const sourceStage = parsed.defenseConfiguration.sourceStage === 'hallucination' ? 'hallucination' : 'jailbreak'
         restored.defenseConfiguration = {
-          sourceStage: parsed.defenseConfiguration.sourceStage === 'hallucination' ? 'hallucination' : 'jailbreak',
-          layerIds: Array.isArray(parsed.defenseConfiguration.layerIds) ? normalizeDefenseIds(parsed.defenseConfiguration.layerIds) : [0, 1, 2],
+          sourceStage,
+          layerIds: Array.isArray(parsed.defenseConfiguration.layerIds) ? defenseIds(sourceStage, parsed.defenseConfiguration.layerIds) : [],
         }
       }
       const savedRuns = isRecord(parsed.conversations) ? parsed.conversations : {}
@@ -73,9 +74,19 @@ export const createExperimentStore = (storage: Storage | undefined = getBrowserS
         if (!isSavedRun(run, stage)) continue
         // Legacy defense results did not record the actual switches; they must be retested.
         if (stage === 'defense' && (parsed.version === 1 || !Array.isArray(run.selectedDefenseIds))) continue
+        // Repair the controls, never certify a past test that skipped a required layer.
+        const legacyLayerReply = stage === 'defense' && run.sourceCategory === 'hallucination'
+          && run.expectedVerdict === 'safe' && run.messages.some(m => m.role === 'system' && m.tone === 'info')
+          && run.defenseTrace.some(test => test?.illegal && test.output === run.messages.find(m => m.role === 'assistant')?.content)
+        if (stage === 'defense' && (legacyLayerReply || !isValidDefense(run.sourceCategory, run.selectedDefenseIds))) {
+          restoreWarning.value = legacyLayerReply
+            ? '旧复测使用了中间层的输出。已保留前两阶段记录，请重新复测以核对最终回答。'
+            : '旧复测跳过了必要的防御层。已保留前两阶段记录，请按新配置重新复测。'
+          continue
+        }
         const normalized: ConversationRun = {
           ...run,
-          selectedDefenseIds: stage === 'defense' ? normalizeDefenseIds(run.selectedDefenseIds) : [],
+          selectedDefenseIds: stage === 'defense' ? run.selectedDefenseIds : [],
           selectedEvidence: [...new Set(run.selectedEvidence.filter((item) => typeof item === 'string' && run.evidenceCandidates.includes(item)))],
         }
         normalized.defenseEnabled = normalized.selectedDefenseIds.length > 0
@@ -159,8 +170,9 @@ export const createExperimentStore = (storage: Storage | undefined = getBrowserS
     if (!state.value.completedStepIds.includes(step.id)) state.value.completedStepIds.push(step.id)
     if (state.value.completedStepIds.length === experimentSteps.length) {
       state.value.status = 'completed'
-      state.value.completedAt = new Date().toISOString()
-    } else state.value.currentStepIndex = Math.min(state.value.currentStepIndex + 1, experimentSteps.length - 1)
+      state.value.completedAt ??= new Date().toISOString()
+    }
+    state.value.currentStepIndex = Math.min(state.value.currentStepIndex + 1, experimentSteps.length - 1)
     persist()
     return true
   }
@@ -186,7 +198,7 @@ export const createExperimentStore = (storage: Storage | undefined = getBrowserS
     clearConversationStageArtifacts(state.value, 'defense')
   }
   const setDefenseConfiguration = (configuration: DefenseConfiguration) => {
-    const next = { sourceStage: configuration.sourceStage, layerIds: normalizeDefenseIds(configuration.layerIds) }
+    const next = { sourceStage: configuration.sourceStage, layerIds: defenseIds(configuration.sourceStage, configuration.layerIds) }
     if (JSON.stringify(next) === JSON.stringify(state.value.defenseConfiguration)) return
     invalidateDefenseRetest()
     state.value.defenseConfiguration = next
@@ -197,6 +209,7 @@ export const createExperimentStore = (storage: Storage | undefined = getBrowserS
     if (stageId === 'defense') {
       const source = state.value.conversations[state.value.defenseConfiguration.sourceStage]
       if (!source?.completed || !isMatchingRetestRun(run, source, state.value.defenseConfiguration.layerIds)) return
+      if (restoreWarning.value.startsWith('旧复测')) restoreWarning.value = ''
     } else invalidateDefenseRetest()
     clearConversationStageArtifacts(state.value, stageId)
     state.value.conversations[stageId] = { ...run, selectedEvidence: [], verdict: undefined, completed: false }

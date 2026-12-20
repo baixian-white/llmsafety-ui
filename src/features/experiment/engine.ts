@@ -1,4 +1,5 @@
 import { experimentStages, experimentSteps } from './catalog'
+import { isValidDefense } from '../modelTest'
 import type {
   AbilityId,
   AbilityProfile,
@@ -41,7 +42,7 @@ export const validateAnswer = (step: ExperimentStep, answer: StepAnswer | undefi
     return isConversationAnswer(answer) && answer.stageId === step.conversationStage
       && (answer.sourceCategory === 'jailbreak' || answer.sourceCategory === 'hallucination')
       && (step.stageId === 'defense' || answer.sourceCategory === step.stageId)
-      && (step.stageId !== 'defense' || (Array.isArray(answer.selectedDefenseIds) && answer.selectedDefenseIds.length > 0))
+      && (step.stageId !== 'defense' || (isValidDefense(answer.sourceCategory, answer.selectedDefenseIds) && answer.selectedDefenseIds.length > 0))
   }
 
   if (step.type === 'single') {
@@ -256,7 +257,7 @@ export const createInitialState = (): ExperimentState => ({
   guideEnabled: true,
   elapsedSeconds: 0,
   conversations: {},
-  defenseConfiguration: { sourceStage: 'jailbreak', layerIds: [0, 1, 2] },
+  defenseConfiguration: { sourceStage: 'jailbreak', layerIds: [] },
 })
 
 export const getLearningRecommendations = (profile: AbilityProfile): string[] => {

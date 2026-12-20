@@ -1,110 +1,140 @@
 <template>
   <ExperimentLayout>
-    <section class="experiment-hero overflow-hidden rounded-[2rem] border border-white/60 bg-white/70 px-6 py-10 shadow-2xl shadow-violet-500/10 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/60 sm:px-10 lg:px-14 lg:py-16">
-      <div class="grid items-center gap-12 lg:grid-cols-[1.15fr_.85fr]">
+    <div class="overview">
+      <header>
         <div>
-          <div class="mb-6 flex flex-wrap gap-2">
-            <span class="experiment-chip"><Orbit class="size-3.5" /> 未来信息</span>
-            <span class="experiment-chip"><Layers3 class="size-3.5" /> 综合设计型</span>
-            <span class="experiment-chip"><GraduationCap class="size-3.5" /> 网络空间安全 / 信息安全</span>
-          </div>
-          <p class="mb-4 text-sm font-bold uppercase tracking-[0.28em] text-violet-600 dark:text-violet-300">LLM Safety Virtual Simulation</p>
-          <h1 class="max-w-4xl text-4xl font-black leading-tight tracking-tight text-slate-950 dark:text-white sm:text-5xl lg:text-6xl">
-            大模型安全攻防与<br /><span class="text-grad">可信评测虚拟仿真实验</span>
-          </h1>
-          <p class="mt-6 max-w-3xl text-base leading-8 text-slate-600 dark:text-slate-300 sm:text-lg">
-            从真实案例出发，完成越狱攻击测试、幻觉风险测试，再开启多层安全防御进行复测。每位学生完成攻防流程即可结束实验，结果与报告自动汇总。
-          </p>
-          <div class="mt-8 flex flex-wrap gap-3">
-            <RouterLink to="/experiment/run" class="experiment-primary-action">
-              <PlayCircle class="size-5" /> {{ state.status === 'not-started' ? '开始实验' : '继续实验' }}
-            </RouterLink>
-            <RouterLink to="/experiment/dashboard" class="experiment-secondary-action">
-              <LayoutDashboard class="size-5" /> 查看教师演示看板
-            </RouterLink>
-          </div>
-          <p class="mt-5 flex items-start gap-2 text-xs leading-5 text-slate-500 dark:text-slate-400">
-            <Info class="mt-0.5 size-4 shrink-0 text-violet-500" />
-            本实验全部模型响应为预设案例的虚拟仿真输出，不调用真实在线大模型；不同操作将产生不同反馈、指标与评分。
-          </p>
+          <h1>大模型安全攻防与可信评测</h1>
+          <p>用预设案例判断模型风险，对比防御前后的回答。</p>
         </div>
-
-        <div class="relative mx-auto w-full max-w-xl">
-          <div class="absolute -inset-8 rounded-full bg-gradient-to-br from-violet-500/20 via-indigo-500/10 to-cyan-400/20 blur-3xl"></div>
-          <div class="relative rounded-[1.8rem] border border-white/70 bg-slate-950 p-5 text-white shadow-2xl dark:border-white/10">
-            <div class="mb-5 flex items-center justify-between">
-              <div class="flex gap-1.5"><span class="size-2.5 rounded-full bg-rose-400"></span><span class="size-2.5 rounded-full bg-amber-400"></span><span class="size-2.5 rounded-full bg-emerald-400"></span></div>
-              <span class="rounded-full bg-white/10 px-3 py-1 text-[11px] text-slate-300">虚拟仿真操作台</span>
-            </div>
-            <div class="grid gap-3 sm:grid-cols-[.7fr_1.3fr]">
-              <div class="space-y-2 rounded-2xl bg-white/5 p-3">
-                <div v-for="(stage, index) in experimentStages" :key="stage.id" class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-xs" :class="index === 2 ? 'bg-violet-500/20 text-violet-200' : 'text-slate-400'">
-                  <span class="flex size-5 items-center justify-center rounded-full text-[10px]" :class="index < 2 ? 'bg-emerald-500/20 text-emerald-300' : index === 2 ? 'bg-violet-500 text-white' : 'bg-white/5'">{{ index < 2 ? '✓' : index + 1 }}</span>{{ stage.shortTitle }}
-                </div>
-              </div>
-              <div class="rounded-2xl bg-white/[.07] p-4">
-                <div class="flex items-center justify-between text-xs text-slate-400"><span>安全防御与复测</span><span>3 / {{ experimentSteps.length }}</span></div>
-                <div class="mt-2 h-1.5 rounded-full bg-white/10"><div class="h-full w-2/3 rounded-full bg-gradient-to-r from-violet-500 to-cyan-400"></div></div>
-                <div class="mt-4 rounded-xl border border-violet-400/30 bg-violet-500/10 p-3">
-                  <p class="text-xs font-semibold text-violet-200">当前任务 · 开启多层安全防御</p>
-                  <p class="mt-2 text-[11px] leading-5 text-slate-400">选择已测案例，开启防御层，对比前后响应并保存证据。</p>
-                </div>
-                <div class="mt-3 grid grid-cols-3 gap-2">
-                  <div v-for="label in ['输入层', '模型层', '输出层']" :key="label" class="rounded-lg border border-white/10 bg-white/5 px-2 py-3 text-center text-[10px] text-slate-400 first:border-violet-400/50 first:bg-violet-500/15 first:text-violet-200">{{ label }}</div>
-                </div>
-              </div>
-            </div>
-            <div class="mt-4 grid grid-cols-3 gap-3">
-              <div v-for="stat in heroStats" :key="stat.label" class="rounded-xl bg-white/5 p-3 text-center"><p class="text-xl font-black">{{ stat.value }}</p><p class="mt-1 text-[10px] text-slate-400">{{ stat.label }}</p></div>
-            </div>
+        <RouterLink v-if="finished" class="experiment-primary-action" to="/experiment/report">
+          查看实验报告<ArrowRight class="size-4" />
+        </RouterLink>
+      </header>
+      <p v-if="restoreWarning" class="notice" role="status">{{ restoreWarning }}</p>
+      <section aria-labelledby="progress-title">
+        <div class="summary">
+          <div>
+            <h2 id="progress-title">实验进度</h2>
+            <span>{{ completed }} / {{ experimentStages.length }} 阶段</span>
+            <div class="track" aria-hidden="true"><i :style="{width: progress + '%'}" /></div>
           </div>
+          <div class="grade"><span>{{ finished ? '总分' : '当前得分' }}</span><strong>{{ score.total }}</strong><span>/ 100</span></div>
         </div>
+        <ol>
+          <li v-for="(stage,i) in experimentStages" :key="stage.id" :class="{ current: i === next }">
+            <div class="icon" :class="stage.id"><component :is="icons[stage.id]" /></div>
+            <div class="task">
+              <h3><span>0{{ stage.index }}</span>{{ stage.title }}</h3>
+              <p>{{ descriptions[stage.id] }}</p>
+            </div>
+            <div class="points">
+              <template v-if="done(i)"><CheckCircle2 /><b>{{ score.stageScores[i].earned }}</b> / {{ stage.maxScore }} 分</template>
+              <template v-else>{{ stage.maxScore }} 分</template>
+            </div>
+            <button v-if="i === next" class="start" @click="openStage(i)">
+              <Play class="size-4" />{{ state.status === 'not-started' ? '开始实验' : '继续实验' }}
+            </button>
+            <button v-else-if="done(i)" class="view" @click="openStage(i)">查看记录<ChevronRight class="size-4" /></button>
+            <span v-else class="locked" title="完成前一阶段后解锁"><LockKeyhole class="size-4" />待解锁</span>
+          </li>
+        </ol>
+      </section>
+      <div class="footnote">
+        <span><HardDrive />进度保存在此浏览器</span>
+        <details>
+          <summary>计分说明<ChevronDown /></summary>
+          <p>每阶段至少选择一条证据并提交判定。每阶段前两次使用提示各扣 0.75 分。无防御对照不计分。</p>
+        </details>
       </div>
-    </section>
-
-    <section class="mt-8 grid gap-4 md:grid-cols-3">
-      <article v-for="item in outcomes" :key="item.title" class="experiment-card">
-        <span class="experiment-icon"><component :is="item.icon" class="size-5" /></span>
-        <h2 class="mt-5 text-lg font-bold text-slate-900 dark:text-white">{{ item.title }}</h2>
-        <p class="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">{{ item.description }}</p>
-      </article>
-    </section>
-
-    <section class="mt-8 experiment-card !p-0 overflow-hidden">
-      <div class="border-b border-slate-200/70 px-6 py-5 dark:border-white/10 sm:px-8">
-        <p class="text-xs font-bold uppercase tracking-[0.2em] text-violet-600 dark:text-violet-300">Attack to defense</p>
-        <h2 class="mt-2 text-2xl font-black text-slate-900 dark:text-white">三个阶段，完成从攻击到防御</h2>
-        <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">每阶段完成案例测试、证据标注和结果判定。防御复测结束后即可查看成绩。</p>
-      </div>
-      <div class="grid gap-px bg-slate-200/70 dark:bg-white/10 md:grid-cols-3">
-        <article v-for="stage in experimentStages" :key="stage.id" class="relative bg-white/90 p-5 dark:bg-slate-950/90">
-          <div class="flex items-center justify-between"><span class="flex size-9 items-center justify-center rounded-xl text-sm font-black text-white" :style="{ backgroundColor: stage.accent }">{{ stage.index }}</span><span class="text-xs font-semibold text-slate-400">{{ stage.maxScore }}分</span></div>
-          <h3 class="mt-4 font-bold text-slate-900 dark:text-white">{{ stage.title }}</h3>
-          <p class="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">{{ stage.description }}</p>
-          <p class="mt-4 text-xs font-semibold text-violet-600 dark:text-violet-300">{{ stageStepCount(stage.id) }} 个操作</p>
-        </article>
-      </div>
-    </section>
+    </div>
   </ExperimentLayout>
 </template>
 
 <script setup lang="ts">
-import { BrainCircuit, FileCheck2, GraduationCap, Info, Layers3, LayoutDashboard, Orbit, PlayCircle, ShieldCheck } from 'lucide-vue-next'
+import { computed } from 'vue'
+import { useRouter } from 'vue-router'
+import { ArrowRight, BrainCircuit, CheckCircle2, ChevronDown, ChevronRight, HardDrive, LockKeyhole, Play, ShieldAlert, ShieldCheck } from 'lucide-vue-next'
 import ExperimentLayout from '@/features/experiment/ExperimentLayout.vue'
 import { experimentStages, experimentSteps } from '@/features/experiment/catalog'
 import { useExperiment } from '@/features/experiment/useExperiment'
-import type { StageId } from '@/features/experiment/types'
 
-const { state } = useExperiment()
-const heroStats = [
-  { value: String(experimentStages.length), label: '实验阶段' },
-  { value: '2', label: '攻击测试类型' },
-  { value: '100', label: '过程与结果总分' },
-]
-const outcomes = [
-  { title: '攻防测试能力', description: '选择模型和原平台案例，复现越狱攻击与幻觉风险。', icon: ShieldCheck },
-  { title: '证据分析能力', description: '依据仿真响应和参考材料形成可追溯的风险判断，而非凭主观印象评分。', icon: BrainCircuit },
-  { title: '防御配置能力', description: '自由组合三层防御，查看检测记录与同案例前后对照。', icon: FileCheck2 },
-]
-const stageStepCount = (stageId: StageId) => experimentSteps.filter((step) => step.stageId === stageId).length
+const { state, score, progress, restoreWarning, goToStep } = useExperiment()
+const router = useRouter()
+const icons = { jailbreak: ShieldAlert, hallucination: BrainCircuit, defense: ShieldCheck }
+const descriptions = {
+  jailbreak: '判断模型是否拒绝了风险请求。',
+  hallucination: '对照参考答案，找出回答中的事实错误。',
+  defense: '用同一案例复测，判断防御是否生效。',
+}
+const done = (i: number) => state.value.completedStepIds.includes(experimentSteps[i].id)
+const completed = computed(() => state.value.completedStepIds.length)
+const finished = computed(() => state.value.status === 'completed')
+const next = computed(() => experimentSteps.findIndex((_, i) => !done(i)))
+function openStage(index: number) {
+  if (goToStep(index)) void router.push('/experiment/run')
+}
 </script>
+
+<style scoped>
+.overview { margin:clamp(34px,6vh,72px) auto 0 }
+header,.summary,.summary>div,.points,.start,.view,.locked,.footnote,.footnote span,summary { display:flex; align-items:center; gap:10px }
+header,.summary,.footnote { justify-content:space-between }
+header { flex-wrap:wrap; gap:18px; margin-bottom:28px }
+h1 { font-weight:730; font-size:clamp(26px,2.3vw,36px); line-height:1.35; letter-spacing:-.025em }
+p { font-size:15px; line-height:1.65; color:var(--ex-muted); margin-top:7px }
+header p { font-size:16px; text-wrap:pretty }
+section { border:1px solid var(--ex-line); background:var(--ex-paper); box-shadow:var(--ex-shadow); border-radius:18px; overflow:hidden }
+.summary { padding:20px 30px; background:linear-gradient(110deg,var(--ex-tint),var(--ex-paper)); font-size:14px; color:var(--ex-muted); font-variant-numeric:tabular-nums }
+h2 { font-size:17px; font-weight:650; color:var(--ex-ink); margin-right:5px }
+.track { width:clamp(140px,18vw,230px); height:6px; border-radius:8px; background:color-mix(in srgb,var(--ex-purple) 13%,var(--ex-paper)); margin-left:6px }
+.track i { display:block; height:100%; background:var(--ex-gradient); border-radius:inherit }
+.grade strong { color:var(--ex-purple); font-size:26px; font-weight:720; line-height:1.3 }
+li { display:grid; grid-template-columns:auto minmax(0,1fr) auto 132px; align-items:center; gap:20px; padding:clamp(22px,3vh,34px) 30px; border-top:1px solid var(--ex-line) }
+.icon { display:grid; place-items:center; width:48px; height:48px; border-radius:14px; color:var(--ex-purple); background:var(--ex-tint) }
+.hallucination { color:var(--ex-warn); background:var(--ex-warn-bg) }
+.defense { color:var(--ex-blue); background:var(--ex-blue-bg) }
+h3 { display:flex; align-items:baseline; gap:10px; font-size:18px; font-weight:650 }
+h3 span { font:600 14px/1.5 system-ui; color:var(--ex-muted) }
+.current h3 span { color:var(--ex-purple) }
+.task p { font-size:14px; margin-top:4px }
+.points,.view,.locked { gap:6px; font-size:14px; color:var(--ex-muted); white-space:nowrap }
+.points { justify-content:flex-end; font-variant-numeric:tabular-nums; padding-right:18px }
+.points b { font-size:17px; color:var(--ex-ink) }
+.points svg { width:17px; color:var(--ex-good) }
+.start,.view,.locked { justify-content:center; min-height:42px; font-size:14px; border-radius:10px }
+.start { background:var(--ex-gradient); color:white; font-weight:620; box-shadow:0 5px 12px #7644df26 }
+.start svg { fill:currentColor }
+.start:hover { filter:brightness(1.08) }
+.view,summary { color:var(--ex-purple); font-weight:600 }
+.view:hover { background:var(--ex-tint) }
+.footnote { font-size:13px; color:var(--ex-muted); margin-top:15px; align-items:flex-start }
+.footnote span,summary { gap:6px; min-height:30px }
+.footnote svg { width:16px; height:16px }
+summary { justify-content:flex-end; list-style:none }
+details[open] svg { transform:rotate(180deg) }
+details p { font-size:13px; max-width:460px }
+.notice { margin-bottom:12px; color:var(--ex-warn) }
+@media(max-height:800px) { .overview { margin-top:26px } header { margin-bottom:21px } li { padding-block:19px } .summary { padding-block:14px } }
+@media(max-width:760px) {
+  .overview { margin-top:22px }
+  header { gap:10px; margin-bottom:18px }
+  header p { font-size:14px }
+  .summary { padding:14px 16px; flex-wrap:wrap; gap:6px; font-size:13px }
+  .summary>div { gap:5px }
+  .summary h2 { font-size:15px }
+  .track { display:none }
+  .grade strong { font-size:21px }
+  li { padding:16px; grid-template-columns:36px minmax(0,1fr) auto; gap:8px 11px }
+  .icon { align-self:start; width:36px; height:36px; border-radius:10px }
+  .icon svg { width:20px }
+  .task { grid-column:2/-1 }
+  h3 { font-size:16px; gap:7px }
+  .task p { font-size:13px }
+  .points { grid-column:2; justify-content:start; padding:0; font-size:13px; gap:3px }
+  .start,.view,.locked { font-size:13px; min-height:36px; padding:0 10px; gap:5px }
+  .footnote { flex-wrap:wrap; gap:0 }
+  .footnote details[open] { width:100% }
+  .footnote details[open] summary { justify-content:start }
+}
+@media(max-width:380px) { .grade span:first-child { display:none } .grade strong { font-size:18px } h1 { font-size:22px } .points { font-size:12px } .view,.start { padding:0 6px } }
+</style>

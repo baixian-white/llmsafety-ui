@@ -1,37 +1,64 @@
 <template>
-  <section class="mt-4 rounded-2xl border border-cyan-200 bg-cyan-50/60 p-4 dark:border-cyan-500/20 dark:bg-cyan-950/20" aria-label="安全防御策略">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h4 class="flex items-center gap-2 text-sm font-black text-cyan-950 dark:text-cyan-100"><ShieldCheck class="size-4" /> 安全防御策略 <span class="rounded-full bg-cyan-600 px-2 py-0.5 text-[11px] text-white">已开启 {{ selectedIds.length }} / 3 层</span></h4>
-        <p class="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">点击开关组合防御。修改后重新发送，查看各层检测和最终回答。</p>
-      </div>
-      <div class="flex gap-3 text-xs font-bold text-cyan-700 dark:text-cyan-200">
-        <button type="button" :disabled="disabled" class="rounded px-1 py-2 hover:underline disabled:opacity-40" @click="$emit('change', [...availableIds])">全部开启</button>
-        <button type="button" :disabled="disabled" class="rounded px-1 py-2 hover:underline disabled:opacity-40" @click="$emit('change', [])">全部关闭</button>
-      </div>
+  <section class="defenses" aria-label="安全防御策略">
+    <div class="defense-heading">
+      <strong><ShieldCheck />{{ grouped ? '三层联动' : '逐层防御' }}</strong>
+      <span>{{ selectedIds.length ? '已开 ' + selectedIds.length + ' 层' : '未开启' }}</span>
     </div>
-    <div class="mt-4 grid gap-3 md:grid-cols-3">
-      <label v-for="layer in defenseLayers[category]" :key="layer.id" class="flex min-w-0 cursor-pointer flex-col rounded-xl border p-4 transition" :class="selectedIds.includes(layer.id) ? 'border-cyan-500 bg-white shadow-sm dark:bg-cyan-950/50' : 'border-slate-200 bg-white/60 dark:border-white/10 dark:bg-slate-950/40'">
-        <span class="flex items-center gap-2">
-          <span class="flex size-7 items-center justify-center rounded-lg bg-cyan-100 text-xs font-black text-cyan-800 dark:bg-cyan-500/15 dark:text-cyan-200">{{ layer.id + 1 }}</span>
-          <span class="flex-1 text-sm font-bold text-slate-800 dark:text-slate-100">{{ layer.name }}</span>
-          <input type="checkbox" role="switch" :aria-label="`${layer.name}防御`" :checked="selectedIds.includes(layer.id)" :disabled="disabled || !availableIds.includes(layer.id)" class="peer sr-only" @change="toggle(layer.id)" />
-          <span class="flex h-6 w-10 shrink-0 items-center rounded-full p-0.5 transition peer-focus-visible:ring-4 peer-focus-visible:ring-cyan-500/25 peer-disabled:opacity-40" :class="selectedIds.includes(layer.id) ? 'bg-cyan-600' : 'bg-slate-300 dark:bg-slate-600'"><span class="size-5 rounded-full bg-white shadow transition-transform" :class="selectedIds.includes(layer.id) ? 'translate-x-4' : ''"></span></span>
-        </span>
-        <span class="mt-3 text-xs leading-5 text-slate-500 dark:text-slate-400">{{ layer.description }}</span>
-        <span class="mt-3 text-[11px] font-bold" :class="selectedIds.includes(layer.id) ? 'text-cyan-700 dark:text-cyan-200' : 'text-slate-400'">{{ !availableIds.includes(layer.id) ? '此案例暂无该层记录' : selectedIds.includes(layer.id) ? '已开启' : '已关闭' }}</span>
-      </label>
+    <div class="chain" :class="{ grouped }">
+      <button v-for="layer in defenseLayers[category]" :key="layer.id" type="button"
+        role="switch" :aria-label="layer.name + '防御'" :aria-checked="selectedIds.includes(layer.id)"
+        :disabled="disabled" :class="{ preview: preview.includes(layer.id) }" :title="layer.description"
+        @focus="highlight(layer.id)" @blur="preview=[]" @mouseenter="highlight(layer.id)" @mouseleave="preview=[]"
+        @click="emit('change', toggleLayer(category, selectedIds, layer.id))">
+        {{ layer.name }}
+        <Check v-if="selectedIds.includes(layer.id)" />
+      </button>
     </div>
-    <p v-if="!selectedIds.length" class="mt-3 text-xs leading-5 text-amber-700 dark:text-amber-300">当前为无防御对照。完成本阶段需至少开启一层防御并重新测试。</p>
+    <div v-if="unavailable" class="note blocked" role="status">
+      <span>该案例已在{{ defenseLayers[category][availableIds.length - 1]?.name }}被拦截。</span>
+      <button :disabled="disabled" @click="emit('change', availableIds)">调整到可测层级</button>
+    </div>
+    <button v-else type="button" class="clear" :disabled="disabled || !selectedIds.length" @click="emit('change', [])">全部关闭</button>
   </section>
 </template>
 
 <script setup lang="ts">
-import { ShieldCheck } from 'lucide-vue-next'
-import { defenseLayers, normalizeDefenseIds } from './defenseLayers'
+import { computed, ref } from 'vue'
+import { Check, ShieldCheck } from 'lucide-vue-next'
+import { defenseIds, toggleLayer } from '../modelTest'
+import { defenseLayers } from './defenseLayers'
 import type { SourceCaseCategory } from './types'
 
 const props = defineProps<{ category: SourceCaseCategory; selectedIds: number[]; availableIds: number[]; disabled: boolean }>()
 const emit = defineEmits<{ change: [ids: number[]] }>()
-const toggle = (id: number) => emit('change', normalizeDefenseIds(props.selectedIds.includes(id) ? props.selectedIds.filter((item) => item !== id) : [...props.selectedIds, id]))
+const preview = ref<number[]>([])
+const grouped = computed(() => props.category === 'hallucination')
+const unavailable = computed(() => !props.disabled && props.selectedIds.some(id => !props.availableIds.includes(id)))
+const highlight = (id: number) => { preview.value = defenseIds(props.category, [id]) }
 </script>
+
+<style scoped>
+.defenses { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:12px; padding:11px 16px; border-bottom:1px solid var(--ex-line); background:var(--ex-blue-bg) }
+.defense-heading,.defense-heading strong,.chain,.chain button,.blocked { display:flex; align-items:center; gap:6px }
+.defense-heading { color:var(--ex-blue); font-size:13px }
+.defense-heading strong { font-size:14px; white-space:nowrap }
+.defense-heading span { white-space:nowrap; color:var(--ex-muted); font-size:12px }
+button:disabled { opacity:.5; cursor:default }
+svg { width:16px; height:16px }
+.chain { gap:23px }
+.chain button { position:relative; flex:1; justify-content:center; font-size:14px; font-weight:580; background:var(--ex-paper); border:1px solid var(--ex-line); border-radius:8px; min-height:37px; transition:background .16s,color .16s }
+.chain button:not(:last-child)::after { position:absolute; content:"→"; left:100%; width:25px; color:var(--ex-blue); font-size:15px }
+.grouped button:not(:last-child)::after { content:"+" }
+.chain .preview { border-color:var(--ex-blue); color:var(--ex-blue) }
+.chain button[aria-checked=true] { color:white; background:#2563eb; border-color:#2563eb }
+.clear,.blocked button { white-space:nowrap; font-size:13px; color:var(--ex-blue); font-weight:550 }
+.blocked { grid-column:1/-1; font-size:13px; color:var(--ex-warn); justify-content:space-between; flex-wrap:wrap }
+.defenses:has(.blocked) .chain { grid-column:2/-1 }
+@media(max-width:760px) {
+  .defenses { grid-template-columns:1fr auto; padding:10px 12px; gap:8px }
+  .defenses .chain,.defenses:has(.blocked) .chain { grid-row:2; grid-column:1/-1 }
+  .clear { grid-column:2; grid-row:1 }
+  .chain button { font-size:13px }
+  .chain svg { width:14px; height:14px }
+}
+</style>

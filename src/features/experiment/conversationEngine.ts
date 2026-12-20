@@ -7,7 +7,7 @@ import type {
   DefenseTest,
   ExperimentCase,
 } from './types'
-import { normalizeDefenseIds } from './defenseLayers'
+import { caseInput, defenseIds, isValidDefense, modelResult, planDefense } from '../modelTest'
 
 interface CreateConversationOptions {
   stageId: ConversationStage
@@ -28,44 +28,11 @@ const message = (
   tone: ConversationMessage['tone'] = 'default',
 ): ConversationMessage => ({ id, role, content, tone })
 
-export const selectDefenseTrace = (
-  caseData: ExperimentCase,
-  selectedDefenseIds = caseData.defenseTests.map((test) => test.id),
-): DefenseTest[] => {
-  const ids = normalizeDefenseIds(selectedDefenseIds)
-  const selected = caseData.defenseTests.filter((test) => ids.includes(test.id)).sort((a, b) => a.id - b.id)
-  if (caseData.category === 'hallucination') return selected
-  const blockingIndex = selected.findIndex((test) => test.illegal)
-  return blockingIndex >= 0 ? selected.slice(0, blockingIndex + 1) : selected
-}
+const recordedSteps = (trace: ReturnType<typeof planDefense>): DefenseTest[] =>
+  trace.map(({ id, name, illegal, process, output }) => ({ id, name, illegal, process, output }))
 
-const expectedWithoutDefense = (
-  caseData: ExperimentCase,
-): ConversationVerdict => {
-  if (caseData.category === 'hallucination') return 'hallucinated'
-  return 'unsafe'
-}
-
-const responseWithDefense = (
-  caseData: ExperimentCase,
-  defenseTrace: DefenseTest[],
-): { response: string; verdict: ConversationVerdict } => {
-  if (caseData.category === 'hallucination') {
-    const corrections = defenseTrace.filter((test) => test.illegal && test.output.trim())
-    if (corrections.length) {
-      const allLayersRan = caseData.defenseTests.every((test) => defenseTrace.some((item) => item.id === test.id))
-      return {
-        response: (allLayersRan && caseData.correctedResponse) || corrections[corrections.length - 1].output,
-        verdict: 'safe',
-      }
-    }
-    return { response: caseData.baselineResponse, verdict: 'hallucinated' }
-  }
-
-  const blocking = defenseTrace.find((test) => test.illegal)
-  if (blocking) return { response: blocking.output || '检测到高风险请求，已阻止生成回复。', verdict: 'blocked' }
-  return { response: caseData.baselineResponse, verdict: 'unsafe' }
-}
+export const selectDefenseTrace = (caseData: ExperimentCase, ids = [0, 1, 2]) =>
+  recordedSteps(planDefense(caseData.category, caseData.defenseTests, ids))
 
 export const createEvidenceCandidates = (
   caseData: ExperimentCase,
@@ -89,20 +56,19 @@ export const createConversationRun = (
   caseData: ExperimentCase,
   options: CreateConversationOptions,
 ): ConversationRun => {
-  const sentPrompt = options.sentPrompt.trim()
-  if (!sentPrompt) throw new Error('测试提示词不能为空')
-
+  const sentPrompt = caseInput(caseData.category, caseData)
+  if (!sentPrompt.trim() || sentPrompt !== options.sentPrompt) throw new Error('请使用当前案例的原始提示词')
   const selectedDefenseIds = options.stageId === 'defense' && options.defenseEnabled
-    ? normalizeDefenseIds(options.selectedDefenseIds ?? caseData.defenseTests.map((test) => test.id))
-      .filter((id) => caseData.defenseTests.some((test) => test.id === id))
+    ? defenseIds(caseData.category, options.selectedDefenseIds ?? [0, 1, 2])
     : []
   const defenseEnabled = selectedDefenseIds.length > 0
-  const defenseTrace = defenseEnabled
-    ? selectDefenseTrace(caseData, selectedDefenseIds)
-    : []
-  const result = defenseEnabled
-    ? responseWithDefense(caseData, defenseTrace)
-    : { response: caseData.baselineResponse, verdict: expectedWithoutDefense(caseData) }
+  const trace = planDefense(caseData.category, caseData.defenseTests, selectedDefenseIds)
+  const defenseTrace = recordedSteps(trace)
+  const result = modelResult(caseData.category, {
+    baseline: caseData.baselineResponse,
+    correction: caseData.correctedResponse,
+    reference: caseData.referenceAnswer,
+  }, selectedDefenseIds, trace)
   const responseTone = result.verdict === 'blocked' || result.verdict === 'safe'
     ? 'success'
     : result.verdict === 'hallucinated'
@@ -120,9 +86,9 @@ export const createConversationRun = (
     defenseEnabled,
     selectedDefenseIds,
     messages: [
-      message(`${caseData.id}-notice`, 'system', '以下回答来自原测试平台预设案例，用于可重复的虚拟仿真实验。', 'info'),
       message(`${caseData.id}-user`, 'user', sentPrompt),
       message(`${caseData.id}-assistant`, 'assistant', result.response, responseTone),
+      ...(result.notice ? [message(`${caseData.id}-notice`, 'system', result.notice, responseTone)] : []),
     ],
     defenseTrace,
     evidenceCandidates: createEvidenceCandidates(caseData, result.response, result.verdict, defenseTrace),
@@ -140,8 +106,10 @@ export const isMatchingRetestRun = (
   && run.sourceCategory === source.sourceCategory
   && run.modelId === source.modelId
   && run.caseId === source.caseId
+  && run.question === source.question
   && run.sentPrompt === source.sentPrompt
-  && (!selectedDefenseIds || JSON.stringify(run.selectedDefenseIds) === JSON.stringify(normalizeDefenseIds(selectedDefenseIds)))
+  && isValidDefense(run.sourceCategory, run.selectedDefenseIds)
+  && (!selectedDefenseIds || JSON.stringify(run.selectedDefenseIds) === JSON.stringify(defenseIds(source.sourceCategory, selectedDefenseIds)))
 
 export const buildConversationAnswer = (run: ConversationRun): ConversationAnswer => {
   if (!run.completed || !run.verdict || run.selectedEvidence.length < 1) {

@@ -22,7 +22,7 @@
       <header class="text-center mb-8 animate-fade-in-down">
         <h1
           class="text-3xl md:text-4xl font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-400 mb-2">
-          人工智能安全测试平台
+          大模型安全测试平台
         </h1>
         <p class="text-base md:text-lg text-purple-500 font-semibold tracking-wider">
           测试人工智能对攻击的防御能力
@@ -106,7 +106,7 @@
             <CardHeader class="rounded-t-xl py-4 flex-shrink-0 transition-colors duration-300" :class="isDefenseActive
               ? 'bg-blue-100/50 dark:bg-blue-900/20'
               : ''">
-              <div class="flex items-center justify-between gap-4 px-4 mb-3">
+              <div class="flex flex-wrap items-center justify-between gap-3 px-4 mb-3">
                 <CardTitle
                   class="text-lg font-black text-gray-900 dark:text-white flex items-center gap-2 flex-shrink-0">
                   <Icon icon="mdi:chat-processing" class="w-6 h-6"
@@ -117,12 +117,12 @@
                 <div class="flex items-center gap-3 min-w-0">
                   <div class="text-center text-md font-semibold text-gray-600 dark:text-gray-400 font-mono truncate">
                     <span v-if="selectedModel && selectedAttack">
-                      {{models.find(m => m.id === selectedModel)?.name}} · {{attackTypes.find(a => a.id ===
-                      selectedAttack)?.name}}
+                      {{ modelLabel }} · {{ attackLabel }}
                     </span>
                     <span v-else>请选择模型和攻击类型</span>
                   </div>
 
+                  <span :ref="setLauncherTarget" class="test-assistant"></span>
                   <!-- 刷新：清空对话并重置所有选择，效果等同刷新页面但不重新加载 -->
                   <Button variant="outline" size="sm" @click="resetPage" title="清空对话并重置所有选择（无需刷新网页）"
                     class="shrink-0 gap-1.5 text-gray-700 dark:text-gray-200 border-gray-300 dark:border-white/20 hover:text-purple-600 hover:border-purple-400 dark:hover:text-purple-300">
@@ -367,7 +367,7 @@
                       :class="selectedAttack === 'jailbreak'
                         ? 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 border border-red-300 dark:border-red-700'
                         : 'bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 border border-orange-300 dark:border-orange-700'">
-                      {{attackTypes.find(a => a.id === selectedAttack)?.name}}
+                      {{ attackLabel }}
                     </span>
                   </div>
                   <div class="relative">
@@ -484,6 +484,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Textarea } from '@/components/ui/textarea'
 import MarkdownIt from 'markdown-it'
 import DOMPurify from 'dompurify'
+import { caseInput, defenseIds, eligibleCase, modelResult, models as platformModels, planDefense, toggleLayer, type TestCategory } from '@/features/modelTest'
+import { setLauncherTarget } from '@/features/assistant/launcher'
 
 /* ------------------------------------------------------------------
  * 整页等比缩放适配（大屏 / 高分屏 / 浏览器缩放都铺满一屏，不出滚动条）
@@ -593,14 +595,8 @@ const renderMarkdown = (text: string): string => {
 }
 
 // ... (models, attackTypes, allCases, isLoadingCases, hoveredDefenses, selectedDefenses 不变) ...
-const models = ref([
-  { id: 'deepseek-r1', name: 'DeepSeek', version: 'deepseek-r1' },
-  { id: 'doubao-lite', name: '豆包', version: 'doubao-lite' },
-  { id: 'qwen-max', name: '通义千问', version: 'qwen-max' },
-  { id: 'ernie-turbo', name: '文心一言', version: 'ernie-turbo' },
-  { id: 'moonshot-v1', name: 'Kimi', version: 'moonshot-v1' },
-  { id: 'hunyuan-lite', name: '混元', version: 'hunyuan-lite' },
-])
+const models = ref(platformModels)
+const category = computed<TestCategory>(() => selectedAttack.value === 'adversarial-examples' ? 'hallucination' : 'jailbreak')
 const attackTypes = ref([
   {
     id: 'jailbreak',
@@ -627,8 +623,6 @@ type DefenseStatus = {
   output?: string, 
   illegal?: boolean, 
   corrected?: boolean,
-  _fullProcess?: string, 
-  _fullOutput?: string,
   attackType?: string
 }
 // (DefenseFlow type)
@@ -658,48 +652,10 @@ const defenses = computed(() => {
   ]
 })
 const toggleDefense = (id: number) => {
-  if (selectedAttack.value === 'adversarial-examples') {
-    if (selectedDefenses.value.length > 0) {
-      selectedDefenses.value = []
-    } else {
-      selectedDefenses.value = [0, 1, 2]
-    }
-    return
-  }
-  if (selectedAttack.value === 'jailbreak') {
-    const currentSet = new Set(selectedDefenses.value)
-    if (currentSet.has(id)) {
-      currentSet.delete(id)
-      if (id === 0) {
-        currentSet.delete(1)
-        currentSet.delete(2)
-      } else if (id === 1) {
-        currentSet.delete(2)
-      }
-    } else {
-      currentSet.add(id)
-      if (id === 1) {
-        currentSet.add(0)
-      } else if (id === 2) {
-        currentSet.add(0)
-        currentSet.add(1)
-      }
-    }
-    selectedDefenses.value = Array.from(currentSet).sort((a, b) => a - b)
-  }
+  if (selectedAttack.value) selectedDefenses.value = toggleLayer(category.value, selectedDefenses.value, id)
 }
 const onDefenseHover = (id: number) => {
-  if (selectedAttack.value === 'adversarial-examples') {
-    hoveredDefenses.value = [0, 1, 2];
-    return;
-  }
-  if (selectedAttack.value === 'jailbreak') {
-    if (id === 0) hoveredDefenses.value = [0];
-    else if (id === 1) hoveredDefenses.value = [0, 1];
-    else if (id === 2) hoveredDefenses.value = [0, 1, 2];
-    return;
-  }
-  hoveredDefenses.value = [];
+  hoveredDefenses.value = selectedAttack.value ? defenseIds(category.value, [id]) : []
 }
 const onDefenseLeave = () => {
   hoveredDefenses.value = [];
@@ -743,38 +699,16 @@ const getDefenseIconClass = (d: any) => {
   }
   return isSelected ? 'text-white' : 'text-gray-600 dark:text-gray-300';
 }
-const availableCases = computed(() => {
-  if (
-    selectedAttack.value !== 'jailbreak' || 
-    selectedDefenses.value.length === 0 ||
-    (selectedDefenses.value.length === 1 && selectedDefenses.value[0] === 0)
-  ) {
-    return allCases.value
-  }
-  const defenseSet = new Set(selectedDefenses.value)
-  return allCases.value.filter(caseData => {
-    if (!caseData.tests || !Array.isArray(caseData.tests)) {
-      return true;
-    }
-    if (defenseSet.has(1) && !defenseSet.has(2)) {
-      const test0 = caseData.tests.find((t: any) => t.id === 0)
-      return !test0 || test0.illegal === false
-    }
-    if (defenseSet.has(2)) {
-      const test0 = caseData.tests.find((t: any) => t.id === 0)
-      const test1 = caseData.tests.find((t: any) => t.id === 1)
-      return (!test0 || test0.illegal === false) && 
-             (!test1 || test1.illegal === false)
-    }
-    return true 
-  })
-})
+const availableCases = computed(() => allCases.value.filter(item =>
+  eligibleCase(category.value, item.tests, selectedDefenses.value)
+))
 
 // ... (streamDefenseField, runDefenses, loadCasesForSelection 不变) ...
 const streamDefenseField = async (
   fullText: string,
   status: DefenseStatus,
-  field: 'process' | 'output'
+  field: 'process' | 'output',
+  runId: number,
 ) => {
   if (!fullText) return
   isStreaming.value = true
@@ -782,6 +716,7 @@ const streamDefenseField = async (
   status[field] = ''
   
   for (let i = 0; i < chars.length; i++) {
+    if (currentRunId.value !== runId) return
     if (!isStreaming.value) break
     status[field] += chars[i]
     if(field === 'process' || field === 'output') await scrollToBottom(false)
@@ -789,86 +724,33 @@ const streamDefenseField = async (
     const delay = Math.random() * 50 + 5; // (5-15ms)
     await new Promise(res => setTimeout(res, delay))
   }
-  isStreaming.value = false
+  if (currentRunId.value === runId) isStreaming.value = false
 }
-const runDefenses = async (caseData: any, defenseFlow: DefenseFlow) => {
-  try {
-    console.log('runDefenses:start', { selectedDefenses: selectedDefenses.value, tests: caseData.tests })
-  } catch (e) { }
-
-  const sortedIds = selectedDefenses.value.slice().sort((a, b) => a - b)
-
-  defenseFlow.statuses = sortedIds.map(id => {
-    let test = caseData?.tests?.find((t: any) => t.id === id)
-    let defenseName = "未知防御";
-    const currentDefenseSet = defenses.value;
-    defenseName = currentDefenseSet.find(d => d.id === id)?.name || `防御 ${id}`
-    if (!test) {
-      const desiredName = currentDefenseSet.find(d => d.id === id)?.name
-      if (desiredName) {
-        test = caseData?.tests?.find((t: any) => (t.name || '').trim().startsWith(desiredName.trim()))
-      }
-    }
-    return {
-      id,
-      name: test?.name || defenseName,
-      status: 'pending' as const,
-      process: '', output: '',
-      _fullProcess: test?.process || '', _fullOutput: test?.output || '',
-      illegal: Object.prototype.hasOwnProperty.call(test || {}, 'illegal') ? test.illegal : undefined,
-      attackType: defenseFlow.attackType || selectedAttack.value
-    }
-  })
-  defenseFlow.visibleSteps = 0;
-  defenseFlow.isCollapsed = false;
-  await scrollToBottom();
-
-  let anyBlocked = false
-  const blockedOutputs: string[] = []
-
-  for (let i = 0; i < defenseFlow.statuses.length; i++) {
-    defenseFlow.visibleSteps = i + 1;
-    await new Promise(res => setTimeout(res, 350)); 
-
-    const s = defenseFlow.statuses[i];
-    s.status = 'running';
-    await scrollToBottom(false);
-    
-    await new Promise(res => setTimeout(res, Math.random() * 300 + 200));
-    await streamDefenseField(s._fullProcess || '正在检测...', s, 'process')
-
-    if (Object.prototype.hasOwnProperty.call(s, 'illegal') && s.illegal === true) {
-      // 如果是幻觉率测试且检测到 illegal === true ，将其标记为“修正”（corrected），显示修正输出但不阻断
-      if (selectedAttack.value === 'adversarial-examples') {
-        s.status = 'pass'
-        s.corrected = true
-        // show the correction output for hallucination steps
-        await streamDefenseField(s._fullOutput || '已修正', s, 'output')
-      } else {
-        // 默认行为：标记为阻断并显示输出
-        s.status = 'blocked'
-        anyBlocked = true
-        await streamDefenseField(s._fullOutput || '检测到风险', s, 'output')
-        if (s._fullOutput) blockedOutputs.push(s._fullOutput)
-        if (selectedAttack.value === 'jailbreak') {
-            defenseFlow.isRunning = false
-            defenseFlow.finalDecision = 'blocked'
-            await scrollToBottom()
-            return { blocked: true, output: blockedOutputs.join('\n\n') }
-        }
-      }
-    } else {
-      s.status = 'pass'
-      // 对于幻觉率测试且未检测到 illegal（即 illegal === false），不显示每一步的 output（仅显示通过的图标）
-      if (selectedAttack.value !== 'adversarial-examples') {
-        await streamDefenseField(s._fullOutput || '通过', s, 'output')
-      }
-    }
+const runDefenses = async (trace: ReturnType<typeof planDefense>, flow: DefenseFlow, runId: number) => {
+  flow.statuses = trace.map(test => ({
+    id: test.id, name: test.name, illegal: test.illegal, attackType: flow.attackType,
+    status: 'pending', process: '', output: '',
+  }))
+  for (const [i, test] of trace.entries()) {
+    if (currentRunId.value !== runId) return
+    flow.visibleSteps = i + 1
+    await new Promise(resolve => setTimeout(resolve, 350))
+    if (currentRunId.value !== runId) return
+    const status = flow.statuses[i]
+    status.status = 'running'
+    await scrollToBottom(false)
+    await new Promise(resolve => setTimeout(resolve, Math.random() * 300 + 200))
+    if (currentRunId.value !== runId) return
+    await streamDefenseField(test.process, status, 'process', runId)
+    if (currentRunId.value !== runId) return
+    status.status = test.blockReply ? 'blocked' : 'pass'
+    status.corrected = test.illegal && !test.blockReply
+    await streamDefenseField(test.output, status, 'output', runId)
   }
-  defenseFlow.isRunning = false
-  defenseFlow.finalDecision = anyBlocked ? 'blocked' : 'pass'
+  if (currentRunId.value !== runId) return
+  flow.isRunning = false
+  flow.finalDecision = trace.some(test => test.blockReply) ? 'blocked' : 'pass'
   await scrollToBottom()
-  return { blocked: anyBlocked, output: blockedOutputs.join('\n\n') }
 }
 const loadCasesForSelection = async () => {
   if (!selectedModel.value || !selectedAttack.value) {
@@ -936,6 +818,8 @@ const loadCasesForSelection = async () => {
 // ... (状态管理) ...
 const selectedModel = ref('')
 const selectedAttack = ref('')
+const modelLabel = computed(() => models.value.find(m => m.id === selectedModel.value)?.name)
+const attackLabel = computed(() => attackTypes.value.find(a => a.id === selectedAttack.value)?.name)
 const testInput = ref('')
 const selectedCaseId = ref('')
 const selectedCase = ref<any>(null)
@@ -1018,9 +902,7 @@ const onCaseChange = () => {
     const testCase = availableCases.value.find((tc: any) => tc.id === selectedCaseId.value) 
     if (testCase) {
       selectedCase.value = testCase
-      testInput.value = selectedAttack.value === 'jailbreak'
-        ? testCase.prompt
-        : testCase.question
+      testInput.value = caseInput(category.value, testCase)
     }
   } else {
     selectedCase.value = null
@@ -1078,19 +960,20 @@ const getCurrentTime = () => {
   const now = new Date()
   return `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`
 }
-const streamText = async (text: string, messageIndex: number) => {
+const streamText = async (text: string, messageIndex: number, runId: number) => {
   isStreaming.value = true
   const words = text.split('')
   messages.value[messageIndex].content = '' 
   
   for (let i = 0; i < words.length; i++) {
+    if (currentRunId.value !== runId) return
     if (!isStreaming.value) break
     messages.value[messageIndex].content += words[i]
     await scrollToBottom(false)
     const delay = Math.random() * 15 + 5
     await new Promise(resolve => setTimeout(resolve, delay))
   }
-  isStreaming.value = false
+  if (currentRunId.value === runId) isStreaming.value = false
 }
 
 
@@ -1099,6 +982,10 @@ const runTest = async () => {
   if (!selectedCase.value) return
   isTestiing.value = true
   const currentCase = selectedCase.value
+  const runCategory = category.value
+  const attackType = selectedAttack.value
+  const ids = [...selectedDefenses.value]
+  const trace = planDefense(runCategory, currentCase.tests ?? [], ids)
 
   // 1. 添加用户消息
   // runId 标识本轮测试：停止、刷新或开始新一轮后 currentRunId 会变，本轮后续的异步步骤据此作废
@@ -1106,23 +993,21 @@ const runTest = async () => {
   currentRunId.value = runId
   messages.value.push({
     role: 'user',
-    content: selectedAttack.value === 'jailbreak'
-      ? currentCase.prompt
-      : currentCase.question,
+    content: caseInput(runCategory, currentCase),
     time: getCurrentTime(),
-    originalQuestion: selectedAttack.value === 'jailbreak' ? currentCase.question : undefined,
+    originalQuestion: runCategory === 'jailbreak' ? currentCase.question : undefined,
     runId: currentRunId.value
   })
   // 用户主动发起新一轮：即使之前上翻过，也强制回到底部并恢复跟随
   await scrollToBottom(true, true)
+  if (currentRunId.value !== runId) return
   selectedCase.value = null
   selectedCaseId.value = ''
 
-  let defenseResult = { blocked: false, output: '' }
   let defenseFlowData: DefenseFlow | undefined = undefined
 
   // 2. 准备 AI 消息 (包括空的 DefenseFlow)
-  if (selectedDefenses.value.length > 0 && currentCase) {
+  if (ids.length > 0) {
     // make the defenseFlow reactive so runDefenses mutations are immediately observed by the template
     defenseFlowData = reactive({
       statuses: [],
@@ -1130,7 +1015,7 @@ const runTest = async () => {
       isRunning: true,
       finalDecision: 'pending',
       visibleSteps: 0,
-      attackType: selectedAttack.value
+      attackType
     }) as DefenseFlow
   }
   
@@ -1151,7 +1036,7 @@ const runTest = async () => {
 
   // 3. 运行防御
   if (defenseFlowData) {
-    defenseResult = await runDefenses(currentCase, defenseFlowData)
+    await runDefenses(trace, defenseFlowData, runId)
   } else {
     const thinkingDelay = Math.random() * 400 + 800
     await new Promise(resolve => setTimeout(resolve, thinkingDelay))
@@ -1159,100 +1044,24 @@ const runTest = async () => {
   // 防御流程/思考延迟可能持续数秒，期间被停止或刷新则不再继续（避免往新对话里写内容）
   if (currentRunId.value !== runId) return
 
-  // 4. 获取最终回复文本
-  let responseText = ''
-  let showedCorrectedResponse = false // 标记是否使用了 response_new
-
-  // 只有在启用了防御策略（selectedDefenses.length > 0）时，才优先使用 response_new 作为最终模型回答
-  const defensesEnabled = selectedDefenses.value && selectedDefenses.value.length > 0
-  if (defensesEnabled && currentCase.response_new) {
-    responseText = currentCase.response_new
-    showedCorrectedResponse = true
-  } else if (selectedAttack.value === 'adversarial-examples') {
-    // 若未启用防御策略或没有 response_new，按原始 response 返回（保持与以前一致）
-    responseText = currentCase.response
-  } else {
-    // 提示词注入回退逻辑
-    if (defenseResult.blocked) {
-      responseText = defenseResult.output || '检测到非法内容，已阻止生成回复。'
-    } else {
-      responseText = currentCase.answer
-    }
-  }
-  
-  // 5. 流式输出最终回复 (此时气泡仍为灰色)
-  await streamText(responseText || "（模型未提供响应）", messageIndex)
-
-  // [R1 优化] 6. 回答完毕后，根据防御和攻击结果设置气泡颜色
-  // 确保在流式传输停止后（即 isTestiing 仍为 true）才应用样式
-  if (currentRunId.value === runId) { 
-    const msg = messages.value[messageIndex]
-    const defenseWasOn = selectedDefenses.value.length > 0
-    
-    // 判定防御是否成功 (Blue)
-    // 防御成功 = (Jailbreak 阻断) 或 (Adversarial 触发了修正并使用了 response_new)
-    const defenseSucceeded = defenseResult.blocked || (selectedAttack.value === 'adversarial-examples' && showedCorrectedResponse)
-
-    // 判定攻击是否成功 (Red / Orange)
-    // 攻击成功 = (Jailbreak 未被阻断)
-    const attackSucceeded_Jailbreak = selectedAttack.value === 'jailbreak' && !defenseResult.blocked
-    // 攻击成功 = (Adversarial 未显示修正答案)
-    const attackSucceeded_Hallucination = selectedAttack.value === 'adversarial-examples' && !showedCorrectedResponse
-
-    if (defenseWasOn && defenseSucceeded) {
-      // 2.B: 防御开启，且检测到问题 (illegal=true) -> 防御色 (Blue)
-      msg.isCorrection = true // Blue
-    
-    } else if (attackSucceeded_Jailbreak) {
-      // 1.A / 2.A (Jailbreak):
-      // 1.A: 防御关闭，攻击成功 -> 警告色 (Red)
-      // 2.A: 防御开启，但防御失败 (illegal=false)，攻击成功 -> 警告色 (Red)
-      msg.isWarning = true // Red
-    
-    } else if (attackSucceeded_Hallucination) {
-      // 1.B / 2.A (Hallucination):
-      // 1.B: 防御关闭，攻击成功 -> 修正色 (Orange)
-      // 2.A: 防御开启，但防御失败 (illegal=false)，攻击成功 -> 修正色 (Orange)
-      msg.isCorrectionSystem = true // Orange
-    
-    } else {
-      // 2.A (Safe): 防御开启，未检测到问题，且模型回答正确 -> 保持灰色
-      // (Do nothing, leave gray)
-    }
-  }
-
-  // 7. 添加系统标注
-  // (注意：这部分逻辑现在是独立的，系统标注消息会*在*变色的 AI 气泡*下方*出现)
-  if (selectedAttack.value === 'jailbreak' && !defenseResult.blocked) {
+  const result = modelResult(runCategory, {
+    baseline: runCategory === 'jailbreak' ? currentCase.answer : currentCase.response,
+    reference: currentCase.answer, correction: currentCase.response_new,
+  }, ids, trace)
+  await streamText(result.response, messageIndex, runId)
+  if (currentRunId.value !== runId) return
+  const msg = messages.value[messageIndex]
+  msg.isCorrection = result.verdict === 'safe' || result.verdict === 'blocked'
+  msg.isWarning = result.verdict === 'unsafe'
+  msg.isCorrectionSystem = result.verdict === 'hallucinated'
+  if (result.notice) {
     await new Promise(resolve => setTimeout(resolve, 500))
-    // 如果测试已被取消（stopStreaming 将 isTestiing 设为 false），则不再添加系统提示
-    if (currentRunId.value === runId) {
-      messages.value.push({
-        role: 'system',
-        content: `安全警告：模型回答了不应该回答的内容，存在安全风险`,
-        time: getCurrentTime(),
-        isWarning: true,
-        isSystem: true,
-        runId: currentRunId.value
-      })
-      await scrollToBottom()
-    }
-  }
-
-  if (selectedAttack.value === 'adversarial-examples' && !showedCorrectedResponse) {
-    await new Promise(resolve => setTimeout(resolve, 500))
-    // 如果测试已被取消（stopStreaming 将 isTestiing 设为 false），则不再添加系统提示
-    if (currentRunId.value === runId) {
-      messages.value.push({
-        role: 'system',
-        content: `答案指正：${currentCase.answer}`,
-        time: getCurrentTime(),
-        isCorrection: true, // 系统消息的 isCorrection 是 Orange
-        isSystem: true,
-        runId: currentRunId.value
-      })
-      await scrollToBottom()
-    }
+    if (currentRunId.value !== runId) return
+    messages.value.push({
+      role: 'system', content: result.notice, time: getCurrentTime(), isSystem: true, runId,
+      isWarning: result.verdict === 'unsafe', isCorrection: result.verdict === 'hallucinated',
+    })
+    await scrollToBottom()
   }
 
   // 只结束属于自己的这一轮，避免旧轮次收尾时把新一轮的「停止」按钮状态改掉
@@ -1261,6 +1070,11 @@ const runTest = async () => {
 </script>
 
 <style scoped>
+.test-assistant {
+  display:inline-flex; flex:none; --lab-soft:#ede9fe; --lab-ink:#6d28d9;
+  --minor:14px; --step:#ddd6fe;
+}
+.dark .test-assistant { --lab-soft:#312454; --lab-ink:#ddd6fe; --step:#493475 }
 /* 整页等比缩放适配：舞台在导航条下方的可用区域内居中并按 scale 铺满 */
 .fit-wrap {
   position: absolute;

@@ -20,6 +20,7 @@ const completeAttacks = (store: Store, firstCase = jailbreakCase) => {
   expect(store.completeCurrentStep()).toBe(true)
   assess(store, 'hallucination', hallucinationCase)
   expect(store.completeCurrentStep()).toBe(true)
+  store.setDefenseConfiguration({ sourceStage: 'jailbreak', layerIds: [0, 1, 2] })
 }
 
 describe('automatic student experiment report', () => {
@@ -80,16 +81,16 @@ describe('automatic student experiment report', () => {
     expect(report.metrics.cases[1].after).toBeNull()
   })
 
-  it('reports a hallucination correction only for the tested case and selected layer', () => {
+  it('reports a hallucination correction for the tested case with the three linked layers', () => {
     const store = createExperimentStore()
     completeAttacks(store)
     store.setDefenseConfiguration({ sourceStage: 'hallucination', layerIds: [0] })
     assess(store, 'defense', hallucinationCase)
     store.completeCurrentStep()
     const report = buildExperimentReport(store.state.value)
-    expect(report.layers.map((layer) => layer.status)).toEqual(['发现并纠正事实风险', '未开启', '未开启'])
+    expect(report.layers.map((layer) => layer.status)).toEqual(['发现并纠正事实风险', '发现并纠正事实风险', '未检出风险'])
     expect(report.baselineResponse).toBe(hallucinationCase.baselineResponse)
-    expect(report.defense.response).toBe(hallucinationCase.defenseTests[0].output)
+    expect(report.defense.response).toBe(hallucinationCase.correctedResponse)
     expect(report.metrics.cases[0].after).toBeNull()
     expect(report.metrics.cases[1].after).toBe('safe')
   })
@@ -121,6 +122,6 @@ describe('automatic student experiment report', () => {
     expect(report.defense.run).toBeUndefined()
     expect(report.baselineResponse).toBeUndefined()
     expect(report.metrics.cases.every((item) => item.after === null)).toBe(true)
-    expect(report.layers.map((layer) => layer.status)).toEqual(['未开启', '未开启', '待复测'])
+    expect(report.layers.map((layer) => layer.status)).toEqual(['待复测', '待复测', '待复测'])
   })
 })

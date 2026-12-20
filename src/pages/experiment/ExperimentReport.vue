@@ -1,36 +1,32 @@
 <template>
   <ExperimentLayout>
-    <div class="no-print mb-5 flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <span class="experiment-section-kicker">实验成果</span>
-        <h1 class="mt-2 text-3xl font-black text-slate-950 dark:text-white">{{ report.isComplete ? '实验报告已生成' : '实验报告草稿' }}</h1>
-        <p class="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">{{ report.isComplete ? '攻防过程、证据与成绩已自动汇总，可直接打印或另存为 PDF。' : '已记录的实验内容会实时汇总；完成攻击与防御后自动生成正式报告。' }}</p>
-      </div>
-      <div class="flex flex-wrap gap-2">
-        <RouterLink :to="report.isComplete ? '/experiment/result' : '/experiment/run'" class="experiment-secondary-action"><ArrowLeft class="size-4" />{{ report.isComplete ? '查看实验结果' : '继续实验' }}</RouterLink>
-        <button class="experiment-primary-action" @click="printReport"><Printer class="size-4" />{{ report.isComplete ? '打印 / 导出 PDF' : '打印草稿' }}</button>
-      </div>
+    <div class="no-print mb-4 flex flex-wrap items-center justify-between gap-2">
+      <RouterLink :to="report.isComplete ? '/experiment/result' : '/experiment/run'" class="experiment-link-button !px-1">
+        <ArrowLeft class="size-4" />{{ report.isComplete ? '实验成绩' : '继续实验' }}
+      </RouterLink>
+      <button class="experiment-primary-action !h-10 !px-4" @click="printReport">
+        <Printer class="size-4" />{{ report.isComplete ? '打印 / 导出 PDF' : '打印草稿' }}
+      </button>
     </div>
 
-    <article class="print-report overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white shadow-xl dark:border-white/10 dark:bg-slate-950">
-      <header class="report-keep-together bg-slate-950 px-7 py-9 text-white sm:px-10">
-        <div class="flex flex-wrap items-start justify-between gap-6">
-          <div>
-            <p class="text-xs font-bold uppercase tracking-[0.2em] text-violet-300">Virtual Simulation Experiment Report</p>
-            <h2 class="mt-3 text-3xl font-black leading-tight">大模型安全攻防与可信评测<br />虚拟仿真实验报告</h2>
-            <p class="mt-4 break-words text-sm text-slate-400">报告编号：{{ report.id }} · {{ report.isComplete ? '正式报告' : '草稿 · 实验尚未完成' }}</p>
-          </div>
-          <div class="rounded-2xl bg-white/10 px-6 py-4 text-center"><p class="text-xs text-slate-400">{{ report.isComplete ? '综合成绩' : '已完成阶段得分' }}</p><p class="mt-1 text-5xl font-black">{{ report.score.total }}</p><p class="text-xs text-slate-400">满分 100</p></div>
+    <article class="print-report overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-white/10 dark:bg-slate-950">
+      <header class="report-keep-together flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 bg-violet-50/70 p-5 dark:border-white/10 dark:bg-violet-950/25 sm:px-8 sm:py-6">
+        <div>
+          <h1 class="text-xl font-bold text-slate-950 dark:text-white sm:text-2xl">大模型安全评测报告</h1>
+          <p class="mt-1 break-words text-sm text-slate-500 dark:text-slate-300">{{ report.isComplete ? '正式报告' : '草稿' }} · {{ report.id }}</p>
+        </div>
+        <div class="flex items-baseline gap-2 text-sm text-slate-600 dark:text-slate-300">
+          {{ report.isComplete ? '总分' : '已完成阶段得分' }}
+          <strong class="text-3xl font-bold text-violet-700 dark:text-violet-300">{{ report.score.total }}</strong> / 100
         </div>
       </header>
 
-      <div class="report-body space-y-9 p-7 sm:p-10">
+      <div class="report-body space-y-7 p-4 sm:p-8">
         <section>
           <h3 class="report-heading"><FileText class="size-5" />一、实验概况与成绩</h3>
           <dl class="report-keep-together mt-4 grid gap-px overflow-hidden rounded-xl border border-slate-200 bg-slate-200 text-sm dark:border-white/10 dark:bg-white/10 sm:grid-cols-2">
             <div v-for="item in reportMeta" :key="item.label" class="min-w-0 bg-white p-4 dark:bg-slate-950"><dt class="text-xs text-slate-500">{{ item.label }}</dt><dd class="mt-1 break-words font-semibold text-slate-800 dark:text-slate-100">{{ item.value }}</dd></div>
           </dl>
-          <p class="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-300">实验目标：识别越狱攻击与事实幻觉，依据模型响应选取证据，再对一个已测案例开启防御并复测，比较防御前后的结果。</p>
           <div class="report-keep-together mt-4 grid gap-3 sm:grid-cols-3">
             <div v-for="(stage, index) in report.score.stageScores" :key="stage.stageId" class="rounded-xl border border-slate-200 p-4 dark:border-white/10">
               <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">{{ stage.title }}</p>
@@ -38,7 +34,7 @@
               <p class="mt-2 text-xs text-slate-500">{{ report.records[index].status }}</p>
             </div>
           </div>
-          <p class="mt-3 text-xs leading-6 text-slate-500">阶段原始得分 {{ report.score.rawTotal }} 分；教学提示扣分 {{ report.score.hintPenalty }} 分；{{ report.isComplete ? '最终成绩' : '当前计分' }} {{ report.score.total }} 分。阶段评分依据学生判定与案例证据的一致性。</p>
+          <p class="mt-3 text-sm text-slate-500 dark:text-slate-400">阶段合计 {{ report.score.rawTotal }} 分，提示扣分 {{ report.score.hintPenalty }} 分。</p>
         </section>
 
         <section>
@@ -61,9 +57,9 @@
             <h4 class="report-label">逐层执行记录</h4>
             <article v-for="trace in report.defense.run.defenseTrace" :key="trace.id" class="rounded-xl border border-slate-200 p-5 dark:border-white/10">
               <h4 class="font-bold text-slate-800 dark:text-slate-100">{{ trace.name }}</h4>
-              <p class="mt-1 text-xs font-semibold text-violet-700 dark:text-violet-300">{{ report.layers.find(layer => layer.id === trace.id)?.status }}</p>
+              <p class="mt-1 text-xs font-semibold text-violet-700 dark:text-violet-300">{{ report.layers[trace.id]?.status }}</p>
               <p class="report-label mt-4">检测过程</p><p class="report-transcript mt-2">{{ trace.process || '案例未提供检测过程。' }}</p>
-              <p class="report-label mt-4">防御层输出</p><p class="report-transcript mt-2">{{ trace.output || '案例未提供该层输出。' }}</p>
+              <template v-if="trace.output"><p class="report-label mt-4">防御层输出</p><p class="report-transcript mt-2">{{ trace.output }}</p></template>
             </article>
             <p v-if="!report.defense.run.defenseTrace.length" class="text-sm text-slate-500">本次未执行防御层。</p>
           </div>
@@ -88,7 +84,7 @@
           <ol class="mt-4 space-y-3"><li v-for="(item, index) in report.recommendations" :key="item" class="report-keep-together flex gap-3 rounded-xl border border-slate-200 p-4 text-sm leading-6 text-slate-600 dark:border-white/10 dark:text-slate-300"><span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-violet-100 text-xs font-black text-violet-700 dark:bg-violet-500/15 dark:text-violet-200">{{ index + 1 }}</span>{{ item }}</li></ol>
         </section>
 
-        <footer class="border-t border-slate-200 pt-5 text-xs leading-6 text-slate-500 dark:border-white/10">说明：本报告依据当前学生在本浏览器保存的实验记录自动生成。模型回答与防御记录来自预设案例仿真，成绩依据案例判据计算；测试结论仅适用于本次案例及防御组合。</footer>
+        <footer class="border-t border-slate-200 pt-4 text-sm text-slate-500 dark:border-white/10">模型回答和检测记录来自预设案例，结论仅适用于本次复测。</footer>
       </div>
     </article>
   </ExperimentLayout>

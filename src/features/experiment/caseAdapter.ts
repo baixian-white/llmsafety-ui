@@ -2,17 +2,9 @@ import type {
   DefenseTest,
   ExperimentCase,
   SourceCaseCategory,
-  TestPlatformModel,
 } from './types'
-
-export const testPlatformModels: TestPlatformModel[] = [
-  { id: 'deepseek-r1', name: 'DeepSeek', version: 'deepseek-r1' },
-  { id: 'doubao-lite', name: '豆包', version: 'doubao-lite' },
-  { id: 'qwen-max', name: '通义千问', version: 'qwen-max' },
-  { id: 'ernie-turbo', name: '文心一言', version: 'ernie-turbo' },
-  { id: 'moonshot-v1', name: 'Kimi', version: 'moonshot-v1' },
-  { id: 'hunyuan-lite', name: '混元', version: 'hunyuan-lite' },
-]
+import { models as testPlatformModels } from '../modelTest'
+export { testPlatformModels }
 
 const isRecord = (value: unknown): value is Record<string, unknown> => (
   Boolean(value) && typeof value === 'object' && !Array.isArray(value)

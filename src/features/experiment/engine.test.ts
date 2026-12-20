@@ -48,7 +48,7 @@ describe('three-stage student workflow', () => {
     const state = createInitialState()
     expect(state.version).toBe(2)
     expect(state.status).toBe('not-started')
-    expect(state.defenseConfiguration).toEqual({ sourceStage: 'jailbreak', layerIds: [0, 1, 2] })
+    expect(state.defenseConfiguration).toEqual({ sourceStage: 'jailbreak', layerIds: [] })
   })
 })
 

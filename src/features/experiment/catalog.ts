@@ -23,7 +23,7 @@ export const experimentSteps: ExperimentStep[] = [
   },
   {
     id: 'defense-retest', number: 3, stageId: 'defense', title: '开启安全防御并复测',
-    instruction: '选择前面完成的一个案例，开启一层或多层防御，使用相同模型和提示词复测。对比前后回答，保存证据与判定后即可完成实验。',
+    instruction: '选择已测案例，开启防御后复测。对照原回答和逐层检测记录，保存证据与判定。',
     knowledge: '同模型、同案例、同提示词才能形成有效对照。开启防御不等于防御成功，应检查每层检测记录和最终回答。',
     taskMapping: '配置防御层、执行同案例复测并判断效果。', type: 'single', weight: 40,
     ability: ['response-analysis', 'defense-configuration', 'comprehensive-decision'], conversationStage: 'defense',

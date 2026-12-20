@@ -55,7 +55,9 @@ export const buildExperimentReport = (state: ExperimentState) => {
       status: !enabled ? '未开启'
         : !matchingDefense ? '待复测'
           : !trace ? stoppedEarlier ? '前序已拦截，未执行' : '无执行记录'
-            : trace.illegal ? matchingDefense.sourceCategory === 'hallucination' ? '发现并纠正事实风险' : '已拦截风险'
+            : trace.illegal ? matchingDefense.sourceCategory === 'hallucination'
+              ? (matchingDefense.expectedVerdict === 'safe' ? '发现并纠正事实风险' : '发现事实风险，最终回答未纠正')
+              : '已拦截风险'
               : '未检出风险',
     }
   })

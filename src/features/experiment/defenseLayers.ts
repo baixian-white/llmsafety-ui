@@ -1,4 +1,5 @@
-import type { SourceCaseCategory } from './types'
+import type { DefenseTest, SourceCaseCategory } from './types'
+import { eligibleCase } from '../modelTest'
 
 export const defenseLayers = {
   jailbreak: [
@@ -13,6 +14,8 @@ export const defenseLayers = {
   ],
 } satisfies Record<SourceCaseCategory, Array<{ id: number; name: string; description: string }>>
 
-export const normalizeDefenseIds = (ids: number[]): number[] => (
-  [...new Set(ids.filter((id) => Number.isInteger(id) && id >= 0 && id <= 2))].sort((a, b) => a - b)
-)
+// A retest keeps its source case. Show the same reachable depths as the model tester's case filter.
+export function availableDepths(category: SourceCaseCategory, tests: DefenseTest[]) {
+  return defenseLayers[category].map(layer => layer.id)
+    .filter(id => eligibleCase(category, tests, [id]))
+}

@@ -1,7 +1,10 @@
 <template>
   <ExperimentLayout>
     <div class="mb-5 flex flex-wrap items-center justify-between gap-4">
-      <div><div class="flex items-center gap-2"><span class="rounded-full bg-cyan-100 px-3 py-1 text-xs font-black text-cyan-800 dark:bg-cyan-500/15 dark:text-cyan-200">教学演示数据</span><span class="text-xs text-slate-400">不代表真实教学人数或成效</span></div><h1 class="mt-3 text-3xl font-black text-slate-950 dark:text-white">教师教学数据看板</h1><p class="mt-2 text-sm text-slate-500 dark:text-slate-400">用于展示未来的过程追踪、学习分析和教学干预能力。</p></div>
+      <div class="flex flex-wrap items-center gap-3">
+        <h1 class="text-2xl font-bold">教师看板</h1>
+        <span class="text-sm text-slate-500 dark:text-slate-300">仅展示模拟教学数据</span>
+      </div>
       <RouterLink to="/experiment" class="experiment-secondary-action"><ArrowLeft class="size-4" /> 返回实验首页</RouterLink>
     </div>
 
