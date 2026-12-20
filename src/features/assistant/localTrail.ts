@@ -1,5 +1,7 @@
 import type { ExperimentState } from '../experiment/types'
 import { experimentStages } from '../experiment/catalog'
+import { cases, evaluate } from '../practice/catalog'
+import { caseNumber, measureNames, type Trial } from '../practice/records'
 
 export type TrailEvent = {
   time: string
@@ -7,6 +9,20 @@ export type TrailEvent = {
   kind: '操作' | '答题'
   title: string
   detail: string
+}
+
+export function practiceTrail(trials: Trial[]): TrailEvent[] {
+  return trials.slice().reverse().map(trial => {
+    const item = cases.find(c => c.id === trial.caseId)!
+    const { headline } = evaluate(item, trial.plan, trial.mask)
+    return {
+      time: new Date(trial.at).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', hour12: false }),
+      platform: '实战平台',
+      kind: '操作',
+      title: `案 ${caseNumber(item.id)} · ${headline}`,
+      detail: `${trial.run === 'local' ? '自主实训' : '情景课堂'} · 方案 ${trial.plan} · ${measureNames(item, trial.mask)}${trial.chosen ? '（已选定）' : ''}`,
+    }
+  })
 }
 
 export function localTrail(state: ExperimentState): TrailEvent[] {

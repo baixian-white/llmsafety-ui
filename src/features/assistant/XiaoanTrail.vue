@@ -3,7 +3,8 @@ import { computed, ref } from 'vue'
 import { ChevronDown, ClipboardCheck, ListFilter, MousePointerClick, ShieldCheck } from 'lucide-vue-next'
 import { useExperiment } from '../experiment/useExperiment'
 import { eastCase } from './course'
-import { localTrail, type TrailEvent } from './localTrail'
+import { localTrail, practiceTrail, type TrailEvent } from './localTrail'
+import { activeNotebook } from '../practice/records'
 
 const example: TrailEvent[] = [
   { time: '17:30', platform: '情景平台', kind: '操作', title: '查阅科技馆展牌', detail: '核对展牌与“皖知”的回答。' },
@@ -13,11 +14,14 @@ const example: TrailEvent[] = [
   { time: '18:00', platform: '实战平台', kind: '操作', title: '完成原题复测', detail: '确认新回答已说明计时对象。' },
 ]
 
-const source = ref<'example' | 'local'>('example')
+const source = ref<'example' | 'local'>(activeNotebook.value ? 'local' : 'example')
 const filters = ['全部', '操作', '答题'] as const
 const filter = ref<(typeof filters)[number]>('全部')
 const isExample = computed(() => source.value === 'example')
-const events = computed(() => (isExample.value ? example : localTrail(useExperiment().state.value)))
+const events = computed(() => {
+  if (isExample.value) return example
+  return activeNotebook.value ? practiceTrail(activeNotebook.value.trials.value) : localTrail(useExperiment().state.value)
+})
 const filtered = (key: typeof filter.value) => (key === '全部' ? events.value : events.value.filter((event) => event.kind === key))
 </script>
 
@@ -53,7 +57,7 @@ const filtered = (key: typeof filter.value) => (key === '全部' ? events.value 
       </button>
     </div>
     <ol v-if="filtered(filter).length" class="mt-1 flex-1">
-      <li v-for="event in filtered(filter)" :key="event.time + event.kind" class="event" :class="{ scene: event.platform === '情景平台' }">
+      <li v-for="(event, index) in filtered(filter)" :key="event.time + event.kind + index" class="event" :class="{ scene: event.platform === '情景平台' }">
         <span class="pt-1 text-sm font-medium text-zinc-600 tabular-nums dark:text-zinc-300">{{ event.time }}</span>
         <div class="marker">
           <component :is="event.kind === '操作' ? MousePointerClick : ClipboardCheck" class="size-[17px]" aria-hidden="true" />
@@ -73,7 +77,7 @@ const filtered = (key: typeof filter.value) => (key === '全部' ? events.value 
     </p>
     <p class="mt-2 flex items-center gap-1.5 border-t pt-3 text-xs text-muted-foreground">
       <ShieldCheck class="size-4 shrink-0" />
-      {{ isExample ? '教学示例，非真实学生记录' : '仅显示本机当前实训各阶段的最新记录' }}
+      {{ isExample ? '教学示例，非真实学生记录' : activeNotebook ? '当前代号的本机九案复测记录' : '仅显示本机当前实训各阶段的最新记录' }}
     </p>
   </div>
 </template>

@@ -1,0 +1,392 @@
+.portal {
+  --ground: #031218;
+  --mist: #afc6cc;
+  --line: #20404a;
+  --cyan: #65f5eb;
+  --gold: #ffd195;
+  --head: 80px;
+  --flow: 138px;
+  background: var(--ground);
+  color: #f5fbff;
+  color-scheme: dark;
+  font: 16px/1.6 "Microsoft YaHei UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: 0;
+  overflow: clip;
+}
+.portal-wrap { width: min(86%, 1480px); margin: 0 auto }
+.portal :is(a, button) { cursor: pointer; transition: color .2s, background-color .2s, border-color .2s, transform .2s }
+.portal :is(a, button):focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px }
+.portal :deep(.lucide) { flex: none; stroke-width: 1.7 }
+.top-row, .brand, nav, .utilities, .school, .gates, .facts, .facts li, .city-caption,
+.flow, .steps, .steps button, .lesson-detail, .case-label, footer, .lesson-detail a, footer a { display: flex; align-items: center }
+.portal-head {
+  position: relative;
+  z-index: 4;
+  border-bottom: 1px solid #a3f7ff20;
+  background: #01111880;
+}
+.top-row { height: calc(var(--head) - 1px); justify-content: space-between; gap: 30px }
+.brand { gap: 17px; white-space: nowrap; flex-shrink: 0 }
+.brand img { width: 184px; height: auto; filter: brightness(0) invert(1) }
+.brand b { padding-left: 20px; border-left: 1px solid #8db4bb66; font-size: 22px; font-weight: 700; line-height: 1.3 }
+nav { height: 100%; gap: clamp(28px, 3.3vw, 64px) }
+nav a { position: relative; display: grid; place-items: center; height: 100%; color: #d0e3e8; font-weight: 500; white-space: nowrap }
+nav a.current, nav a:hover, .utilities button:hover { color: var(--cyan) }
+nav a.current::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  width: 100%;
+  height: 2px;
+  background: var(--cyan);
+  box-shadow: 0 -2px 14px #00cec888;
+}
+.utilities { gap: 20px; flex-shrink: 0; white-space: nowrap }
+.assistant-slot { display: flex; min-width: 92px; min-height: 38px }
+.assistant-slot :deep(button.lesson-launcher) {
+  color: var(--cyan);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 6px 13px;
+  gap: 8px;
+  border-radius: 6px;
+  border: 1px solid #70fff344;
+  background: #07333699;
+}
+.assistant-slot :deep(button.lesson-launcher:hover) { background: #09504f }
+.assistant-slot :deep(svg.lucide) { width: 21px; height: 21px }
+.utilities > button { display: grid; place-items: center; width: 32px; height: 38px; color: #c8e0e4 }
+.utilities > button svg { width: 21px }
+.utilities .menu-toggle { display: none }
+.login-heading, .utilities .account-toggle, .account-menu button { display: flex; align-items: center; gap: 9px }
+.login-heading { color: #cedfe0; font-size: 15px }
+.login-heading svg { width: 21px; color: var(--cyan) }
+.utilities .account-toggle {
+  width: auto; height: 44px; text-align: left; line-height: 1.35; font-weight: 600;
+  font-size: 15px; color: white;
+}
+.utilities .account-toggle svg:first-child { width: 27px; height: 27px; color: var(--cyan) }
+.utilities .account-toggle svg:last-child { width: 16px; color: var(--mist) }
+.account-toggle small { display: block; font-size: 12px; font-weight: 400; color: var(--mist) }
+.account-menu {
+  z-index: 5; min-width: 188px; padding: 16px 18px 6px; background: #06232b;
+  border: 1px solid #39626b; border-radius: 7px; box-shadow: 0 10px 30px #0006;
+}
+.account-menu p { font-size: 13px; color: var(--mist); margin: 2px 0 12px }
+.account-menu button { width: 100%; padding: 12px 0 8px; border-top: 1px solid #31505a; font-size: 15px }
+.account-menu button svg { width: 18px; height: 18px }
+.signed-out { min-height: 100svh }
+.signed-out .city { min-height: calc(100svh - var(--head)) }
+.signed-out .cover { padding-block: 44px 20px }
+.signed-out .panorama::after { box-shadow: inset 40vw 0 16vw -12vw #011218da, inset 0 -74px 78px -42px #031218dc }
+.city {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(475px, min(57vw, 100svh - var(--head) - var(--flow)), 915px);
+  display: grid;
+  align-items: center;
+}
+.panorama { z-index: -1; position: absolute; inset: auto 0 -18px; height: min(100% + 53px, 60vw); overflow: hidden; pointer-events: none }
+.panorama img { width: 100%; height: 100%; object-fit: fill }
+.panorama::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 -74px 78px -42px #031218dc, inset 180px 0 150px -90px #02141999 }
+.beacon { position: absolute; left: 70%; top: 53%; width: 27%; aspect-ratio: 10; transform: translate(-50%, -50%) }
+.beacon i { position: absolute; inset: 0; border: 1px solid #86faff99; border-radius: 50%; animation: wave 5s ease-out infinite; opacity: 0 }
+.beacon i + i { animation-delay: 2.5s }
+@keyframes wave {
+  0% { transform: scale(.48); opacity: 0 }
+  14% { opacity: .85 }
+  100% { transform: scale(1.55); opacity: 0 }
+}
+.cover { padding: 48px 0 60px }
+.intro { width: fit-content; max-width: 55%; text-shadow: 0 2px 12px #011117 }
+.school { color: var(--cyan); gap: 13px; font-size: 16px; font-weight: 500 }
+.school i { width: 33px; height: 11px; transform: skew(-34deg); background: var(--cyan); clip-path: polygon(0% 0%, 40% 0%, 40% 100%, 52% 100%, 52% 0, 74% 0, 74% 100%, 85% 100%, 85% 0, 100% 0%, 100% 100%, 0 100%) }
+.school span { height: 13px; width: 1px; background: #62b6b6aa }
+h1 {
+  margin: 19px 0 16px -3px;
+  font-size: 78px;
+  line-height: 1.19;
+  font-weight: 900;
+  color: #f7fcfc;
+}
+h1 em { color: var(--cyan); font-style: normal; text-shadow: 0 0 28px #4edaca32 }
+.motto { color: var(--gold); font-size: 32px; line-height: 1.45; font-weight: 600 }
+.gates { gap: 19px; margin: 40px 0 24px; text-shadow: none }
+.gate {
+  --edge: #40dfd8;
+  --light: var(--cyan);
+  --glass: #053a42e8;
+  --lit: #0a5159f2;
+  --angle: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 15px;
+  position: relative;
+  width: 252px;
+  min-height: 90px;
+  padding: 14px 20px;
+  clip-path: var(--angle);
+  background: var(--edge);
+  color: var(--light);
+}
+.gate.lab { --edge: #d9a05d; --light: var(--gold); --glass: #382c20f5; --lit: #563b20f5 }
+.gate::before { position: absolute; z-index: -1; content: ""; inset: 1px; background: var(--glass); clip-path: var(--angle); transition: background-color .22s }
+.gate::after { content: ""; position: absolute; top: 0; left: 0; background: var(--light); width: 38px; height: 3px; box-shadow: 0 0 12px var(--edge) }
+.gate span { font-weight: 700; color: white; font-size: 21px; line-height: 1.4 }
+.gate small { display: block; color: var(--light); font-weight: 400; font-size: 13px; margin-top: 5px }
+.gate > svg:first-child { width: 36px; height: 36px; stroke-width: 1.6 }
+.gate > svg:last-child { width: 21px; height: 21px; transition: transform .18s }
+.gate:is(:hover, :focus-visible)::before { background: var(--lit) }
+.gate:is(:hover, :focus-visible) { transform: translateY(-3px); background: #fff }
+.gate:focus-visible::before { inset: 3px }
+.gate:hover > svg:last-child { transform: translateX(3px) }
+.gate:active { transform: translateY(0) }
+.facts { font-size: 15px; color: #eaffff; list-style: none; width: fit-content; text-shadow: 0 1px 3px #001920, 0 0 8px #000, 0 0 18px #000 }
+@media (min-width: 761px) {
+  .facts { background: #02181d99; box-shadow: 0 0 16px 9px #02181d99 }
+}
+.facts li { gap: 8px }
+.facts li + li::before { content: ""; height: 14px; margin: 0 12px 0 20px; border-left: 1px solid #bcd2cf66 }
+.facts svg { width: 18px; height: 18px; color: #86d8da }
+.city-caption {
+  position: absolute;
+  bottom: 23px;
+  right: max(7%, calc((100% - 1480px) / 2));
+  gap: 7px;
+  color: white;
+  font-size: 13px;
+  text-shadow: 0 1px 6px #000, 0 2px 5px #000;
+}
+.city-caption svg { width: 15px; height: 15px; color: var(--cyan) }
+.city-caption span { height: 12px; margin: 0 4px; border-left: 1px solid #bbd0d8aa }
+.lesson { background: #061c23; border-top: 1px solid #37606a; scroll-margin-top: 12px }
+.flow { min-height: var(--flow); border-bottom: 1px solid var(--line); justify-content: space-between; gap: 5% }
+h2 { font-size: 24px; line-height: 1.4; font-weight: 700; padding-right: 5%; border-right: 1px solid #34535d; flex-shrink: 0 }
+h2 small { display: block; font: 12px/1.5 Consolas, monospace; color: var(--cyan); margin-bottom: 3px }
+.steps { flex: 1; justify-content: space-between; gap: 25px }
+.steps button { position: relative; flex: 1; min-height: 76px; gap: 17px; text-align: left; color: var(--mist) }
+.steps button:last-child { flex: none }
+.steps button > svg:first-child { color: #7ababb; height: 33px; width: 33px }
+.steps button > svg:last-child { margin: 0 auto; opacity: .55; width: 17px }
+.steps button span { display: grid; gap: 2px }
+.steps button b { font-weight: 600; color: white; font-size: 19px }
+.steps button small { color: var(--mist); font-size: 14px; white-space: nowrap }
+.steps button:is([aria-pressed=true], :hover) :is(b, svg:first-child) { color: var(--cyan) }
+.lesson-detail { gap: 54px; padding: 48px 0 }
+.principle { padding: 22px 0; text-align: center; color: var(--mist); border-top: 1px solid var(--line); font-size: 15px }
+.lesson-detail > img { width: 38%; max-width: 420px; min-width: 0; border-radius: 6px }
+.lesson-detail > div { max-width: 630px }
+.case-label { color: var(--cyan); gap: 12px; font-size: 14px }
+.case-label span { font: bold 17px Consolas, monospace; padding-right: 13px; border-right: 1px solid #447374 }
+h3 { color: white; font-size: 26px; line-height: 1.5; margin: 12px 0; font-weight: 700 }
+.task { color: var(--mist); font-size: 16px; line-height: 1.9 }
+.lesson-detail a, footer a { gap: 7px; color: var(--cyan); font-size: 15px; width: fit-content }
+.lesson-detail a { margin-top: 26px }
+.lesson-detail a:hover, footer a:hover { color: white }
+.lesson-detail a svg, footer a svg { width: 17px; height: 17px }
+footer { justify-content: space-between; padding: 24px 0; color: var(--mist); font-size: 14px }
+
+@media (min-aspect-ratio: 8/5) and (min-width: 1001px) {
+  .beacon::after {
+    content: ""; position: absolute; top: 50%; left: -10%; width: 120%; height: 1px;
+    background: #ceffff; box-shadow: 0 0 12px 2px #68fff9;
+    animation: telemetry 7s ease-in-out infinite;
+  }
+  @keyframes telemetry {
+    0%, 65% { clip-path: inset(-10px 100% -10px 0); opacity: 0 }
+    75% { clip-path: inset(-10px 20% -10px 5%); opacity: .9 }
+    92%, 100% { clip-path: inset(-10px 0 -10px 100%); opacity: 0 }
+  }
+}
+@media (min-aspect-ratio: 21/10) {
+  .panorama { max-width: 2150px; margin: auto; mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent) }
+}
+@media (max-aspect-ratio: 8/5), (max-width: 1000px) {
+  .panorama { mask-image: linear-gradient(to bottom, transparent, black 10%) }
+  .beacon { display: none }
+}
+@media (min-width: 1660px) {
+  h1 { font-size: 91px }
+  .motto { font-size: 37px }
+  .gates { margin-top: 50px }
+  .gate { width: 272px; min-height: 96px }
+}
+@media (max-width: 1280px) {
+  .portal { --head: 72px; --flow: 122px }
+  .portal-wrap { width: 90% }
+  .brand { gap: 12px }
+  .brand img { width: 162px }
+  .brand b { padding-left: 14px; font-size: 20px }
+  h1 { font-size: 66px }
+  .gate { width: 226px; padding-inline: 17px; gap: 12px; min-height: 82px }
+  .gates { margin: 34px 0 22px }
+  .gate span { font-size: 20px }
+  .gate > svg:first-child { width: 32px; height: 32px }
+  .motto { font-size: 28px }
+  .steps { gap: 14px }
+  nav { gap: 28px }
+  .city-caption { right: 5% }
+}
+@media (min-width: 981px) and (max-width: 1420px) {
+  .top-row { gap: 15px }
+  nav { gap: 22px }
+  .utilities { gap: 13px }
+}
+@media (min-width: 981px) and (max-width: 1150px), (max-width: 600px) {
+  .account-toggle span, .account-toggle svg:last-child { display: none }
+}
+@media (min-width: 761px) and (max-height: 760px) {
+  .signed-out .cover { padding-block: 24px 0 }
+  .signed-out h1 { font-size: 60px; margin-block: 13px 10px }
+  .signed-out .motto { font-size: 26px }
+}
+@media (max-width: 1060px) {
+  .brand { gap: 8px }
+  .brand b { padding-left: 11px; font-size: 18px }
+  .brand img { width: 143px }
+  nav { font-size: 15px; gap: 20px }
+  .utilities { gap: 12px }
+  h1 { font-size: 56px }
+  .school { font-size: 14px }
+  .motto { font-size: 25px }
+  .gates { gap: 13px }
+  .gate { width: 198px; gap: 10px; padding-inline: 14px }
+  .gate small { font-size: 12px }
+  .gate > svg:first-child { width: 28px; height: 28px }
+  .gate > svg:last-child { width: 17px }
+  .flow { gap: 4% }
+  h2 { font-size: 22px; padding-right: 4% }
+  .steps button { gap: 11px }
+  .steps button > svg:first-child { width: 28px }
+  .steps button small { font-size: 13px }
+  .lesson-detail { gap: 30px }
+  h3 { font-size: 23px }
+}
+@media (max-width: 980px) {
+  .portal { --head: 68px }
+  .utilities .menu-toggle { display: grid }
+  nav { display: none; position: absolute; top: 100%; inset-inline: 0; background: #061d24; height: auto; padding: 12px 5% 22px; box-shadow: 0 18px 22px #0004 }
+  nav.open { display: grid; gap: 0 }
+  nav a { height: 48px; justify-content: start; border-bottom: 1px solid var(--line) }
+  nav a.current::after, .steps button > svg:last-child { display: none }
+  .portal .intro { max-width: 62% }
+  h1 { font-size: 51px }
+  .cover { padding-bottom: 42px }
+  .gate { width: 182px; gap: 8px; padding-inline: 12px }
+  .gate span { font-size: 18px }
+  .steps button { flex: none }
+  .steps button b { font-size: 17px }
+  .steps button small { font-size: 12px }
+  .lesson-detail { padding-block: 38px }
+  .task { font-size: 15px }
+}
+@media (max-width: 760px) {
+  .portal { --head: 64px; --photo: clamp(306px, 94vw, 445px); --flow: 126px }
+  .top-row { gap: 8px }
+  .brand { gap: 7px }
+  .brand img { width: 130px }
+  .brand b { padding-left: 9px; font-size: 17px }
+  .utilities { gap: 9px }
+  .utilities > button { width: 29px; height: 36px }
+  .assistant-slot { min-width: 77px; min-height: 34px }
+  .assistant-slot :deep(button.lesson-launcher) { padding: 5px 8px; font-size: 14px; gap: 5px }
+  .assistant-slot :deep(svg.lucide) { width: 18px; height: 18px }
+  .portal-head { background: var(--ground) }
+  .city { display: block; min-height: 0 }
+  .panorama { bottom: 40px; height: var(--photo); mask-image: linear-gradient(to bottom, transparent, black 11%, black 87%, transparent) }
+  .panorama img { object-fit: cover; object-position: 98% 50% }
+  .panorama::after { box-shadow: none }
+  .cover { padding: 29px 0 calc(var(--photo) + 44px) }
+  .portal .intro { max-width: none; margin: auto; text-align: center }
+  h1 { font-size: 48px; margin: 13px 0 10px }
+  .motto { font-size: 22px }
+  .school { justify-content: center; gap: 10px; font-size: 13px }
+  .school i { width: 22px; height: 9px }
+  .facts { margin: 18px auto 0; font-size: 13px }
+  .facts svg { width: 16px; height: 16px }
+  .facts li + li::before { margin: 0 5px 0 13px }
+  .gates { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); width: min(91%, 442px); margin: 0; gap: 11px; text-align: left; align-items: stretch }
+  .gate { flex: 1; gap: 8px; min-height: 73px; padding: 11px 13px }
+  .gate > svg:first-child { width: 26px; height: 26px }
+  .city-caption { display: none }
+  .login-heading { gap: 6px; font-size: 13px }
+  .login-heading svg { width: 18px }
+  .flow { gap: 0; padding: 21px 0; display: block }
+  .flow h2 { display: flex; align-items: center; gap: 10px; font-size: 18px; border: none }
+  h2 small { order: 2; font-size: 11px; margin: 0 }
+  .steps { margin-top: 15px; gap: 0 }
+  .steps button { flex: 1; justify-content: center; flex-direction: column; gap: 4px; min-height: 74px; text-align: center }
+  .steps button:last-child { flex: 1 }
+  .steps button + button { border-left: 1px solid var(--line) }
+  .steps button > svg:first-child { width: 23px; height: 23px }
+  .steps button span { gap: 0 }
+  .steps button b { font-size: 16px }
+  .lesson-detail { display: grid; gap: 24px; padding: 28px 0 36px }
+  .lesson-detail > img { width: 100%; max-width: none; aspect-ratio: 2.2; object-fit: cover; object-position: 50% 20% }
+  .lesson-detail a { margin-top: 16px }
+  h3 { font-size: 22px; margin: 10px 0 }
+  footer, footer a { font-size: 13px }
+}
+@media (max-width: 600px) {
+  .utilities .account-toggle svg:first-child { width: 23px; height: 23px }
+  .utilities .account-toggle { width: 29px; justify-content: center }
+}
+@media (max-width: 493px) {
+  .portal:not(.signed-out) .utilities .screen { display: none }
+}
+@media (min-width: 761px) and (max-width: 836px) {
+  .gate { width: 171px; gap: 6px; padding-inline: 10px }
+}
+@media (min-width: 510px) and (max-width: 760px) {
+  .panorama img { position: absolute; inset: 0 0 0 auto; width: min(167%, 865px); max-width: none; object-fit: fill }
+}
+@media (max-width: 760px), (max-width: 1100px) and (max-aspect-ratio: 1/1) {
+  .signed-out .city { display: flex; flex-direction: column; justify-content: center; padding-top: 20px }
+  .signed-out .cover { display: contents }
+  .signed-out .intro { order: -1; max-width: none; text-align: center; margin: 0 auto }
+  .signed-out .school { justify-content: center }
+  .signed-out .panorama {
+    position: relative; bottom: auto; width: 100%; height: clamp(148px, min(80vw, 100svh - 495px), 555px);
+    mask-image: linear-gradient(to bottom, transparent, black 12%, black 83%, transparent);
+  }
+  .signed-out .panorama img { width: 100%; object-fit: cover; object-position: 97% 30% }
+  .signed-out .panorama::after, .signed-out .city-caption { display: none }
+}
+@media (min-width: 761px) and (max-width: 1100px) and (max-aspect-ratio: 1/1) {
+  .signed-out .panorama { height: clamp(295px, 100svh - 548px, 590px) }
+  .signed-out h1 { margin-block: 14px 10px; font-size: 54px }
+  .signed-out .motto { font-size: 26px }
+}
+@media (max-width: 440px) {
+  .brand img { width: 108px }
+  .brand b { font-size: 15px }
+  .utilities { gap: 5px }
+  h1 { font-size: 42px }
+  .gate { padding-inline: 11px; gap: 7px }
+  .gate small { font-size: 11px; margin-top: 3px }
+  .gate > svg:first-child { width: 23px; height: 23px }
+}
+@media (max-width: 385px) {
+  .brand img { width: 97px }
+  .brand b { font-size: 14px; padding-left: 7px }
+  .top-row { gap: 4px }
+  .assistant-slot { min-width: 0 }
+  .assistant-slot :deep(button.lesson-launcher) { width: 34px; font-size: 0; padding: 0; gap: 0; justify-content: center }
+  h1 { font-size: 37px }
+  .motto { font-size: 20px }
+  .gate { grid-template-columns: 1fr auto; padding-inline: 12px; gap: 5px }
+  .gate > svg:first-child, .utilities .screen { display: none }
+  .steps button small { font-size: 11px }
+  footer, footer a { font-size: 12px }
+}
+@media (max-width: 760px) and (max-height: 620px) {
+  .signed-out .city { padding-top: 12px }
+  .signed-out h1 { margin-block: 5px 4px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .beacon { display: none }
+  .portal :is(a, button), .gate::before, .gate > svg:last-child { transition: none }
+}

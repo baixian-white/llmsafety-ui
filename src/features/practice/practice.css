@@ -1,0 +1,221 @@
+.wa-practice {
+  --ink: #172e35;
+  --muted: #586e73;
+  --line: #dce6e5;
+  --accent: #087869;
+  --deep: #075846;
+  --tint: #e3f4ef;
+  --pale: #f4f8f7;
+  --caution: #96550b;
+  --radius: 7px;
+  --minor: 14px;
+  --lab-soft: var(--tint);
+  --lab-ink: var(--deep);
+  --step: #c9eadf;
+  color-scheme: light;
+  min-height: 100dvh;
+  background: white;
+  color: var(--ink);
+  font: 15px/1.65 "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  letter-spacing: 0;
+}
+.wa-practice * { min-width: 0 }
+.wa-practice :is(button, a, select) { cursor: pointer; transition: background-color .16s, color .16s, border-color .16s }
+.wa-practice :is(button, a, select):focus-visible, .wa-identity:focus-within { outline: 3px solid #389f90; outline-offset: 3px }
+.wa-practice button:disabled { cursor: not-allowed; opacity: .48 }
+.wa-practice :is(h1, h2, h3) { line-height: 1.4; font-weight: 700; text-wrap: pretty }
+.wa-practice h1 { font-size: 28px }
+.wa-practice h2 { font-size: 21px }
+.wa-practice h3 { font-size: 17px }
+.wa-practice svg.lucide { flex: none; height: 18px; width: 18px; stroke-width: 1.9 }
+.wa-practice :is(button, a, input, select) { -webkit-tap-highlight-color: transparent }
+.wa-width { width: min(1240px, 91%); margin-inline: auto }
+.wa-row, .wa-header .wa-width, .wa-tools, .wa-identity, .wa-brand, .wa-header nav,
+.wa-header nav a, .wa-actions, .wa-meta, .wa-meta span, .wa-pager, .wa-task, .wa-search,
+.wa-tabs, .wa-shortcut, .wa-state, .wa-tally, .wa-foot { display: flex; align-items: center }
+.wa-row, .wa-header .wa-width, .wa-foot { justify-content: space-between; gap: 18px }
+.wa-header { position: relative; background: white; border-bottom: 1px solid var(--line); z-index: 2 }
+.wa-header .wa-width { min-height: 76px }
+.wa-brand { gap: 10px; color: #133e39 }
+.wa-brand img { flex: none }
+.wa-brand b { display: block; font-size: 22px; line-height: 1.26; font-weight: 800 }
+.wa-brand b span { color: var(--accent) }
+.wa-brand small { display: block; font-size: 12px; color: var(--muted); margin-top: 3px }
+.wa-header nav { align-self: stretch; gap: 29px }
+.wa-header nav a { position: relative; height: 100%; gap: 7px; font-weight: 600; color: #415253; white-space: nowrap }
+.wa-header nav .current, .wa-header nav a:hover { color: var(--accent) }
+.wa-header nav .current::after { content: ""; position: absolute; inset: auto 0 -1px; height: 3px; border-radius: 3px 3px 0 0; background: var(--accent) }
+.wa-tools { gap: 17px }
+.wa-helper { display: flex; min-height: 34px }
+.wa-helper button.lesson-launcher { border-radius: var(--radius); padding: 7px 11px; gap: 6px }
+.wa-identity { position: relative; gap: 8px; font-weight: 600; font-size: 14px }
+.wa-identity i, .wa-icon, .wa-pager button, .wa-search button { display: grid; place-items: center }
+.wa-identity i { width: 33px; height: 33px; border-radius: 50%; color: var(--accent); background: #d9eee7 }
+.wa-identity > svg.lucide { width: 15px }
+.wa-identity select { position: absolute; inset: 0; width: 100%; opacity: 0 }
+.wa-practice select option { background: white; color: var(--ink) }
+.wa-foot { padding-block: 24px 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px }
+.wa-warning { background: #fff5e4; color: #874d06; text-align: center; padding: 9px 16px }
+.wa-actions { gap: 14px; flex-wrap: wrap }
+.wa-primary, .wa-outline, .wa-text {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px;
+  font-weight: 600; border-radius: var(--radius); line-height: 1.45; min-height: 42px; padding: 9px 18px;
+}
+.wa-primary { color: white; background: var(--accent); border: 1px solid var(--accent) }
+.wa-primary:hover:enabled, a.wa-primary:hover { background: var(--deep); border-color: var(--deep) }
+.wa-outline { color: var(--deep); background: rgba(255,255,255,.86); border: 1px solid #bed4cc }
+.wa-outline:hover:enabled, a.wa-outline:hover { border-color: var(--accent); background: #f5fffa }
+.wa-text { min-height: 28px; padding: 0; gap: 4px; color: var(--accent); font-size: 14px }
+.wa-text:hover { color: var(--deep); text-decoration: underline; text-underline-offset: 4px }
+.wa-text svg.lucide { width: 16px; height: 16px }
+.wa-feature { --scene-bg: #c3e2dd; overflow: hidden; background: var(--scene-bg); position: relative }
+.wa-feature.is-civic { --scene-bg: #efdfc0 }
+.wa-feature .wa-width { min-height: 312px; display: flex; align-items: center; position: relative }
+.wa-feature-copy { width: 52%; padding-block: 34px; position: relative; z-index: 1 }
+.wa-feature h1 { color: #103832; font-size: 36px; margin: 14px 0 8px; font-weight: 800 }
+.wa-feature p { color: #385955; font-size: 16px; max-width: 34em; text-wrap: pretty }
+.wa-feature .wa-actions { margin-top: 25px }
+.wa-feature .wa-primary { min-width: 152px; gap: 21px }
+.wa-feature .wa-outline { border-color: #a7c7bf }
+.wa-scene {
+  position: absolute; right: 5%; width: 43%; height: calc(100% + 8px); top: -5px; object-fit: cover;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 93%, transparent);
+}
+.is-civic .wa-scene { mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent) }
+.wa-meta { color: var(--muted); gap: 15px; font-size: 13px; flex-wrap: wrap }
+.wa-meta span { gap: 5px }
+.wa-meta svg.lucide { width: 15px; height: 15px }
+.wa-feature .wa-meta { font-size: 14px; color: #305a54; font-weight: 500 }
+.wa-meta strong { border-radius: 4px; background: var(--deep); color: white; padding: 2px 9px; line-height: 1.65; font-size: 14px }
+.wa-pager { position: absolute; right: 0; bottom: 17px; gap: 8px; color: var(--deep); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums }
+.wa-pager button { width: 29px; height: 29px; background: #ffffffb8; border-radius: 50% }
+.wa-pager button:hover { background: white }
+.wa-home { display: grid; grid-template-columns: minmax(0, 1fr) 315px; gap: 44px; padding-block: 35px 52px }
+.wa-title span { color: var(--muted); font-size: 14px; margin-left: 10px; font-weight: 500 }
+.wa-search { border: 1px solid #cfdcda; border-radius: var(--radius); padding-inline: 12px; width: 244px; height: 38px; gap: 9px; color: #607370 }
+.wa-search:focus-within { outline: 2px solid #70bcaa; border-color: transparent }
+.wa-search input { width: 100%; font-size: 14px; box-shadow: none !important; outline: none !important; color: var(--ink) }
+.wa-search input::placeholder { color: #768781 }
+.wa-search svg.lucide { width: 16px; height: 16px }
+.wa-search button { padding: 4px 0 4px 5px; min-width: 20px }
+.wa-tabs { gap: 32px; margin-top: 13px; border-bottom: 1px solid var(--line) }
+.wa-tabs button { padding-block: 10px 12px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; font-weight: 600 }
+.wa-tabs button:hover, .wa-tabs [aria-pressed="true"] { color: var(--accent); border-color: var(--accent) }
+.wa-list { list-style: none }
+.wa-task { border-bottom: 1px solid var(--line); padding: 17px 5px 17px 0; gap: 20px }
+.wa-task:hover, .wa-shortcut:hover { color: var(--accent); background: var(--pale) }
+.wa-task img { flex: none; width: 118px; height: 73px; object-fit: cover; border-radius: 6px }
+.wa-task-copy, .wa-shortcut > div { flex: 1 }
+.wa-task h3 span { margin-right: 11px; display: inline-block; font-size: 13px; color: var(--accent); vertical-align: 1px; font-weight: 700 }
+.wa-task .wa-meta { margin-top: 8px; gap: 4px 0 }
+.wa-task .wa-meta span + span::before { content: ''; border-left: 1px solid #cfdad8; height: 12px; margin-inline: 13px 8px }
+.wa-task > svg, .wa-shortcut > svg { color: #7c918c }
+.wa-state { width: fit-content; gap: 7px; flex-shrink: 0; font-size: 13px; color: var(--muted); font-weight: 500 }
+.wa-state::before { content: ''; border-radius: 50%; background: #abbab7; width: 7px; height: 7px }
+.wa-state.good { color: var(--accent) }
+.wa-state.partial { color: var(--caution) }
+.wa-state.bad { color: #ac3a30 }
+.wa-state:is(.good,.partial,.bad)::before { background: currentColor }
+.wa-side { border-left: 1px solid var(--line); padding: 5px 0 0 32px; align-self: start }
+.wa-side h2 { margin-bottom: 10px; font-size: 19px }
+.wa-icon { flex: none; width: 44px; height: 44px; border-radius: 8px; color: var(--accent); background: var(--tint) }
+.wa-icon.blue { color: #2762ae; background: #e9f1fe }
+.wa-icon.amber { color: #a45e0e; background: #fff1da }
+.wa-icon.violet { color: #6941af; background: #f0ebff }
+.wa-icon svg.lucide { width: 23px; height: 23px }
+.wa-shortcut { gap: 14px; padding-block: 17px; border-bottom: 1px solid var(--line) }
+.wa-shortcut h3 { font-size: 16px }
+.wa-shortcut p { font-size: 13px; color: var(--muted); margin-top: 3px }
+.wa-progress-title { margin-top: 32px }
+.wa-progress-title h2 { margin-bottom: 0 }
+.wa-tally { margin-block: 18px 12px; font-size: 13px; color: var(--muted) }
+.wa-tally div { width: 48% }
+.wa-tally div + div { border-left: 1px solid var(--line); padding-left: 26px }
+.wa-tally strong { display: block; font-size: 26px; color: var(--ink); line-height: 1.4 }
+.wa-tally small { font-size: 15px; font-weight: 500; color: var(--muted) }
+.wa-progress { display: flex; gap: 4px; margin: 20px 0 15px }
+.wa-progress span { flex: 1; height: 6px; border-radius: 2px; background: #e4ecea }
+.wa-progress .tested { background: #eab468 }
+.wa-progress .done { background: var(--accent) }
+.wa-empty { display: grid; place-items: center; padding: 48px 10px; gap: 12px; color: var(--muted); text-align: center }
+.wa-empty > svg.lucide { width: 36px; height: 36px; stroke-width: 1.4; color: #759b91 }
+.wa-empty h3 { color: var(--ink) }
+.wa-page { padding-block: 30px 56px; min-height: calc(100vh - 160px) }
+.wa-page-head { margin-bottom: 26px; flex-wrap: wrap }
+.wa-page-head p { margin-top: 7px; color: var(--muted) }
+@media (max-width: 1190px) {
+  .wa-header nav { gap: 20px }
+  .wa-header nav svg.lucide { display: none }
+  .wa-feature h1 { font-size: 31px }
+  .wa-scene { width: 45%; right: 1%; height: auto; top: 50%; transform: translateY(-50%); mask-image: linear-gradient(to bottom, transparent, #000 6%, #000 96%, transparent) }
+  .wa-pager { bottom: 9px; right: -7px; background: var(--scene-bg); border-radius: 22px; padding: 3px }
+  .wa-home { grid-template-columns: minmax(0, 1fr) 265px; gap: 24px }
+  .wa-side { padding-left: 23px }
+  .wa-task { gap: 13px }
+}
+@media (max-width: 945px) {
+  .wa-header .wa-width { flex-wrap: wrap; gap: 0; padding-top: 12px }
+  .wa-header nav { order: 3; width: 100%; height: 50px; gap: 32px }
+  .wa-header nav svg.lucide { display: block }
+  .wa-feature .wa-width { min-height: 280px }
+  .wa-feature h1 { font-size: 27px }
+  .wa-feature .wa-meta { gap: 8px; font-size: 13px }
+  .wa-feature .wa-meta span:last-child { display: none }
+  .wa-feature .wa-actions { gap: 9px }
+  .wa-feature .wa-actions a { min-width: 0; padding: 9px 13px; gap: 8px }
+  .wa-home { grid-template-columns: 1fr; padding-top: 23px; gap: 34px }
+  .wa-side { padding: 0; border: none }
+}
+@media (max-width: 720px) {
+  .wa-width { width: calc(100% - 36px) }
+  .wa-brand img { width: 33px }
+  .wa-brand b { font-size: 19px }
+  .wa-brand small { display: none }
+  .wa-header nav { justify-content: space-between; gap: 0; height: 47px; font-size: 14px }
+  .wa-header nav svg.lucide { display: none }
+  .wa-header .wa-width { padding-top: 6px }
+  .wa-tools { gap: 12px }
+  .wa-identity { gap: 4px; font-size: 13px }
+  .wa-identity i { width: 26px; height: 26px }
+  .wa-helper button.lesson-launcher { font-size: 13px; gap: 4px; padding: 6px 8px }
+  .wa-feature .wa-width { display: flex; flex-direction: column; align-items: stretch }
+  .wa-feature-copy { width: 100%; padding: 20px 0 12px }
+  .wa-feature h1 { margin: 10px 0 5px; font-size: 24px }
+  .wa-feature p { font-size: 14px }
+  .wa-feature .wa-actions { margin-top: 15px }
+  .wa-feature .wa-actions a { font-size: 14px; min-height: 38px }
+  .wa-scene { position: static; transform: none; align-self: center; width: min(325px, 90%); max-height: 198px; margin-bottom: 8px }
+  .wa-pager { right: -10px; bottom: 6px; font-size: 11px; gap: 4px }
+  .wa-practice h2 { font-size: 19px }
+  .wa-title { gap: 5px }
+  .wa-title span { margin-left: 6px }
+  .wa-tabs { margin-top: 9px; gap: 28px }
+  .wa-search { width: min(62%, 244px); padding-inline: 9px; gap: 7px; height: 36px }
+  .wa-search input { font-size: 13px }
+  .wa-task { display: grid; grid-template-columns: 86px 1fr auto; gap: 0 12px; align-items: start; padding-right: 0; position: relative }
+  .wa-task img { width: 86px; height: 54px }
+  .wa-task .wa-meta { margin-top: 5px; font-size: 12px; gap: 4px 0 }
+  .wa-task h3 { font-size: 15px }
+  .wa-task h3 span { display: block; font-size: 12px; margin: 0 0 3px }
+  .wa-task .wa-meta span:last-child { display: none }
+  .wa-task .wa-meta span + span::before { margin-inline: 6px 1px }
+  .wa-task > svg { align-self: center }
+  .wa-task .wa-state { position: absolute; right: 1px; top: 16px; font-size: 12px }
+  .wa-foot { flex-wrap: wrap; gap: 3px; font-size: 12px }
+  .wa-page h1 { font-size: 23px }
+  .wa-page { padding-block: 24px 32px }
+}
+@media (max-width: 395px) {
+  .wa-width { width: calc(100% - 28px) }
+  .wa-header nav { font-size: 13px }
+  .wa-identity i, .wa-title span { display: none }
+  .wa-task { grid-template-columns: 73px 1fr auto; gap: 9px }
+  .wa-task img { width: 73px; height: 46px }
+  .wa-brand { gap: 5px }
+  .wa-feature .wa-actions a { padding-inline: 10px }
+}
+@media (max-width: 354px) {
+  .wa-brand b { font-size: 16px }
+  .wa-tools { gap: 7px }
+  .wa-helper button.lesson-launcher { font-size: 12px; padding-inline: 6px }
+}

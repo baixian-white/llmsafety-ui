@@ -4,13 +4,15 @@ import App from './App.vue'
 import { MotionPlugin } from '@vueuse/motion' // 1. 导入插件
 import {createRouter,createWebHistory} from 'vue-router'
 import { securityRoutes } from './pages/web-lab/routes'
+import { practiceRoutes } from './features/practice/routes'
 
 
 //配置路由规则
 const routes = [
+  ...practiceRoutes,
   {
-    path: '/',
-    name: 'Home',
+    path: '/safellm',
+    name: 'SafeLLM',
     component: () => import('./pages/HomePage.vue'),
   },
   {
@@ -330,10 +332,16 @@ history: createWebHistory(),
 routes,
 scrollBehavior: () => ({ top: 0 }),
 })
+router.afterEach(to => {
+  if (to.meta.portal) document.title = '守护皖安 | 网络攻击与防护 · 安徽大学'
+  else document.title = to.meta.practice
+    ? `${to.meta.title} | 守护皖安 · 网络空间安全交互式攻防实战平台`
+    : 'SafeLLM·大模型安全交互式教学平台'
+})
 //加载路由器
 const app = createApp(App)
 app.use(router)
 //加载特效插件
 app.use(MotionPlugin)
 
-app.mount('#app')
+router.isReady().then(() => app.mount('#app'))

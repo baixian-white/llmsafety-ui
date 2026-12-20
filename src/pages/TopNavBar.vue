@@ -1,11 +1,11 @@
 <template>
     <header ref="navbar" :class="['fixed top-0 rounded-b-lg md:rounded-b-none left-0 right-0 z-50 bg-transparent backdrop-blur-md transition-all duration-300', { 'navbar-hidden': isNavbarHidden || isNavbarManuallyHidden, 'navbar-manually-hidden': isNavbarManuallyHidden }]">
         <div class="container mx-auto flex h-14 items-center justify-between px-4">
-            <a href="/" class="flex h-8 items-center min-w-0 mr-3">
+            <RouterLink to="/safellm" class="flex h-8 items-center min-w-0 mr-3">
                 <span class="text-base sm:text-lg xl:text-xl font-medium text-primary font-sans truncate max-[420px]:text-sm">
                     SafeLLM·大模型安全<span class="max-[420px]:block">交互式教学平台</span>
                 </span>
-            </a>
+            </RouterLink>
             <NavigationMenu class="hidden xl:block xl:max-2xl:text-sm">
                 <NavigationMenuList class="xl:max-2xl:gap-px">
                     <NavigationMenuItem v-for="(item, index) in navItems" :key="index">
@@ -202,8 +202,8 @@ onUnmounted(() => {
 
 const navItems = reactive<NavItem[]>([
     {
-        title: '首页',
-        href: '/'
+        title: '实战中心',
+        href: '/practice'
     },
     {
         title: '解决方案',
