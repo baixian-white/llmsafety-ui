@@ -1,8 +1,8 @@
 <template>
   <div class="relative z-10 w-full min-h-screen">
-    <TopNavBar v-if="!$route.meta.practice && !$route.meta.portal" />
+    <TopNavBar v-if="!$route.meta.practice && !$route.meta.portal && !$route.meta.classroom" />
     <RouterView />
-    <XiaoanAssistant v-if="!$route.meta.portal || portalUser" />
+    <XiaoanAssistant v-if="!$route.meta.classroom && (!$route.meta.portal || portalUser)" />
   </div>
 </template>
 

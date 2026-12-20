@@ -38,6 +38,12 @@ export const validCase = (id: number) => Number.isInteger(id) && id >= 1 && id <
 export const validMask = (id: number, mask: number) =>
   Number.isInteger(mask) && mask >= 0 && mask <= (id === 7 ? 3 : 7)
 
+export function readCampusRun(query: Record<string, unknown>, embedded: boolean, referrer: string, origin: string) {
+  if (!embedded || Object.keys(query).length !== 1 || !validRun(query.run)) return null
+  try { return new URL(referrer).origin === origin ? query.run : null }
+  catch { return null }
+}
+
 export function readHandoff(caseId: number, query: Record<string, unknown>, embedded: boolean): Handoff | null {
   const { source, plan, person, run } = query
   if (!embedded || source !== 'wanan' || !validCase(caseId) || !validPerson(person)

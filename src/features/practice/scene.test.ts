@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { readHandoff, resultMessage, sceneLink } from './scene'
+import { readCampusRun, readHandoff, resultMessage, sceneLink } from './scene'
 
 const entry = { source: 'wanan', plan: 'B', person: 'WA-03', run: 'f7682c13-9210-41c5-88f3-54cf4c171a27' }
 const base = 'http://127.0.0.1:5338/'
@@ -18,6 +18,19 @@ describe('课堂联动', () => {
       expect(readHandoff(8, { ...entry, ...patch }, true)).toBeNull()
     }
     expect(readHandoff(10, entry, true)).toBeNull()
+  })
+
+  it('校园练习只接受学生现场嵌入的单个练习编号', () => {
+    const origin = 'http://127.0.0.1:5337'
+    const query = { run: entry.run }
+    expect(readCampusRun(query, true, `${origin}/#civic`, origin)).toBe(entry.run)
+    expect(readCampusRun(query, false, `${origin}/`, origin)).toBeNull()
+    expect(readCampusRun(query, true, base, origin)).toBeNull()
+    expect(readCampusRun(query, true, '', origin)).toBeNull()
+    expect(readCampusRun(entry, true, `${origin}/`, origin)).toBeNull()
+    for (const run of ['', 'local', [entry.run], null]) {
+      expect(readCampusRun({ run }, true, `${origin}/`, origin)).toBeNull()
+    }
   })
 
   it('只带回本轮、本案、本方案的已测参数，不传递文本或成绩', () => {
