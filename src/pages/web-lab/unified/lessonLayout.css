@@ -120,6 +120,28 @@
 .pending:not(.saved) strong { flex-direction: column; gap: 9px; color: var(--lab-muted); font-weight: 550 }
 .pending:not(.saved) strong svg { width: 28px; height: 28px; color: var(--lab-muted); opacity: .7 }
 .before-run .register { border-top: 1px solid var(--lab-line); padding-top: var(--gap) }
+.practice-pane .pending:not(.saved) {
+  flex: none;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 4px 12px;
+  min-height: 0;
+  background: var(--lab-wash);
+  padding: 10px 12px;
+  border-radius: 8px;
+  text-align: left;
+  font-size: var(--minor);
+}
+.practice-pane .pending:not(.saved) strong {
+  flex-direction: row;
+  gap: 6px;
+  color: var(--lab-ink);
+}
+.practice-pane .pending:not(.saved) strong svg { width: 17px; height: 17px; opacity: 1 }
+.practice-pane .pending:not(.saved) p { margin: 0; overflow-wrap: anywhere }
+.practice-pane .before-run .register { border: 0; padding: 0 }
 .summary {
   margin: 0 var(--inset) var(--inset);
   padding: 13px 16px;
@@ -147,6 +169,8 @@
 .summary .finding { gap: 10px }
 .summary .signal { width: 34px; height: 34px }
 @media (min-width: 880px) {
+  .practice-pane .before-run :deep(.records) { max-height: clamp(198px, 26vh, 304px) }
+  .practice-pane .before-run :deep(.records :is(th, td)) { padding-block: clamp(7px, 1.15vh, 14px) }
   .lesson.comparing { --inset: clamp(12px, 1.06vw, 18px); --gap: 10px }
   .comparing .panels :deep(.shop-cover) { padding-block: 10px }
   .trace-wrap:has(.trace:not(.expanded)) {
@@ -161,6 +185,7 @@
   .panels :deep(.trace .records :is(th,td)) { padding-block: 5px }
 }
 @media (min-width: 880px) and (max-height: 800px) {
+  .practicing .panels :deep(.empty) { min-height: 56px; padding-block: 8px }
   .lesson-bar { padding-block: 10px }
   .lesson-bar nav { margin-top: 9px; padding: 3px }
   .lesson-bar nav button { padding-block: 4px; min-height: 30px }
@@ -177,7 +202,6 @@
   .panels :deep(.records table) { min-width: 0 }
   .panels :deep(.records :is(th,td)) { font-size: 12px; padding-inline: 4px }
   .panels :deep(.records td small) { margin: 0; display: block }
-  .panels :deep(.options .event-picker) { display: grid; grid-template-columns: minmax(0,1fr); gap: 3px }
   .defenses .sheet { padding: 9px }
   .defenses button span svg { display: none }
   .summary .signal { display: none }

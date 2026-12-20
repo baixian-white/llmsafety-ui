@@ -47,6 +47,7 @@ const {
   needsSave,
 } = props.lab
 const stored = isStored(lesson)
+const actorLabel = stored && !sql ? '查看者' : '当前学生'
 const fieldName = lesson.id === 'dom' ? '地址片段' : lesson.id === 'reflected' ? '搜索词' : labels[lesson.field]
 const fullLabel = computed(() =>
   stored ? (staged.value || usingSaved.value ? '已存留言原文' : '将保存的留言') : '完整提交内容',
@@ -69,26 +70,48 @@ const course = computed(() =>
 <template>
   <section class="store sheet" aria-label="校园选课系统">
     <header class="shop-cover">
-      <div>
+      <div class="scene-title">
         <span class="shop-name"><GraduationCap />校园选课系统</span>
         <h2>{{ lesson.scene }}</h2>
-        <div class="identity">
-          <UserRound />{{ !sql && stored ? '查看者' : '当前学生' }}　{{ sample.actor }}
-          <template v-if="(free && lesson.id !== 'stacked' && lesson.id !== 'dom') || (stored && !sql)">
-            <ChevronDown />
-            <select
-              :aria-label="stored && !sql ? '查看者' : '当前学生'"
-              :value="sample.actor"
-              @change="edit({ actor: get($event) })"
-            >
-              <option v-for="name in actors" :key="name">{{ name }}</option>
-            </select>
-          </template>
-        </div>
+      </div>
+      <div class="identity" :title="sample.actor">
+        <UserRound aria-hidden="true" />
+        <span>{{ actorLabel }}</span>
+        <bdi>{{ sample.actor }}</bdi>
+        <template v-if="(free && lesson.id !== 'stacked' && lesson.id !== 'dom') || (stored && !sql)">
+          <ChevronDown />
+          <select :aria-label="actorLabel" :value="sample.actor" @change="edit({ actor: get($event) })">
+            <option v-for="name in actors" :key="name">{{ name }}</option>
+          </select>
+        </template>
       </div>
     </header>
     <div class="store-body">
       <form @submit.prevent="$emit('submit')" autocomplete="off">
+        <div v-if="free" class="options">
+          <label class="event-picker"
+            >报名记录
+            <select
+              :value="sample.id"
+              :title="sample.id + ' · ' + author.name"
+              :disabled="usingSaved"
+              @change="select(get($event))"
+            >
+              <option v-for="row in rows" :key="row.id" :value="row.id">{{ row.id }} · {{ row.name }}</option>
+            </select>
+          </label>
+          <label class="event-picker"
+            >输入类型
+            <select
+              :disabled="usingSaved"
+              :value="sample.incident ? 'incident' : 'normal'"
+              @change="edit({ incident: get($event) === 'incident' })"
+            >
+              <option value="normal">正常样本</option>
+              <option value="incident">风险样本</option>
+            </select>
+          </label>
+        </div>
         <div class="line">
           <label for="lesson-value">{{ fieldName }}</label>
           <button v-if="phase === 'defense'" class="recheck" type="button" @click="checkNormal">
@@ -97,7 +120,7 @@ const course = computed(() =>
           <button v-else-if="free && stored && currentPost" class="recheck" type="button" @click="readSaved()">
             {{ usingSaved ? '撰写新留言' : '读取已存留言' }}
           </button>
-          <small v-else-if="!free || stored">{{
+          <small v-else-if="!free">{{
             stored ? author.name + ' · ' + author.id : entry.id + ' · ' + entry.name
           }}</small>
         </div>
@@ -124,25 +147,6 @@ const course = computed(() =>
           <button type="submit" :disabled="empty || playing">
             <component :is="needsSave ? Save : sql ? Search : Send" />{{ action }}
           </button>
-        </div>
-        <div v-if="free" class="options">
-          <label class="event-picker"
-            >样本
-            <select :value="sample.id" :disabled="usingSaved" @change="select(get($event))">
-              <option v-for="row in rows" :key="row.id" :value="row.id">{{ row.id }} · {{ row.name }}</option>
-            </select>
-          </label>
-          <label class="event-picker"
-            >输入类型
-            <select
-              :disabled="usingSaved"
-              :value="sample.incident ? 'incident' : 'normal'"
-              @change="edit({ incident: get($event) === 'incident' })"
-            >
-              <option value="normal">正常样本</option>
-              <option value="incident">风险样本 · {{ lesson.title }}</option>
-            </select>
-          </label>
         </div>
         <div v-if="phase === 'incident'" class="source-actions">
           <small>{{ preview.event ? preview.option.label + '已加入' : '只保留原始输入' }}</small>
@@ -237,16 +241,15 @@ const course = computed(() =>
   background: var(--lab-wash);
   border-bottom: 1px solid var(--lab-line);
   padding: 16px var(--inset);
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  justify-content: space-between;
 }
-.shop-cover > div {
+.scene-title {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 5px 8px;
-  width: 100%;
-  align-items: center;
+  gap: 3px;
 }
 .shop-cover .shop-name {
-  grid-column: 1 / -1;
   font-weight: 550;
   color: var(--lab-ink);
 }
@@ -255,8 +258,32 @@ const course = computed(() =>
   margin: 0;
   font-weight: 700;
 }
-.identity {
-  max-width: 11em;
+.shop-cover .identity {
+  max-width: 100%;
+  min-width: 0;
+  white-space: nowrap;
+  gap: 6px;
+}
+.identity:has(select) {
+  min-height: 34px;
+  padding: 5px 9px;
+  border: 1px solid var(--lab-line);
+  border-radius: 8px;
+}
+.identity:has(select):hover {
+  border-color: var(--lab-tint);
+}
+.identity bdi {
+  font-weight: 650;
+  color: var(--lab-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.shop-cover .identity svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--lab-muted);
 }
 .store .search button {
   background: linear-gradient(120deg, var(--color-purple-500), var(--color-purple-600));
@@ -290,9 +317,9 @@ const course = computed(() =>
   }
 }
 @media (max-width: 360px) {
-  .identity {
-    max-width: 11em;
-    gap: 3px;
+  .shop-cover .identity {
+    gap: 4px;
+    padding-inline: 6px;
     font-size: 12px;
   }
   .shop-cover h2 {
@@ -305,28 +332,46 @@ const course = computed(() =>
 }
 .options {
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
 }
-.event-picker {
+.options .event-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
-  gap: 6px;
+  margin: 0;
+  gap: 5px;
+  font-size: var(--body);
 }
 .event-picker select {
-  padding-inline: 6px;
+  width: 100%;
+  height: 38px;
+  padding-inline: 8px;
+  border-radius: 8px;
+  font-size: var(--minor);
+  text-overflow: ellipsis;
 }
-.identity,
-small {
-  overflow-wrap: anywhere;
+.event-picker select:enabled {
+  cursor: pointer;
 }
-@media (min-width: 880px) and (max-width: 1200px), (max-width: 440px) {
+.event-picker select:enabled:hover {
+  border-color: var(--lab-tint);
+}
+.event-picker select:disabled {
+  background: var(--lab-wash);
+  color: var(--lab-muted);
+}
+.options ~ .search {
+  margin-top: 5px;
+}
+@media (max-width: 360px) {
   .options {
     gap: 8px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   }
-  .event-picker {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 3px;
+  .event-picker select {
+    padding-inline: 5px;
   }
 }
 @media (max-width: 380px) {
@@ -525,8 +570,7 @@ small {
     padding-block: 11px;
   }
   .stage-bar,
-  .guide,
-  .event-picker {
+  .guide {
     margin-top: 6px;
   }
   .shop-cover {
