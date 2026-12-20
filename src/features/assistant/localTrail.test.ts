@@ -9,8 +9,9 @@ describe('本机学习轨迹', () => {
     const store = createExperimentStore()
     const read = () => localTrail(store.state.value)
     expect(read()).toEqual([])
-    const run = createConversationRun(hallucinationCase, {
-      stageId: 'hallucination', sentPrompt: '不应展示的原文', defenseEnabled: false,
+    const sample = { ...hallucinationCase, question: '不应展示的原文' }
+    const run = createConversationRun(sample, {
+      stageId: 'hallucination', sentPrompt: sample.question, defenseEnabled: false,
     })
     store.setConversationRun('hallucination', run)
     expect(read().map(event => event.kind)).toEqual(['操作'])
