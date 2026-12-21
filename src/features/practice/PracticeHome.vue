@@ -6,6 +6,7 @@ import { cases, chapters } from './catalog'
 import { caseNumber, chapterLabel, type Notebook } from './records'
 import { sceneLink } from './scene'
 import { platformPath } from '@/pages/web-lab/routes'
+import XiaoanStandee from '../assistant/XiaoanStandee.vue'
 
 const { book } = defineProps<{ book: Notebook }>()
 const featured = ref((book.lastCase.value ?? 8) - 1)
@@ -51,6 +52,7 @@ function flip(offset: number) {
           </div>
         </div>
         <img class="wa-scene" :src="`/practice/${current.id}.jpg`" :alt="`${current.site}：${current.story}`">
+        <XiaoanStandee class="wa-guide" />
         <div class="wa-pager">
           <button aria-label="上一案" title="上一案" @click="flip(-1)"><ChevronLeft /></button>
           <span>{{ caseNumber(current.id) }} / 09</span>

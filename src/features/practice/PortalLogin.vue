@@ -69,35 +69,35 @@ function submit() {
 form { width: min(436px, 42vw); margin-top: 38px; text-align: left }
 button, .entry, p { display: flex; align-items: center; gap: 10px }
 button { cursor: pointer; justify-content: center; transition: background-color .18s, color .18s }
-button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
 svg { flex-shrink: 0; width: 21px; height: 21px; stroke-width: 1.8 }
 .roles {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 4px; margin-bottom: 20px;
-  border: 1px solid #8ad3dc47; background: #03181ff5; border-radius: 7px;
+  border: 1px solid var(--line); background: #f1f6fc; border-radius: 7px;
 }
-.roles button { height: 42px; gap: 7px; border-radius: 4px; color: #bfced2; font-weight: 600; white-space: nowrap }
-.roles button:hover, .entry button:hover { color: white }
-.roles [aria-pressed=true] { color: var(--cyan); background: #0b4149; box-shadow: inset 0 0 0 1px #55dfda63 }
+.roles button { height: 42px; gap: 7px; border-radius: 4px; color: var(--mist); font-weight: 600; white-space: nowrap }
+.roles button:hover, .entry button:hover { color: var(--deep) }
+.roles [aria-pressed=true] { color: var(--accent); background: var(--ground); box-shadow: inset 0 0 0 1px var(--edge), 0 2px 4px #1439410e }
 .entry {
-  height: 54px; padding-inline: 17px 5px; color: #93bdc2; gap: 14px;
-  background: #021a22f5; border: 1px solid #8ad3dc70; border-radius: 6px;
+  height: 54px; padding-inline: 17px 5px; color: #587583; gap: 14px;
+  background: var(--ground); border: 1px solid #aec3cc; border-radius: 6px;
 }
 .entry + .entry { margin-top: 15px }
-.entry:focus-within { border-color: var(--cyan); color: var(--cyan); box-shadow: 0 0 0 3px #65f5eb1c }
-input { min-width: 0; flex: 1; height: 100%; color: white; box-shadow: none; outline: none; font-size: 16px }
-input::placeholder { color: #abc1c7 }
+.entry:focus-within { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 3px var(--lit) }
+input { min-width: 0; flex: 1; height: 100%; color: var(--ink); box-shadow: none; outline: none; font-size: 16px }
+input::placeholder { color: #647884 }
 .entry button { width: 44px; height: 42px; border-radius: 4px }
 .submit {
   position: relative; height: 54px; width: 100%; margin-top: 24px;
-  background: var(--cyan); color: #03242a; font-weight: 700; font-size: 18px; gap: 12px;
+  background: var(--accent); color: #fff; font-weight: 700; font-size: 18px; gap: 12px;
   clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 13px, 100% 100%, 13px 100%, 0 calc(100% - 13px));
 }
-.submit:hover, .submit:focus-visible { background: #a3fff8 }
-.submit:focus-visible { box-shadow: inset 0 0 0 3px #087671 }
-.submit:active { background: #42d6cc }
+.submit:hover, .submit:focus-visible { background: var(--deep) }
+.submit:focus-visible { box-shadow: inset 0 0 0 3px var(--edge) }
+.submit:active { background: #083b79 }
 .submit svg { stroke-width: 2.2 }
-p { margin-top: 6px; min-height: 26px; font-size: 14px; color: #ffb8a8; gap: 6px; text-shadow: 0 1px 4px #001516 }
-p:not(:empty) { background: #07171ef2; box-shadow: 0 0 9px 5px #07171ef2 }
+p { margin-top: 6px; min-height: 26px; font-size: 14px; color: #b42721; gap: 6px }
+p:not(:empty) { width: fit-content; background: var(--ground); box-shadow: 0 0 8px 4px var(--ground) }
 p svg { width: 16px; height: 16px }
 @media (max-width: 980px), (max-height: 760px), (max-width: 1100px) and (max-aspect-ratio: 1/1) {
   form { margin-top: 26px }
@@ -108,11 +108,16 @@ p svg { width: 16px; height: 16px }
   .submit { margin-top: 18px }
 }
 @media (max-width: 760px), (max-width: 1100px) and (max-aspect-ratio: 1/1) {
-  form { width: min(89%, 420px); margin: -8px auto 0 }
+  form { width: min(89%, 420px); margin: 10px auto 0 }
   p { font-size: 13px }
 }
 @media (max-width: 410px), (min-width: 761px) and (max-width: 870px) {
   .roles button { gap: 5px; font-size: 14px }
   .roles svg { width: 18px; height: 18px }
+}
+@media (max-width: 760px) and (max-height: 620px) {
+  form { margin-top: 3px }
+  .roles { margin-bottom: 12px }
+  .submit { margin-top: 14px }
 }
 </style>

@@ -71,14 +71,18 @@
 .wa-feature { --scene-bg: #c3e2dd; overflow: hidden; background: var(--scene-bg); position: relative }
 .wa-feature.is-civic { --scene-bg: #efdfc0 }
 .wa-feature .wa-width { min-height: 312px; display: flex; align-items: center; position: relative }
-.wa-feature-copy { width: 52%; padding-block: 34px; position: relative; z-index: 1 }
+.wa-feature-copy { width: 46%; padding-block: 34px; position: relative; z-index: 1 }
 .wa-feature h1 { color: #103832; font-size: 36px; margin: 14px 0 8px; font-weight: 800 }
 .wa-feature p { color: #385955; font-size: 16px; max-width: 34em; text-wrap: pretty }
 .wa-feature .wa-actions { margin-top: 25px }
 .wa-feature .wa-primary { min-width: 152px; gap: 21px }
 .wa-feature .wa-outline { border-color: #a7c7bf }
+.wa-guide {
+  height: 92%; max-height: 306px; bottom: 4%; right: 0;
+  --plate-font: 14px; --plate-padding: 6px 12px;
+}
 .wa-scene {
-  position: absolute; right: 5%; width: 43%; height: calc(100% + 8px); top: -5px; object-fit: cover;
+  position: absolute; right: 12%; width: 42%; height: calc(100% - 32px); top: -2px; object-fit: contain;
   mask-image: linear-gradient(to right, transparent, #000 8%, #000 93%, transparent);
 }
 .is-civic .wa-scene { mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent) }
@@ -87,7 +91,7 @@
 .wa-meta svg.lucide { width: 15px; height: 15px }
 .wa-feature .wa-meta { font-size: 14px; color: #305a54; font-weight: 500 }
 .wa-meta strong { border-radius: 4px; background: var(--deep); color: white; padding: 2px 9px; line-height: 1.65; font-size: 14px }
-.wa-pager { position: absolute; right: 0; bottom: 17px; gap: 8px; color: var(--deep); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums }
+.wa-pager { position: absolute; right: 33%; transform: translateX(50%); bottom: 6px; gap: 8px; color: var(--deep); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums }
 .wa-pager button { width: 29px; height: 29px; background: #ffffffb8; border-radius: 50% }
 .wa-pager button:hover { background: white }
 .wa-home { display: grid; grid-template-columns: minmax(0, 1fr) 315px; gap: 44px; padding-block: 35px 52px }
@@ -147,13 +151,15 @@
   .wa-header nav { gap: 20px }
   .wa-header nav svg.lucide { display: none }
   .wa-feature h1 { font-size: 31px }
-  .wa-scene { width: 45%; right: 1%; height: auto; top: 50%; transform: translateY(-50%); mask-image: linear-gradient(to bottom, transparent, #000 6%, #000 96%, transparent) }
-  .wa-pager { bottom: 9px; right: -7px; background: var(--scene-bg); border-radius: 22px; padding: 3px }
+  .wa-scene { width: 40%; right: 14% }
+  .wa-guide { height: 84%; max-height: 260px; bottom: 8% }
+  .wa-pager { right: 34%; background: var(--scene-bg); border-radius: 22px; padding: 3px }
   .wa-home { grid-template-columns: minmax(0, 1fr) 265px; gap: 24px }
   .wa-side { padding-left: 23px }
   .wa-task { gap: 13px }
 }
 @media (max-width: 945px) {
+  .wa-guide { --plate-font: 12px; --plate-padding: 4px 7px }
   .wa-header .wa-width { flex-wrap: wrap; gap: 0; padding-top: 12px }
   .wa-header nav { order: 3; width: 100%; height: 50px; gap: 32px }
   .wa-header nav svg.lucide { display: block }
@@ -184,8 +190,9 @@
   .wa-feature p { font-size: 14px }
   .wa-feature .wa-actions { margin-top: 15px }
   .wa-feature .wa-actions a { font-size: 14px; min-height: 38px }
-  .wa-scene { position: static; transform: none; align-self: center; width: min(325px, 90%); max-height: 198px; margin-bottom: 8px }
-  .wa-pager { right: -10px; bottom: 6px; font-size: 11px; gap: 4px }
+  .wa-scene { position: static; width: min(320px, 70%); height: 170px; margin: 0 auto 40px 0 }
+  .wa-guide { height: 192px; right: 2%; bottom: 14px }
+  .wa-pager { right: auto; left: min(160px, 35%); transform: translateX(-50%); bottom: 6px; font-size: 11px; gap: 4px }
   .wa-practice h2 { font-size: 19px }
   .wa-title { gap: 5px }
   .wa-title span { margin-left: 6px }
@@ -215,7 +222,8 @@
   .wa-feature .wa-actions a { padding-inline: 10px }
 }
 @media (max-width: 354px) {
+  .wa-helper button.lesson-launcher { width: 34px; padding-inline: 5px; justify-content: center }
+  .wa-helper button.lesson-launcher > span:last-child { display: none }
   .wa-brand b { font-size: 16px }
   .wa-tools { gap: 7px }
-  .wa-helper button.lesson-launcher { font-size: 12px; padding-inline: 6px }
 }

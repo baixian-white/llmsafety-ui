@@ -6,7 +6,6 @@ import {
   ArrowUp,
   ArrowUpRight,
   BookOpen,
-  BotMessageSquare,
   Check,
   BrickWall,
   Copy,
@@ -42,8 +41,9 @@ import {
 import { Button } from '@/components/ui/button'
 import { courseAnswer, courseQuestions, isDefenseComparison, networkDefense } from './course'
 import { questionLimit, useXiaoan } from './useXiaoan'
-import { launcherTarget } from './launcher'
+import { assistantOpen as open, launcherTarget } from './launcher'
 import XiaoanGuide from './XiaoanGuide.vue'
+import XiaoanImage from './XiaoanImage.vue'
 import XiaoanTrail from './XiaoanTrail.vue'
 
 const tabs = [
@@ -57,7 +57,6 @@ const { turns, last, pending, online, checkAvailability, ask, stop, clear, retry
 const { copy, copied, text: clipboard, isSupported } = useClipboard({ legacy: true })
 const compact = useMediaQuery('(max-width: 560px)')
 const route = useRoute()
-const open = ref(false)
 const draft = ref('')
 const input = ref<HTMLTextAreaElement>()
 const transcript = ref<HTMLElement>()
@@ -81,6 +80,7 @@ const launcherPosition = computed(() => {
   if (route.name === 'yinsizhengce') return 'bottom-[80px]'
   return 'bottom-5 sm:bottom-6'
 })
+const compactLauncher = computed(() => launcherTarget.value && !launcherTarget.value.hasAttribute('data-full-figure'))
 
 function scrollToLatest() {
   const el = transcript.value
@@ -128,32 +128,38 @@ watch(
   },
   { flush: 'post' },
 )
-onBeforeUnmount(stop)
+onBeforeUnmount(() => {
+  open.value = false
+  stop()
+})
 </script>
 
 <template>
   <DialogRoot v-model:open="open" :modal="compact">
     <Teleport :to="launcherTarget ?? 'body'" :disabled="!launcherTarget">
       <DialogTrigger
-        :class="launcherTarget ? 'lesson-launcher' : launcherPosition"
-        class="no-print fixed right-4 z-40 inline-flex h-12 cursor-pointer items-center gap-2 rounded-full border border-white/40 bg-purple px-4 text-[15px] font-semibold text-white shadow-lg shadow-purple/25 transition hover:-translate-y-0.5 hover:bg-violet-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple data-[state=open]:invisible sm:right-6 sm:h-[52px] sm:px-5"
+        :class="compactLauncher ? 'lesson-launcher' : [
+          'figure-launcher',
+          !launcherTarget && ['fixed right-4 sm:right-6', launcherPosition],
+          { 'home-launcher': route.name === 'SafeLLM' },
+        ]"
+        class="no-print z-40 inline-flex cursor-pointer items-center gap-2 font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple data-[state=open]:invisible"
         aria-label="打开 AI 助手小安" title="向小安提问"
       >
-        <BotMessageSquare class="size-6" aria-hidden="true" />
-        问小安
+        <XiaoanImage v-if="compactLauncher" avatar class="size-6" />
+        <XiaoanImage v-else />
+        <span>问小安</span>
       </DialogTrigger>
     </Teleport>
 
     <DialogPortal>
       <DialogOverlay class="no-print fixed inset-0 z-[70] bg-black/35" />
       <DialogContent
-        class="xiaoan-panel no-print fixed z-[71] flex flex-col overflow-hidden rounded-lg bg-background text-foreground shadow-2xl ring-1 ring-black/10 outline-none dark:ring-white/20"
+        class="xiaoan-panel no-print fixed z-[71] overflow-hidden rounded-lg bg-background text-foreground shadow-2xl ring-1 ring-black/10 outline-none dark:ring-white/20"
         @open-auto-focus.prevent="onOpen"
       >
-        <header class="flex shrink-0 items-center gap-3 bg-purple px-5 py-4 text-white">
-          <div class="grid size-11 shrink-0 place-items-center rounded-lg bg-white text-purple">
-            <BotMessageSquare class="size-7" aria-hidden="true" />
-          </div>
+        <header class="col-span-full flex items-center gap-3 bg-purple px-5 py-4 text-white">
+          <XiaoanImage avatar class="size-12 max-[380px]:size-9" />
           <div class="mr-auto">
             <DialogTitle class="flex flex-wrap items-center gap-x-2 text-xl leading-7 font-bold">
               小安 <span class="border-l border-white/40 pl-2 text-[15px] leading-4 font-medium">网安专业 AI 助教</span>
@@ -178,7 +184,7 @@ onBeforeUnmount(stop)
           </DialogClose>
         </header>
 
-        <TabsRoot v-model="activeTab" class="flex min-h-0 flex-1 flex-col">
+        <TabsRoot v-model="activeTab" class="flex min-h-0 min-w-0 flex-col">
           <TabsList aria-label="小安助教服务" class="grid shrink-0 grid-cols-3 border-b px-2">
             <TabsTrigger v-for="tab in tabs" :key="tab.id" :value="tab.id" class="xiaoan-tab">
               <component :is="tab.icon" class="size-[18px]" aria-hidden="true" />{{ tab.label }}
@@ -192,24 +198,27 @@ onBeforeUnmount(stop)
           </TabsContent>
           <TabsContent value="chat" class="flex min-h-0 flex-1 flex-col">
             <div ref="transcript" class="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-              <div v-if="!turns.length" class="px-5 pt-6 pb-4">
-                <h2 class="flex items-center gap-2 text-[22px] font-bold">
-                  你好，我是小安<Sparkles class="size-5 text-purple dark:text-violet-300" aria-hidden="true" />
-                </h2>
-                <p class="mt-1.5 text-[15px] text-muted-foreground">今天想弄懂哪个网络安全知识点？</p>
-                <button
-                  class="mt-5 flex w-full items-center gap-2 rounded-lg bg-violet-50 p-4 text-left hover:bg-violet-100 dark:bg-violet-400/10 dark:hover:bg-violet-400/20"
-                  @click="send(networkDefense.question)"
-                >
-                  <span>
-                    <span class="mb-2 flex items-center gap-1.5 text-sm font-semibold text-purple dark:text-violet-300">
-                      <BookOpen class="size-4" />网络安全基础 · 边界防护
+              <div v-if="!turns.length" class="px-5 pt-5 pb-2">
+                <div class="welcome">
+                  <h2 class="flex items-center gap-2 text-[22px] font-bold">
+                    你好，我是小安<Sparkles class="size-5 text-purple dark:text-violet-300" aria-hidden="true" />
+                  </h2>
+                  <p class="mt-1.5 text-[15px] text-muted-foreground">今天想弄懂哪个网络安全知识点？</p>
+                  <button
+                    class="mt-5 flex w-full items-center gap-2 rounded-lg bg-violet-50 p-4 text-left hover:bg-violet-100 dark:bg-violet-400/10 dark:hover:bg-violet-400/20"
+                    @click="send(networkDefense.question)"
+                  >
+                    <span>
+                      <span class="mb-2 flex items-center gap-1.5 text-sm font-semibold text-purple dark:text-violet-300">
+                        <BookOpen class="size-4" />网络安全基础 · 边界防护
+                      </span>
+                      <span class="text-base font-semibold">{{ networkDefense.question }}</span>
                     </span>
-                    <span class="text-base font-semibold">{{ networkDefense.question }}</span>
-                  </span>
-                  <ArrowUpRight class="ml-auto size-5 shrink-0 text-purple dark:text-violet-300" />
-                </button>
-                <div class="mt-4 mb-1 flex items-center justify-between">
+                    <ArrowUpRight class="ml-auto size-5 shrink-0 text-purple dark:text-violet-300" />
+                  </button>
+                  <XiaoanImage class="welcome-figure" />
+                </div>
+                <div class="mt-3 mb-1 flex items-center justify-between">
                   <h3 class="text-sm font-semibold">常见问题</h3>
                   <button
                     class="flex items-center gap-1.5 py-2 text-xs text-muted-foreground hover:text-purple dark:hover:text-violet-300"
@@ -236,7 +245,7 @@ onBeforeUnmount(stop)
                   </p>
                   <div>
                     <div class="mb-1.5 flex items-center gap-2 text-base">
-                      <BotMessageSquare class="size-[22px] text-purple dark:text-violet-300" aria-hidden="true" />
+                      <XiaoanImage avatar class="size-7" />
                       <strong>小安</strong>
                       <span v-if="turn.source === 'course' || turn.source === 'deepseek'" class="text-xs text-muted-foreground">
                         {{ turn.source === 'course' ? '课程知识库' : 'DeepSeek' }}
@@ -342,6 +351,7 @@ onBeforeUnmount(stop)
             </footer>
           </TabsContent>
         </TabsRoot>
+        <div class="panel-guide" aria-hidden="true"><XiaoanImage /></div>
       </DialogContent>
     </DialogPortal>
   </DialogRoot>
@@ -350,9 +360,19 @@ onBeforeUnmount(stop)
 <style scoped>
 @reference "../../index.css";
 
+.figure-launcher {
+  @apply flex-col gap-0 rounded-full text-white;
+}
+.figure-launcher .xiaoan-figure {
+  height: var(--figure-height, min(156px, 22vh));
+  filter: drop-shadow(0 3px 6px #210f4638);
+}
+.figure-launcher span {
+  @apply rounded-full border border-white/40 bg-purple px-5 py-2 text-[15px] leading-6 shadow-lg shadow-purple/25;
+}
+.figure-launcher:hover span { @apply bg-violet-700 }
+.home-launcher .xiaoan-figure { height: min(332px, 38vh, 23vw) }
 .lesson-launcher {
-  position:static;
-  height:auto;
   padding:5px 10px;
   border:0;
   border-radius:8px;
@@ -363,15 +383,54 @@ onBeforeUnmount(stop)
   gap:5px;
 }
 .lesson-launcher:hover { background:var(--step) }
-.lesson-launcher svg { width:17px; height:17px }
 
 .xiaoan-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   right: 24px;
   bottom: 24px;
   width: 480px;
   font-family: 'Microsoft YaHei UI', 'PingFang SC', sans-serif;
   height: min(684px, calc(100vh - 48px));
   height: min(684px, calc(100dvh - 48px));
+}
+.panel-guide, .welcome .welcome-figure { display: none }
+@media (min-width: 1151px) {
+  .xiaoan-panel {
+    width: clamp(590px, 100vw - 690px, 710px);
+    grid-template-columns: minmax(0, 1fr) 32%;
+  }
+  .panel-guide {
+    display: grid;
+    place-items: center;
+    grid-template-rows: minmax(0, 1fr);
+    background: linear-gradient(115deg, var(--background) 2%, #9871f71c);
+  }
+  .panel-guide .xiaoan-figure {
+    width: 96%;
+    max-height: 90%;
+    filter: drop-shadow(0 10px 10px #3520651f);
+  }
+}
+@media (max-width: 1150px) {
+  .welcome {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 31%;
+    align-content: center;
+    column-gap: 8px;
+  }
+  .welcome .welcome-figure {
+    display: block;
+    grid-area: 1 / 2 / 4;
+    width: 100%;
+    max-height: 220px;
+    align-self: center;
+  }
+  .welcome button { padding: 11px; margin-top: 12px }
+  .welcome button > svg { display: none }
+  .welcome button span span:first-child { font-size: 13px }
+  .welcome button span span:last-child { text-wrap: balance }
 }
 
 .xiaoan-panel :deep(button:enabled) {
@@ -391,6 +450,11 @@ onBeforeUnmount(stop)
 }
 
 @media (max-width: 560px) {
+  .figure-launcher .xiaoan-figure { height: var(--figure-height, min(112px, 17vh)) }
+  .figure-launcher span { padding: 5px 14px; font-size: 14px }
+  .welcome h2 { font-size: 19px }
+  .welcome p { font-size: 14px }
+  .welcome button span span:last-child { font-size: 14px; line-height: 1.5 }
   .follow-ups .xiaoan-question {
     padding-inline: 8px;
     gap: 4px;
@@ -417,10 +481,8 @@ onBeforeUnmount(stop)
     gap: 8px;
     padding-inline: 12px;
   }
-  .xiaoan-panel header > div:first-child {
-    width: 32px;
-    height: 32px;
-  }
+  .welcome h2 { font-size: 18px; gap: 4px }
+  .welcome h2 svg, .welcome button svg { display: none }
   .xiaoan-panel header p {
     font-size: 11px;
   }

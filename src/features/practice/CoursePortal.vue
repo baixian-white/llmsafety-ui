@@ -7,6 +7,7 @@ import {
   Fingerprint, GraduationCap, LogOut, MapPin, Maximize, Menu, Minimize, MonitorCheck, ScanEye, Scale, ShieldCheck, X,
 } from 'lucide-vue-next'
 import { setLauncherTarget } from '../assistant/launcher'
+import XiaoanStandee from '../assistant/XiaoanStandee.vue'
 import { sceneLink } from './scene'
 import { portalUser, signOut } from './portalSession'
 import PortalLogin from './PortalLogin.vue'
@@ -116,10 +117,6 @@ function onFocusOut(event: FocusEvent) {
     </header>
     <main @click="menuOpen = false">
       <section class="city" aria-labelledby="course-title">
-        <div class="panorama">
-          <img src="/wanan-hefei.png" alt="以合肥天鹅湖为原型的皖安城夜景，山形光盾悬于环湖楼宇与大剧院上空" fetchpriority="high">
-          <div aria-hidden="true" class="beacon"><i></i><i></i></div>
-        </div>
         <div class="portal-wrap cover">
           <div class="intro">
             <p class="school"><i aria-hidden="true"></i>网络空间安全核心课程<span></span>ZH39908</p>
@@ -140,7 +137,15 @@ function onFocusOut(event: FocusEvent) {
             </ul>
           </div>
           <PortalLogin v-if="!portalUser" />
-          <div class="city-caption"><MapPin />皖安城<span></span>合肥天鹅湖意象</div>
+          <div class="city-caption">
+            <MapPin aria-hidden="true" />皖安城 · 合肥
+            <span class="traffic">正常流量</span>
+            <span class="traffic blocked">异常流量</span>
+          </div>
+        </div>
+        <div class="panorama">
+          <img src="/wanan-cyber-city.png" alt="合肥天鹅湖畔的城市网络，蓝色链路连接服务器，橙色异常流量被拦在防护盾前" width="2047" height="1152" fetchpriority="high">
+          <XiaoanStandee class="city-guide" :welcome="!portalUser" />
         </div>
       </section>
 

@@ -2,6 +2,7 @@
 import { computed, reactive, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { Check, Database, Layers, Monitor, Swords } from 'lucide-vue-next'
+import { setLauncherTarget } from '@/features/assistant/launcher'
 import { useLabStage } from './useLabStage'
 import { platformName, platformPath, topicFromQuery } from './routes'
 import Lesson from './unified/Lesson.vue'
@@ -59,6 +60,7 @@ watch(
         <h1>{{ platformName }}</h1>
         <p>对比 SQL 注入与 XSS 攻击的防御效果</p>
       </header>
+      <div :ref="setLauncherTarget" class="web-guide" data-full-figure></div>
       <div class="workspace">
         <aside class="catalog" aria-label="测试选择">
           <section class="rail-card">

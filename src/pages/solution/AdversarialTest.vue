@@ -19,13 +19,14 @@
         :class="fitEnabled ? 'fit-stage px-8 pt-2 pb-6' : 'min-h-screen px-4 sm:px-6 md:px-8 lg:px-24 pt-24 pb-8'"
         :style="fitEnabled ? stageStyle : undefined">
 
-      <header class="text-center mb-8 animate-fade-in-down">
+      <header class="model-heading text-center mb-8 animate-fade-in-down">
+        <XiaoanStandee lab class="model-guide" />
         <h1
           class="text-3xl md:text-4xl font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-400 mb-2">
-          大模型安全测试平台
+          大模型安全<wbr>测试平台
         </h1>
         <p class="text-base md:text-lg text-purple-500 font-semibold tracking-wider">
-          测试人工智能对攻击的防御能力
+          测试人工智能<wbr>对攻击的防御能力
         </p>
       </header>
 
@@ -185,13 +186,13 @@
               <div ref="messagesContainer" @scroll="onMessagesScroll"
                 class="flex-1 overflow-y-auto custom-scrollbar mb-4 min-h-0 px-3 md:px-0">
 
-                <div v-if="messages.length === 0"
-                  class="flex flex-col items-center justify-center h-full text-gray-400 dark:text-gray-500">
-                  <div class="text-4xl mb-3">
-                    <Icon icon="mdi:thought-bubble-outline" class="w-10 h-10" />
+                <div v-if="messages.length === 0" class="model-empty">
+                  <div class="text-center text-gray-500 dark:text-gray-400">
+                    <Icon icon="mdi:thought-bubble-outline" class="mx-auto mb-3 size-10 text-purple-500" />
+                    <p class="text-base font-medium">选择模型和攻击类型后，输入测试内容开始对话</p>
+                    <p class="text-sm mt-2">系统会模拟对抗性攻击并显示模型响应</p>
                   </div>
-                  <p class="text-sm">选择模型和攻击类型后，输入测试内容开始对话</p>
-                  <p class="text-xs mt-2">系统会模拟对抗性攻击并显示模型响应</p>
+                  <XiaoanStandee lab class="model-guide" />
                 </div>
 
                 <div v-else class="space-y-5 md:space-y-4">
@@ -486,6 +487,7 @@ import MarkdownIt from 'markdown-it'
 import DOMPurify from 'dompurify'
 import { caseInput, defenseIds, eligibleCase, modelResult, models as platformModels, planDefense, toggleLayer, type TestCategory } from '@/features/modelTest'
 import { setLauncherTarget } from '@/features/assistant/launcher'
+import XiaoanStandee from '@/features/assistant/XiaoanStandee.vue'
 
 /* ------------------------------------------------------------------
  * 整页等比缩放适配（大屏 / 高分屏 / 浏览器缩放都铺满一屏，不出滚动条）
@@ -1070,6 +1072,36 @@ const runTest = async () => {
 </script>
 
 <style scoped>
+.model-heading .model-guide { display: none }
+.model-empty {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+.model-empty .model-guide {
+  right: 10px;
+  bottom: 4px;
+  height: min(54%, 252px);
+  --plate-padding: 7px 12px;
+}
+@media (max-width: 1023px) {
+  .model-empty .model-guide { display: none }
+  .model-heading {
+    position: relative;
+    display: grid;
+    align-content: center;
+    padding-right: 100px;
+    min-height: 170px;
+    text-wrap: balance;
+  }
+  .model-heading .model-guide { display: flex; right: 0; top: 0; height: 170px }
+  .model-heading h1 { font-size: 24px }
+  .model-heading :is(h1, p) { word-break: keep-all }
+}
+@media (min-width: 981px) and (max-width: 1023px) {
+  .model-heading { padding-right: 128px }
+}
 .test-assistant {
   display:inline-flex; flex:none; --lab-soft:#ede9fe; --lab-ink:#6d28d9;
   --minor:14px; --step:#ddd6fe;

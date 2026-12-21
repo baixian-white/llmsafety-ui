@@ -224,12 +224,14 @@
   .panels :deep(.top-line) { padding-bottom: 5px }
   .summary { padding-block: 9px }
 }
-@media (min-width: 880px) and (max-width: 1320px) {
-  .lesson, .lesson.comparing { --inset: 13px; --gap: 11px }
-  .panels { grid-template-columns: minmax(297px, .88fr) minmax(0,1.58fr) }
+@media (min-width: 880px) and (max-width: 1499px) {
   .panels :deep(.records table) { min-width: 0 }
   .panels :deep(.records :is(th,td)) { font-size: 12px; padding-inline: 4px }
   .panels :deep(.records td small) { margin: 0; display: block }
+}
+@media (min-width: 880px) and (max-width: 1320px) {
+  .lesson, .lesson.comparing { --inset: 13px; --gap: 11px }
+  .panels { grid-template-columns: minmax(297px, .88fr) minmax(0,1.58fr) }
   .defenses .sheet { padding: 9px }
   .defenses button span svg { display: none }
   .summary .signal { display: none }

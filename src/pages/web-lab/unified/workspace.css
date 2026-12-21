@@ -69,8 +69,20 @@
   max-width: 1880px;
   margin-inline: auto;
   padding: var(--nav-height, 56px) var(--edge) 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--inset);
+}
+.web-guide {
+  --figure-height: min(42vh, 22vw, 420px);
+  grid-area: 2 / 2;
+  display: grid;
+  place-items: center;
+  align-self: start;
+  height: var(--panel-height);
 }
 .masthead {
+  grid-column: 1 / -1;
   height: var(--mast);
   display: grid;
   align-content: start;
@@ -94,6 +106,7 @@
   letter-spacing: .035em;
 }
 .workspace {
+  grid-column: 1;
   display: grid;
   grid-template-columns: clamp(207px, calc(20% - 10px), 330px) minmax(0, 1fr);
   gap: clamp(12px, 1vw, 16px);
@@ -187,6 +200,21 @@
 @media (max-height: 635px) {
   .catalog { position: static }
 }
+@media (min-width: 1240px) and (max-width: 1499px) {
+  .web-guide { --figure-height: min(36vh, 19vw) }
+  .workspace { grid-template-columns: 207px minmax(0, 1fr) }
+}
+@media (max-width: 1239px) {
+  .web-guide {
+    --figure-height: 118px;
+    grid-area: 1 / 2;
+    height: auto;
+    padding-block: 8px 14px;
+  }
+  .workspace { grid-column: 1 / -1 }
+  .masthead { grid-column: 1; align-self: center; height: auto; padding-block: 10px }
+  .web-lab { --mast: 182px }
+}
 @media (max-width: 1099px) {
   .web-lab { --edge: 15px; --mast: 85px; --panel-height: auto }
   .workspace { grid-template-columns: minmax(0, 1fr) }
@@ -205,7 +233,7 @@
   .course-switch button, .case-tabs a { min-height: 36px; font-size: 13px; padding: 5px 1px; gap: 4px }
   .case-tabs a { border-color: transparent; box-shadow: none }
   .masthead h1 { font-size: 25px }
-  .masthead p { font-size: 13px }
+  .masthead p { font-size: 13px; text-wrap: balance }
   .workspace { gap: 10px }
 }
 @media (max-width: 369px) {
